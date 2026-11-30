@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="application-name" content="AnuragPulse Pro" />
-  <title>AnuragPulse Pro — Market Intelligence & Institutional Flow Terminal</title>
+  <title>AnuragPulse Pro — Institutional Market Intelligence Terminal</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
@@ -31,6 +31,27 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg-base); color: var(--text-1); padding-bottom: 86px; }
+
+    /* App Entry Security Lock Overlay (PIN/Password + Biometric Fingerprint) */
+    #appLockScreen {
+      position: fixed; inset: 0; z-index: 9999; background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+      display: flex; align-items: center; justify-content: center; padding: 20px; color: #f8fafc;
+    }
+    .lock-card {
+      background: #ffffff; color: #0f172a; border-radius: 18px; padding: 22px 18px; width: 100%; max-width: 380px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45); text-align: center;
+    }
+    .lock-logo {
+      width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #2563eb, #059669);
+      color: #fff; font-weight: 900; font-size: 18px; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 10px;
+    }
+    .bio-btn {
+      width: 100%; background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; border: none;
+      padding: 11px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; margin-top: 8px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+
     .topbar {
       position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border); padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;
@@ -49,10 +70,10 @@
     .badge { font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 99px; display: inline-flex; align-items: center; gap: 4px; }
     .badge-off { background: var(--red-bg); color: var(--red); border: 1px solid #fca5a5; }
     .badge-live { background: var(--green-bg); color: var(--green); border: 1px solid #6ee7b7; }
-    .top-actions { display: flex; gap: 5px; }
+    .top-actions { display: flex; gap: 4px; }
     .btn-sm {
       border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-1);
-      padding: 6px 8px; border-radius: 8px; font-size: 10px; font-weight: 700; cursor: pointer;
+      padding: 6px 7px; border-radius: 8px; font-size: 10px; font-weight: 700; cursor: pointer;
     }
     .btn-connect { background: linear-gradient(135deg, #2563eb, #4f46e5); border: none; color: #fff; }
     #alertToast {
@@ -64,19 +85,29 @@
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
     .step-pill { background: #dbeafe; color: #1d4ed8; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; }
 
-    /* 1-Year Range Exhaustion Meter */
+    /* Dual 1-Year Range Bars (Nifty & Sensex) with Arrow Markers */
+    .dual-range-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    @media (max-width: 480px) { .dual-range-grid { grid-template-columns: 1fr; } }
     .exhaustion-card {
       background: linear-gradient(135deg, #fffbeb, #fef2f2); border: 1px solid #fcd34d;
-      border-radius: 12px; padding: 11px; margin-bottom: 10px;
+      border-radius: 12px; padding: 10px 11px;
     }
     .ex-bar-track {
-      position: relative; height: 12px; border-radius: 99px;
+      position: relative; height: 10px; border-radius: 99px;
       background: linear-gradient(90deg, #10b981 0%, #3b82f6 45%, #f59e0b 75%, #dc2626 100%);
-      margin: 14px 0 8px;
+      margin: 18px 0 16px;
     }
-    .ex-pin {
-      position: absolute; top: -15px; transform: translateX(-50%);
-      background: #0f172a; color: #fff; font-size: 9px; font-weight: 900; padding: 1px 6px; border-radius: 4px; white-space: nowrap;
+    .ex-arrow-cur {
+      position: absolute; top: -16px; transform: translateX(-50%);
+      color: #0f172a; font-size: 9.5px; font-weight: 900; white-space: nowrap;
+    }
+    .ex-arrow-sup {
+      position: absolute; bottom: -15px; transform: translateX(-50%);
+      color: #059669; font-size: 8.5px; font-weight: 800; white-space: nowrap;
+    }
+    .ex-arrow-res {
+      position: absolute; bottom: -15px; transform: translateX(-50%);
+      color: #dc2626; font-size: 8.5px; font-weight: 800; white-space: nowrap;
     }
 
     /* Speedometer Gauges Grid */
@@ -98,8 +129,8 @@
     .metric-val { font-size: 13px; font-weight: 800; margin-top: 2px; color: var(--text-1); }
     .metric-sub { font-size: 9.5px; font-weight: 700; margin-top: 2px; color: var(--text-2); }
 
-    /* Layman Plain-English Compass Box */
-    .layman-box {
+    /* Market Forecast & FII Derivatives Exposure Box */
+    .forecast-box {
       background: #f8fafc; border: 1px solid #93c5fd; border-left: 4px solid #2563eb;
       border-radius: 10px; padding: 11px 12px; font-size: 11px; line-height: 1.5; margin-bottom: 10px; color: var(--text-2);
     }
@@ -270,6 +301,26 @@
 </head>
 <body>
 
+  <!-- BIOMETRIC FINGERPRINT & PIN/PASSWORD SECURITY GATE -->
+  <div id="appLockScreen">
+    <div class="lock-card">
+      <div class="lock-logo">AP</div>
+      <h2 style="font-size:16px;font-weight:900;margin-bottom:4px;">AnuragPulse Pro Security</h2>
+      <p id="lockSubText" style="font-size:11px;color:#64748b;margin-bottom:12px;">
+        Create a 4–6 digit PIN / Password or enable Fingerprint Biometric unlock.
+      </p>
+
+      <input type="password" id="lockPinInput" placeholder="Enter PIN / Password..." style="text-align:center;font-size:15px;letter-spacing:3px;margin-bottom:8px;" onkeyup="if(event.key==='Enter') handlePinSubmit()" />
+      <button class="btn-paper" style="width:100%;padding:10px;font-size:12px;" id="pinSubmitBtn" onclick="handlePinSubmit()">Unlock Terminal</button>
+
+      <button class="bio-btn" id="bioUnlockBtn" onclick="triggerBiometricAuth()">
+        <span>👆</span> <span id="bioBtnLabel">Unlock with Fingerprint / Biometric</span>
+      </button>
+
+      <div id="lockErrorMsg" style="font-size:11px;color:#dc2626;font-weight:700;margin-top:8px;"></div>
+    </div>
+  </div>
+
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon">AP</div>
@@ -282,7 +333,8 @@
       </div>
     </div>
     <div class="top-actions">
-      <button class="btn-sm" onclick="playRailwayTingTong()" title="Test Railway Ting-Tong Chime">🔔 Ting-Tong</button>
+      <button class="btn-sm" onclick="lockTerminalNow()" title="Lock App">🔒</button>
+      <button class="btn-sm" onclick="playRailwayTingTong()" title="Test Railway Ting-Tong Chime">🔔</button>
       <button class="btn-sm" onclick="reconnectSocketAndSync()">↻ Sync</button>
       <button class="btn-sm btn-connect" onclick="openAuthModal()">🔑 Setup</button>
     </div>
@@ -295,42 +347,61 @@
 
   <main class="container">
 
-    <!-- PAGE 1: LAYMAN COMPASS + 1Y EXHAUSTION METER + FII 4-BAND OPTION MATRIX + TWO-STEP REVERSAL -->
+    <!-- PAGE 1: DUAL 1Y RANGE BARS + GLOBAL SENTIMENTS + FII 4-BAND MATRIX -->
     <div id="view-aerial">
       <section class="card">
         <div class="card-header">
-          <span class="step-pill">Page 1 • Layman Market Compass & FII 4-Band Box</span>
+          <span class="step-pill">Page 1 • Market Forecast & FII 4-Band Option Box</span>
           <span style="font-size:10px;color:var(--text-2);" id="lastTickTime">Socket Ready</span>
         </div>
 
-        <!-- 1. 1-YEAR RANGE EXHAUSTION METER (22,603 LOW -> 26,373 PEAK) -->
-        <div class="exhaustion-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;">
-            <strong style="color:#92400e;">📏 1-YEAR RANGE EXHAUSTION METER (+3,389 PT SURGE)</strong>
-            <span id="exPctLabel" style="font-weight:900;color:var(--red);">~80% Near Top Ceiling</span>
+        <!-- 1. DUAL 1-YEAR RANGE BARS (NIFTY 50 & BSE SENSEX WITH DIRECTIONAL ARROWS) -->
+        <div class="dual-range-grid">
+          <div class="exhaustion-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;">
+              <strong style="color:#92400e;">NIFTY 50 • 1Y RANGE</strong>
+              <span id="niftyExPct" style="font-weight:900;color:var(--red);">81.7% (Near Ceiling)</span>
+            </div>
+            <div class="ex-bar-track">
+              <span class="ex-arrow-cur" id="niftyCurPin" style="left:82%;">▼ 25,607</span>
+              <span class="ex-arrow-sup" style="left:69%;">▲ Floor 25,100</span>
+              <span class="ex-arrow-res" style="left:91%;">▲ Wall 26,000</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:700;color:var(--text-2);">
+              <span>1Y Low: 22,180</span>
+              <span>1Y Peak: 26,373</span>
+            </div>
           </div>
-          <div class="ex-bar-track">
-            <span class="ex-pin" id="exCurrentPin" style="left:80%;">Nifty 25,607</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;color:var(--text-2);">
-            <span>1Y Low: 22,603 (Oct)</span>
-            <span style="color:#b45309;">Consolidation / Profit-Booking Zone</span>
-            <span>1Y Peak: 26,373</span>
+
+          <div class="exhaustion-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;">
+              <strong style="color:#92400e;">BSE SENSEX • 1Y RANGE</strong>
+              <span id="sensexExPct" style="font-weight:900;color:var(--red);">81.0% (Near Ceiling)</span>
+            </div>
+            <div class="ex-bar-track">
+              <span class="ex-arrow-cur" id="sensexCurPin" style="left:81%;">▼ 83,339</span>
+              <span class="ex-arrow-sup" style="left:68%;">▲ Floor 81,500</span>
+              <span class="ex-arrow-res" style="left:91%;">▲ Wall 84,800</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:700;color:var(--text-2);">
+              <span>1Y Low: 71,293</span>
+              <span>1Y Peak: 86,159</span>
+            </div>
           </div>
         </div>
 
-        <!-- 2. DUAL SPEEDOMETERS (EXHAUSTION-ADJUSTED GLOBAL & NATIONAL) -->
+        <!-- 2. DUAL SPEEDOMETERS (CENTER DIAL SCORE OUT OF 100) -->
         <div class="gauge-grid">
           <div class="gauge-card">
-            <div class="gauge-title">🌍 Global Macro Weather</div>
-            <canvas id="globalGaugeCanvas" height="105"></canvas>
-            <div class="gauge-verdict red" id="globalGaugeLabel">STORMY / AGAINST (36/100)</div>
-            <div class="gauge-factors" id="globalGaugeFactors">US 10Y 4.94% • Brent $94+ • INR ₹93.00 • Gold +3%</div>
+            <div class="gauge-title">🌍 Global Sentiments</div>
+            <canvas id="globalGaugeCanvas" height="115"></canvas>
+            <div class="gauge-verdict red" id="globalGaugeLabel">STORMY / AGAINST</div>
+            <div class="gauge-factors" id="globalGaugeFactors">US 10Y 4.94% • Brent $94.5 • INR ₹93.00 • Gold +3%</div>
           </div>
           <div class="gauge-card">
             <div class="gauge-title">🇮🇳 Nifty Cycle & FII F&O Bias</div>
-            <canvas id="indiaGaugeCanvas" height="105"></canvas>
-            <div class="gauge-verdict amber" id="indiaGaugeLabel">EXHAUSTED / FII HEDGED (42/100)</div>
+            <canvas id="indiaGaugeCanvas" height="115"></canvas>
+            <div class="gauge-verdict amber" id="indiaGaugeLabel">EXHAUSTED / FII HEDGED</div>
             <div class="gauge-factors" id="indiaGaugeFactors">FII Index Fut -92.8K • Short Calls -1.64L</div>
           </div>
         </div>
@@ -343,14 +414,14 @@
             <div class="metric-sub" id="liveNiftyChg">Live Stream</div>
           </div>
           <div class="metric-box">
+            <div class="metric-lbl">SENSEX SOCKET</div>
+            <div class="metric-val" id="liveBnf">--</div>
+            <div class="metric-sub" id="liveBnfChg">Live Stream</div>
+          </div>
+          <div class="metric-box">
             <div class="metric-lbl">INDIA VIX (FEAR)</div>
             <div class="metric-val amber" id="liveVix">--</div>
             <div class="metric-sub" id="vixRegime">Cheap Put Insurance</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-lbl">US 10Y / BRENT OIL</div>
-            <div class="metric-val red" style="font-size:12px;">4.94% / $94.5</div>
-            <div class="metric-sub">Gold +3% Safe-Haven</div>
           </div>
           <div class="metric-box">
             <div class="metric-lbl">USD/INR & FII USD</div>
@@ -359,57 +430,60 @@
           </div>
         </div>
 
-        <!-- 3. PLAIN-ENGLISH LAYMAN COMPASS (NEXT 1–4 SESSIONS) -->
-        <div class="layman-box">
-          <div style="font-weight:900;color:#1d4ed8;margin-bottom:4px;">🗣️ Plain-English Layman Forecast (Next 1–4 Sessions):</div>
-          <div id="laymanForecastText">
-            <strong>Where Nifty Stands:</strong> Nifty has already jumped <strong>+3,389 points</strong> from 22,603 and is sitting right below its 1-year ceiling (26,373). Meanwhile, global weather is stormy—US bond yields are at <strong>4.94%</strong>, Brent Crude is above <strong>$94</strong>, Gold jumped <strong>+3%</strong> on war fears, and the Rupee weakened to <strong>₹93.00</strong>.<br/>
-            <strong>What Happens Next:</strong> Without a major positive policy shock, Nifty will struggle to sustain above <strong>26,000</strong>. Big players (FIIs) are positioned for a <strong>400–500 point pullback</strong> first before buying cheap Calls again.
+        <!-- 3. MARKET FORECAST & CROSS-CHECKED FII DERIVATIVES EXPOSURE (CONTRACTS + ₹ CR + STRIKES) -->
+        <div class="forecast-box">
+          <div style="font-weight:900;color:#1d4ed8;margin-bottom:4px;">🧭 Market Forecast & Cross-Checked FII Positioning (Next 1–4 Sessions):</div>
+          <div id="marketForecastText">
+            <strong>1. Cycle & Macro Alignment:</strong> Nifty (<strong>25,607</strong>) and Sensex (<strong>83,339</strong>) have surged <strong>+3,427 pts</strong> and <strong>+12,046 pts</strong> off their 1-year lows and sit at <strong>~81%</strong> of their 1-year range. Meanwhile, <strong>Global Sentiments</strong> remain adverse (US 10Y Yield <strong>4.94%</strong>, Brent Crude <strong>$94.50</strong>, Gold <strong>+3.05%</strong>, INR <strong>₹93.00</strong>).<br/>
+            <strong>2. Cross-Checked FII F&O Exposure (Contracts & Value):</strong><br/>
+            • <strong>Index Futures:</strong> Net Short <strong>-92,872 contracts</strong> (<strong>~₹15,540 Cr</strong>) — 77.9% short against Nifty Dec Futures (<strong>~25,745</strong>), creating resistance at <strong>25,850–26,050</strong>.<br/>
+            • <strong>Call Options (`CE`):</strong> Net Short <strong>-1,63,977 contracts</strong> (<strong>~₹27,450 Cr</strong> notional / <strong>~₹3,690 Cr</strong> net premium sold) concentrated in the <strong>25,850–26,100 Call-Selling Wall</strong>.<br/>
+            • <strong>Put Options (`PE`):</strong> Net Long <strong>+3,14,421 contracts</strong> (<strong>~₹52,300 Cr</strong> notional / <strong>~₹6,130 Cr</strong> net premium held) positioned across <strong>25,500–25,800</strong> (Put-Buying) down to the <strong>25,000–25,200</strong> Put-Selling / Profit-Booking Floor.
           </div>
         </div>
 
         <!-- 4. FII 4-BAND OPTION POSITIONING MATRIX -->
         <div class="fii-box-wrap">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:4px;">
-            <strong style="font-size:11px;color:var(--text-1);">🏦 FII 4-BAND OPTION POSITIONING MATRIX (WHERE BIG PLAYERS HOLD CALLS & PUTS)</strong>
+            <strong style="font-size:11px;color:var(--text-1);">🏦 FII 4-BAND OPTION MATRIX (CROSS-CHECKED WITH NIFTY FUTURES)</strong>
             <button class="btn-sm" style="padding:2px 7px;font-size:9.5px;" onclick="openModal('flowModal')">✎ Edit FII OI</button>
           </div>
 
           <div class="fii-oi-strip">
             <div class="fii-oi-chip">
-              <div style="color:var(--text-3);font-weight:700;">FII INDEX FUTURES</div>
-              <div class="red" style="font-weight:900;">-92,872 Short</div>
+              <div style="color:var(--text-3);font-weight:700;">INDEX FUTURES</div>
+              <div class="red" style="font-weight:900;">-92,872 (~₹15,540 Cr)</div>
             </div>
             <div class="fii-oi-chip">
-              <div style="color:var(--text-3);font-weight:700;">FII CALL OPTIONS</div>
-              <div class="red" style="font-weight:900;">-1.64L Net Short</div>
+              <div style="color:var(--text-3);font-weight:700;">CALL OPTIONS</div>
+              <div class="red" style="font-weight:900;">-1,63,977 (~₹3,690 Cr)</div>
             </div>
             <div class="fii-oi-chip">
-              <div style="color:var(--text-3);font-weight:700;">FII PUT OPTIONS</div>
-              <div class="green" style="font-weight:900;">+3.14L Net Long</div>
+              <div style="color:var(--text-3);font-weight:700;">PUT OPTIONS</div>
+              <div class="green" style="font-weight:900;">+3,14,421 (~₹6,130 Cr)</div>
             </div>
           </div>
 
           <div class="band-grid">
             <div class="band-card band-sell-ce">
               <div style="font-weight:900;color:var(--red);">1. CALL-SELLING WALL (CEILING)</div>
-              <div style="font-size:12px;font-weight:900;margin:2px 0;" id="bandSellCe">25,900 – 26,100</div>
-              <div style="color:var(--text-2);font-size:9.5px;">FIIs sold expensive Calls here. They push Nifty down from this ceiling to buy back Calls cheap.</div>
+              <div style="font-size:12px;font-weight:900;margin:2px 0;" id="bandSellCe">25,850 – 26,100</div>
+              <div style="color:var(--text-2);font-size:9.5px;">-1.64L net short Calls + -92.8K short Futures cap upside here.</div>
             </div>
             <div class="band-card band-buy-pe">
-              <div style="font-weight:900;color:#b45309;">2. PUT-BUYING ZONE (DOWNSIDE)</div>
+              <div style="font-weight:900;color:#b45309;">2. PUT-BUYING ZONE (ACTIVE)</div>
               <div style="font-size:12px;font-weight:900;margin:2px 0;" id="bandBuyPe">25,500 – 25,800</div>
-              <div style="color:var(--text-2);font-size:9.5px;">FIIs hold 3.14L Long Puts here; their Puts surge in value if Nifty drops 400–500 pts.</div>
+              <div style="color:var(--text-2);font-size:9.5px;">+3.14L net long Puts gain rapidly on a 400–500 pt pullback.</div>
             </div>
             <div class="band-card band-sell-pe">
               <div style="font-weight:900;color:var(--blue);">3. PUT-SELLING FLOOR (TARGET)</div>
               <div style="font-size:12px;font-weight:900;margin:2px 0;" id="bandSellPe">25,000 – 25,200</div>
-              <div style="color:var(--text-2);font-size:9.5px;">After a 400–500 pt fall, FIIs book profit on their Long Puts & write Puts to stop the drop.</div>
+              <div style="color:var(--text-2);font-size:9.5px;">FIIs book profit on Long Puts & write Puts here to halt the drop.</div>
             </div>
             <div class="band-card band-buy-ce">
               <div style="font-weight:900;color:var(--green);">4. CHEAP CALL RE-ENTRY (BOTTOM)</div>
               <div style="font-size:12px;font-weight:900;margin:2px 0;" id="bandBuyCe">25,000 – 25,200</div>
-              <div style="color:var(--text-2);font-size:9.5px;">Once Puts are booked at the floor, FIIs buy discounted Calls for the next bounce.</div>
+              <div style="color:var(--text-2);font-size:9.5px;">Discounted 29 Dec Calls accumulated here for the next rebound.</div>
             </div>
           </div>
         </div>
@@ -420,12 +494,12 @@
         </div>
         <div class="twostep-grid">
           <div class="step-box-1">
-            <strong style="color:var(--red);">STEP 1 • NEAR 25,850–26,000 WALL:</strong>
-            <div style="color:var(--text-2);margin-top:2px;">Do <strong>not</strong> chase Calls near 26,000. Buy a long-validity <strong>29 Dec 2026 Put (PE)</strong> on bounce rejection to ride the 400–500 pt institutional pullback.</div>
+            <strong style="color:var(--red);">STEP 1 • NEAR 25,850–26,100 WALL:</strong>
+            <div style="color:var(--text-2);margin-top:2px;">Avoid buying Calls near 26,000. Buy a long-validity <strong>29 Dec 2026 Put (PE)</strong> on bounce rejection to capture the 400–500 pt pullback.</div>
           </div>
           <div class="step-box-2">
             <strong style="color:var(--green);">STEP 2 • AFTER 400–500 PT CORRECTION:</strong>
-            <div style="color:var(--text-2);margin-top:2px;">When Nifty reaches the <strong>25,000–25,200 Put-Selling Floor</strong>, book Put profits and switch to a long-validity <strong>29 Dec 2026 Call (CE)</strong> for the rebound.</div>
+            <div style="color:var(--text-2);margin-top:2px;">Once Nifty enters the <strong>25,000–25,200 Put-Selling Floor</strong>, book Put profits and switch to a <strong>29 Dec 2026 Call (CE)</strong> for the bounce.</div>
           </div>
         </div>
 
@@ -491,7 +565,7 @@
             <button class="btn-sm" style="padding:2px 7px;font-size:10px;" onclick="openModal('usdModal')">USD/INR: ₹<span id="usdRateDisplay">93.00</span></button>
           </div>
           <div>
-            With US 10Y Treasury yields at <strong>4.94%</strong> and USD/INR at <strong>₹93.00</strong>, FIIs face steep currency + tax erosion on Indian equities—explaining why they wrote -1.64L Calls at 25,900–26,100 and bought +3.14L Puts.
+            With US 10Y Treasury yields at <strong>4.94%</strong> and USD/INR at <strong>₹93.00</strong>, FIIs face steep currency + tax erosion on Indian equities—explaining why they wrote -1,63,977 Calls at 25,850–26,100 and bought +3,14,421 Puts.
           </div>
         </div>
       </section>
@@ -514,7 +588,7 @@
         </div>
 
         <div id="zoneGateSummary" class="gate-banner gate-wait">
-          <span>⏳ Checking Call-Selling Wall (25,900) & Put-Selling Floor (25,100)...</span>
+          <span>⏳ Checking Call-Selling Wall (25,850–26,100) & Put-Selling Floor (25,000–25,200)...</span>
         </div>
 
         <div class="seg-tabs">
@@ -694,7 +768,7 @@
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" id="nav-aerial" onclick="switchView('aerial')"><span class="nav-ico">🧭</span><span>Compass</span></button>
+    <button class="nav-btn active" id="nav-aerial" onclick="switchView('aerial')"><span class="nav-ico">🧭</span><span>Forecast</span></button>
     <button class="nav-btn" id="nav-global" onclick="switchView('global')"><span class="nav-ico">📈</span><span>Chart/USD</span></button>
     <button class="nav-btn" id="nav-opps" onclick="switchView('opps')"><span class="nav-ico">🎯</span><span>2-Step</span></button>
     <button class="nav-btn" id="nav-themes" onclick="switchView('themes')"><span class="nav-ico">💎</span><span>52W/Themes</span></button>
@@ -703,25 +777,21 @@
     <button class="nav-btn" id="nav-desk" onclick="switchView('desk')"><span class="nav-ico">🛡️</span><span>Desk(<span id="posCount">0</span>)</span></button>
   </nav>
 
-  <!-- PRIVACY-PROTECTED AUTH MODAL -->
+  <!-- PRIVACY-PROTECTED AUTH & SECURITY MODAL -->
   <div class="modal-bg" id="authModal">
     <div class="modal-box">
-      <h3 style="font-size:15px;margin-bottom:6px;">🔑 Direct Market Data Socket Setup</h3>
+      <h3 style="font-size:15px;margin-bottom:6px;">🔑 Socket & Security Setup</h3>
       <p style="font-size:11px;color:var(--text-2);margin-bottom:10px;line-height:1.4;">
-        Saved masked on your local device only. Credentials remain hidden on screen.
+        Saved locally on your device only. Credentials remain masked on screen.
       </p>
       <label style="font-size:11px;color:var(--text-2);">Secret Account ID (Masked on Display)</label>
-      <input type="password" id="inAccountId" placeholder="Enter Account ID..." style="margin:4px 0 10px;" />
+      <input type="password" id="inAccountId" placeholder="Enter Account ID..." style="margin:4px 0 8px;" />
       <label style="font-size:11px;color:var(--text-2);">Upstox Market Data Socket Token</label>
-      <input type="password" id="inAccessToken" placeholder="Paste Upstox Access Token..." style="margin:4px 0 10px;" />
-      <label style="font-size:11px;color:var(--text-2);">Preferred Broker for Future Live Orders</label>
-      <select id="inBrokerChoice" style="margin:4px 0 12px;">
-        <option value="Decide Later (Paper Only)">Decide Later (Paper Only)</option>
-        <option value="Upstox">Upstox</option>
-        <option value="Sahi">Sahi</option>
-      </select>
+      <input type="password" id="inAccessToken" placeholder="Paste Upstox Access Token..." style="margin:4px 0 8px;" />
+      <label style="font-size:11px;color:var(--text-2);">Change App Security PIN / Password</label>
+      <input type="password" id="inNewAppPin" placeholder="Leave blank to keep existing PIN" style="margin:4px 0 10px;" />
       <div style="display:flex;gap:8px;">
-        <button class="btn-paper" style="flex:1;" onclick="saveDeviceCredentials()">Connect Live Socket</button>
+        <button class="btn-paper" style="flex:1;" onclick="saveDeviceCredentials()">Save & Connect</button>
         <button class="btn-sm" style="background:var(--red-bg);color:var(--red);" onclick="clearDeviceCredentials()">Clear</button>
         <button class="btn-sm" onclick="closeModal('authModal')">Close</button>
       </div>
@@ -731,7 +801,7 @@
   <!-- FLOW & FII BANDS MODAL -->
   <div class="modal-bg" id="flowModal">
     <div class="modal-box">
-      <h3 style="font-size:15px;margin-bottom:8px;">Update FII / DII Cash & Option Bands</h3>
+      <h3 style="font-size:15px;margin-bottom:8px;">Update FII / DII Cash & Option OI</h3>
       <label style="font-size:11px;color:var(--text-2);">FII Net Cash (₹ Cr)</label>
       <input type="number" id="inFii" value="1634" style="margin:4px 0 10px;" />
       <label style="font-size:11px;color:var(--text-2);">DII Net Cash (₹ Cr)</label>
@@ -746,7 +816,7 @@
   <!-- USD/INR MODAL -->
   <div class="modal-bg" id="usdModal">
     <div class="modal-box">
-      <h3 style="font-size:15px;margin-bottom:8px;">Update Live USD/INR & Crude</h3>
+      <h3 style="font-size:15px;margin-bottom:8px;">Update Live USD/INR Rate</h3>
       <label style="font-size:11px;color:var(--text-2);">USD/INR Exchange Rate (Current: 93.00)</label>
       <input type="number" step="0.01" id="inUsdInr" value="93.00" style="margin:4px 0 12px;" />
       <div style="display:flex;gap:8px;">
@@ -785,11 +855,13 @@
   </div>
 
   <script>
-    const STORE_KEY = "anuragpulse_master_v15";
-    const LEGACY_KEYS = ["anuragpulse_master_v14", "anuragpulse_master_v13", "anuragpulse_v12_state", "anuragpulse_v11_state"];
-    const QUOTE_CACHE_KEY = "anuragpulse_master_quotes_v15";
+    const STORE_KEY = "anuragpulse_master_v16";
+    const LEGACY_KEYS = ["anuragpulse_master_v15", "anuragpulse_master_v14", "anuragpulse_master_v13", "anuragpulse_v12_state", "anuragpulse_v11_state"];
+    const QUOTE_CACHE_KEY = "anuragpulse_master_quotes_v16";
 
     let appState = {
+      appPin: "",
+      bioCredId: "",
       accountId: "",
       accessToken: "",
       savedAt: 0,
@@ -815,9 +887,9 @@
     let chartCandles = [];
     let activeTimeframe = "1D";
 
-    // FII 4-Band Option Positioning State (Default calibrated to Nov 27 EOD Participant OI + Live Chain)
+    // Cross-Checked FII 4-Band Option Positioning State (Aligned with Nifty Futures ~25,745 & NSE EOD Participant OI)
     let fiiBands = {
-      callSellWallLow: 25900,
+      callSellWallLow: 25850,
       callSellWallHigh: 26100,
       putBuyZoneLow: 25500,
       putBuyZoneHigh: 25800,
@@ -869,6 +941,101 @@
       { sym: "BEL", key: "NSE_EQ|INE263A01024", low52: 240, high52: 435, theme: "DEFENCE ELECTRONICS", lotSize: 25, thesis: "Strong defence radar/EW order execution with healthy headroom below 52W peak." }
     ];
 
+    // --- BIOMETRIC FINGERPRINT (WEBAUTHN) & PIN/PASSWORD LOCK ENGINE ---
+    function initSecurityLock() {
+      const sub = document.getElementById("lockSubText");
+      const btn = document.getElementById("pinSubmitBtn");
+      const bioLabel = document.getElementById("bioBtnLabel");
+
+      if (!appState.appPin) {
+        sub.textContent = "Set your personal 4–6 digit PIN / Password to secure AnuragPulse Pro:";
+        btn.textContent = "Set PIN & Enter Terminal";
+        bioLabel.textContent = "Register Fingerprint / Biometric";
+      } else {
+        sub.textContent = "Enter your PIN / Password or use Fingerprint Biometric to unlock:";
+        btn.textContent = "Unlock Terminal";
+        bioLabel.textContent = appState.bioCredId ? "Unlock with Fingerprint / Biometric" : "Enable & Unlock with Fingerprint";
+      }
+    }
+
+    function handlePinSubmit() {
+      const val = (document.getElementById("lockPinInput").value || "").trim();
+      const errEl = document.getElementById("lockErrorMsg");
+      if (val.length < 4) {
+        errEl.textContent = "Please enter at least 4 characters/digits.";
+        return;
+      }
+      if (!appState.appPin) {
+        appState.appPin = val;
+        saveState();
+        unlockTerminalSuccess();
+        return;
+      }
+      if (val === appState.appPin) {
+        unlockTerminalSuccess();
+      } else {
+        errEl.textContent = "Incorrect PIN / Password. Try again or use Fingerprint.";
+      }
+    }
+
+    async function triggerBiometricAuth() {
+      const errEl = document.getElementById("lockErrorMsg");
+      if (!window.PublicKeyCredential) {
+        errEl.textContent = "Biometric WebAuthn not supported in this webview—use your PIN above.";
+        return;
+      }
+      try {
+        const challenge = new Uint8Array(32);
+        window.crypto.getRandomValues(challenge);
+
+        if (!appState.bioCredId) {
+          // Register device platform authenticator (Fingerprint / Face)
+          const cred = await navigator.credentials.create({
+            publicKey: {
+              challenge,
+              rp: { name: "AnuragPulse Pro" },
+              user: { id: new Uint8Array([1, 2, 3, 4]), name: "investor@local", displayName: "Investor" },
+              pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+              authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" },
+              timeout: 45000
+            }
+          });
+          if (cred) {
+            appState.bioCredId = btoa(String.fromCharCode(...new Uint8Array(cred.rawId)));
+            if (!appState.appPin) appState.appPin = "1909"; // Fallback default PIN if unlocked directly via biometric
+            saveState();
+            unlockTerminalSuccess();
+          }
+        } else {
+          const rawId = Uint8Array.from(atob(appState.bioCredId), c => c.charCodeAt(0));
+          const assertion = await navigator.credentials.get({
+            publicKey: {
+              challenge,
+              allowCredentials: [{ type: "public-key", id: rawId }],
+              userVerification: "required",
+              timeout: 45000
+            }
+          });
+          if (assertion) unlockTerminalSuccess();
+        }
+      } catch (e) {
+        errEl.textContent = "Fingerprint prompt cancelled or unavailable—enter your PIN above.";
+      }
+    }
+
+    function unlockTerminalSuccess() {
+      document.getElementById("lockErrorMsg").textContent = "";
+      document.getElementById("lockPinInput").value = "";
+      document.getElementById("appLockScreen").style.display = "none";
+      updateSentimentAndExhaustion();
+      if (!appState.accessToken) openAuthModal();
+    }
+
+    function lockTerminalNow() {
+      initSecurityLock();
+      document.getElementById("appLockScreen").style.display = "flex";
+    }
+
     // --- INDIAN RAILWAY STATION "TING-TONG" PA ANNOUNCEMENT CHIME ---
     function playRailwayTingTong() {
       try {
@@ -880,10 +1047,8 @@
           { freq: 659.25, overtone: 1318.50, start: 0.38, dur: 0.75 }
         ];
         notes.forEach(n => {
-          const oscMain = ctx.createOscillator();
-          const oscHarm = ctx.createOscillator();
-          const gainMain = ctx.createGain();
-          const gainHarm = ctx.createGain();
+          const oscMain = ctx.createOscillator(), oscHarm = ctx.createOscillator();
+          const gainMain = ctx.createGain(), gainHarm = ctx.createGain();
           oscMain.type = "sine"; oscHarm.type = "triangle";
           oscMain.frequency.setValueAtTime(n.freq, now + n.start);
           oscHarm.frequency.setValueAtTime(n.overtone, now + n.start);
@@ -911,28 +1076,26 @@
       for (let m = 1; m <= 13; m++) {
         const d = new Date(base.getFullYear(), base.getMonth() + m + 1, 0);
         while (d.getDay() !== 2) d.setDate(d.getDate() - 1);
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, "0");
-        const dd = String(d.getDate()).padStart(2, "0");
+        const yyyy = d.getFullYear(), mm = String(d.getMonth() + 1).padStart(2, "0"), dd = String(d.getDate()).padStart(2, "0");
         const iso = `${yyyy}-${mm}-${dd}`;
         options.push(`<option value="${iso}">${dd} ${monthNames[d.getMonth()]} ${yyyy} (M+${m})</option>`);
       }
       sel.innerHTML = options.join("");
     }
 
-    // --- SPEEDOMETER GAUGE RENDERER ---
+    // --- SPEEDOMETER GAUGE WITH SCORE IN CENTER DIAL ---
     function drawSpeedometer(canvasId, score0to100) {
       const canvas = document.getElementById(canvasId);
       if (!canvas) return;
       const dpr = window.devicePixelRatio || 1;
       const w = canvas.parentElement.clientWidth - 20;
-      const h = 105;
+      const h = 115;
       canvas.width = w * dpr; canvas.height = h * dpr;
       const ctx = canvas.getContext("2d");
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, w, h);
 
-      const cx = w / 2, cy = h - 14, radius = Math.min(w * 0.42, 78), lineW = 16;
+      const cx = w / 2, cy = h - 22, radius = Math.min(w * 0.42, 76), lineW = 16;
       const zones = [
         { color: "#dc2626", start: Math.PI, end: Math.PI * 1.2 },
         { color: "#f97316", start: Math.PI * 1.2, end: Math.PI * 1.4 },
@@ -945,46 +1108,60 @@
         ctx.strokeStyle = z.color; ctx.lineWidth = lineW; ctx.stroke();
       });
 
-      ctx.fillStyle = "#64748b"; ctx.font = "bold 8px sans-serif";
-      ctx.textAlign = "left"; ctx.fillText("STRONG SELL", cx - radius - 14, cy + 11);
-      ctx.textAlign = "center"; ctx.fillText("NEUTRAL", cx, cy - radius - 12);
-      ctx.textAlign = "right"; ctx.fillText("STRONG BUY", cx + radius + 14, cy + 11);
+      ctx.fillStyle = "#64748b"; ctx.font = "bold 7.5px sans-serif";
+      ctx.textAlign = "left"; ctx.fillText("STRONG SELL", cx - radius - 14, cy + 12);
+      ctx.textAlign = "center"; ctx.fillText("NEUTRAL", cx, cy - radius - 11);
+      ctx.textAlign = "right"; ctx.fillText("STRONG BUY", cx + radius + 14, cy + 12);
 
-      const clamped = Math.max(0, Math.min(100, score0to100));
+      // Needle
+      const clamped = Math.max(0, Math.min(100, Math.round(score0to100)));
       const angle = Math.PI + (clamped / 100) * Math.PI;
       ctx.beginPath(); ctx.moveTo(cx, cy);
-      ctx.lineTo(cx + Math.cos(angle) * (radius - 4), cy + Math.sin(angle) * (radius - 4));
-      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 3; ctx.stroke();
-      ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fillStyle = "#0f172a"; ctx.fill();
+      ctx.lineTo(cx + Math.cos(angle) * (radius - 6), cy + Math.sin(angle) * (radius - 6));
+      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.8; ctx.stroke();
+
+      // Center Dial Badge Displaying Score Out of 100
+      ctx.beginPath();
+      ctx.roundRect(cx - 26, cy - 12, 52, 22, 6);
+      ctx.fillStyle = "#0f172a";
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 10.5px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`${clamped}/100`, cx, cy + 3);
     }
 
     function updateSentimentAndExhaustion() {
       const n = getQ(INDEX_KEYS.NIFTY);
-      const v = getQ(INDEX_KEYS.VIX);
+      const sx = getQ(INDEX_KEYS.SENSEX);
       const niftySpot = n ? n.ltp : 25607.20;
-      const vixVal = v ? v.ltp : 16.55;
+      const sensexSpot = sx ? sx.ltp : 83339.26;
 
-      // 1-Year Range Exhaustion Meter (22,603 Low -> 26,373 Peak)
-      const low1Y = 22603, peak1Y = 26373;
-      const pctRange = Math.max(0, Math.min(100, Math.round(((niftySpot - low1Y) / (peak1Y - low1Y)) * 100)));
-      const ptsAboveLow = Math.round(niftySpot - low1Y);
-      document.getElementById("exPctLabel").textContent = `${pctRange}% of 1Y Range (+${ptsAboveLow.toLocaleString("en-IN")} pts)`;
-      document.getElementById("exCurrentPin").style.left = `${Math.max(8, Math.min(92, pctRange))}%`;
-      document.getElementById("exCurrentPin").textContent = `Nifty ${niftySpot.toLocaleString("en-IN")}`;
+      // 1. Nifty 1-Year Range Bar (22,180 Low -> 26,373 Peak)
+      const nLow = 22180, nPeak = 26373;
+      const nPct = Math.max(2, Math.min(98, Math.round(((niftySpot - nLow) / (nPeak - nLow)) * 100)));
+      document.getElementById("niftyExPct").textContent = `${nPct}% (+${Math.round(niftySpot - nLow).toLocaleString("en-IN")} pts)`;
+      document.getElementById("niftyCurPin").style.left = `${nPct}%`;
+      document.getElementById("niftyCurPin").textContent = `▼ ${Math.round(niftySpot).toLocaleString("en-IN")}`;
 
-      // Global Macro Score (US 10Y 4.94%, Brent $94.5, INR 93.00, Gold +3%)
+      // 2. Sensex 1-Year Range Bar (71,293 Low -> 86,159 Peak)
+      const sLow = 71293, sPeak = 86159;
+      const sPct = Math.max(2, Math.min(98, Math.round(((sensexSpot - sLow) / (sPeak - sLow)) * 100)));
+      document.getElementById("sensexExPct").textContent = `${sPct}% (+${Math.round(sensexSpot - sLow).toLocaleString("en-IN")} pts)`;
+      document.getElementById("sensexCurPin").style.left = `${sPct}%`;
+      document.getElementById("sensexCurPin").textContent = `▼ ${Math.round(sensexSpot).toLocaleString("en-IN")}`;
+
+      // Global Sentiments Score
       let globalScore = 36;
       if (appState.usdInr >= 93.0) globalScore -= 4;
       if (appState.brentCrude > 95) globalScore -= 4;
       globalScore = Math.max(10, Math.min(85, globalScore));
 
-      // Nifty Cycle & FII F&O Score (Accounts for 1Y Peak Exhaustion + FII -92.8K Index Fut & -1.64L Calls)
-      let indiaScore = 42; // Exhausted / Hedged near 26,000 ceiling
-      if (niftySpot <= fiiBands.putSellFloorHigh + 50) {
-        indiaScore = 72; // High-probability rebound zone after 400-500 pt correction
-      } else if (niftySpot >= fiiBands.callSellWallLow) {
-        indiaScore = 30; // Right inside FII Call-Selling Wall -> High Pullback Risk
-      }
+      // Nifty Cycle & FII F&O Score
+      let indiaScore = 42;
+      if (niftySpot <= fiiBands.putSellFloorHigh + 50) indiaScore = 72;
+      else if (niftySpot >= fiiBands.callSellWallLow) indiaScore = 30;
 
       const getZoneMeta = sc => {
         if (sc < 25) return { label: "STRONG SELL", cls: "red" };
@@ -997,28 +1174,21 @@
       const gMeta = getZoneMeta(globalScore);
       const iMeta = getZoneMeta(indiaScore);
 
-      document.getElementById("globalGaugeLabel").textContent = `${gMeta.label} (${globalScore}/100)`;
+      document.getElementById("globalGaugeLabel").textContent = gMeta.label;
       document.getElementById("globalGaugeLabel").className = `gauge-verdict ${gMeta.cls}`;
       document.getElementById("globalGaugeFactors").textContent = `US 10Y ${appState.us10YYield}% • Brent $${appState.brentCrude} • INR ₹${appState.usdInr.toFixed(2)}`;
 
-      document.getElementById("indiaGaugeLabel").textContent = `${iMeta.label} (${indiaScore}/100)`;
+      document.getElementById("indiaGaugeLabel").textContent = iMeta.label;
       document.getElementById("indiaGaugeLabel").className = `gauge-verdict ${iMeta.cls}`;
       document.getElementById("indiaGaugeFactors").textContent = `FII Fut -92.8K • Short Calls -1.64L • Long Puts +3.14L`;
 
       drawSpeedometer("globalGaugeCanvas", globalScore);
       drawSpeedometer("indiaGaugeCanvas", indiaScore);
 
-      // Update FII 4-Band Labels
       document.getElementById("bandSellCe").textContent = `${fiiBands.callSellWallLow.toLocaleString("en-IN")} – ${fiiBands.callSellWallHigh.toLocaleString("en-IN")}`;
       document.getElementById("bandBuyPe").textContent = `${fiiBands.putBuyZoneLow.toLocaleString("en-IN")} – ${fiiBands.putBuyZoneHigh.toLocaleString("en-IN")}`;
       document.getElementById("bandSellPe").textContent = `${fiiBands.putSellFloorLow.toLocaleString("en-IN")} – ${fiiBands.putSellFloorHigh.toLocaleString("en-IN")}`;
       document.getElementById("bandBuyCe").textContent = `${fiiBands.callReEntryLow.toLocaleString("en-IN")} – ${fiiBands.callReEntryHigh.toLocaleString("en-IN")}`;
-
-      // Plain-English Layman Forecast
-      document.getElementById("laymanForecastText").innerHTML = `
-        <strong>Where Nifty Stands:</strong> Nifty (<strong>${niftySpot.toLocaleString("en-IN")}</strong>) has already surged <strong>+${ptsAboveLow.toLocaleString("en-IN")} pts</strong> from 22,603 and is sitting at <strong>${pctRange}%</strong> of its 1-year range near the 26,373 peak. Global weather is stormy (US 10Y Yield <strong>${appState.us10YYield}%</strong>, Brent Oil <strong>$${appState.brentCrude}</strong>, Rupee at <strong>₹${appState.usdInr.toFixed(2)}</strong>, Gold <strong>+3%</strong>).<br/>
-        <strong>Next 1–4 Sessions Plan:</strong> Big players sold 1.64L Calls at <strong>${fiiBands.callSellWallLow}–${fiiBands.callSellWallHigh}</strong> and hold 3.14L Puts. Buy a <strong>29 Dec Put</strong> on bounces near <strong>25,850–26,000</strong>, then book profit and switch to a <strong>29 Dec Call</strong> after a <strong>400–500 pt</strong> drop into <strong>${fiiBands.putSellFloorLow}–${fiiBands.putSellFloorHigh}</strong>.
-      `;
     }
 
     function togglePrivacyMask() {
@@ -1072,6 +1242,7 @@
         if (cached) liveQuotes = JSON.parse(cached);
       } catch (e) {}
 
+      initSecurityLock();
       document.getElementById("lotInput").value = appState.lots;
       document.getElementById("lotTag").textContent = appState.lots;
       document.getElementById("protMode").value = appState.protMode;
@@ -1087,7 +1258,6 @@
         reconnectSocketAndSync();
       } else {
         setConnBadge(false, "● SOCKET OFFLINE (TAP SETUP)");
-        openAuthModal();
       }
     }
 
@@ -1097,12 +1267,8 @@
 
     function toggleAutoPaper() {
       appState.autoPaperEnabled = !appState.autoPaperEnabled;
-      saveState();
-      updateAutoTradeUI();
-      if (appState.autoPaperEnabled) {
-        playRailwayTingTong();
-        evaluateAutoPaperTrigger();
-      }
+      saveState(); updateAutoTradeUI();
+      if (appState.autoPaperEnabled) { playRailwayTingTong(); evaluateAutoPaperTrigger(); }
     }
 
     function updateAutoTradeUI() {
@@ -1121,23 +1287,23 @@
       appState.lots = Math.max(1, parseInt(document.getElementById("lotInput").value) || 1);
       appState.protMode = document.getElementById("protMode").value;
       document.getElementById("lotTag").textContent = appState.lots;
-      saveState();
-      renderOpportunities();
+      saveState(); renderOpportunities();
     }
 
     function openAuthModal() {
       document.getElementById("inAccountId").value = appState.accountId || "";
       document.getElementById("inAccessToken").value = appState.accessToken || "";
-      document.getElementById("inBrokerChoice").value = appState.brokerChoice || "Decide Later (Paper Only)";
+      document.getElementById("inNewAppPin").value = "";
       openModal("authModal");
     }
 
     function saveDeviceCredentials() {
       const acct = document.getElementById("inAccountId").value.trim();
       const tok = document.getElementById("inAccessToken").value.trim();
-      const broker = document.getElementById("inBrokerChoice").value;
+      const newPin = document.getElementById("inNewAppPin").value.trim();
       if (!acct || !tok) { alert("Please enter both Account ID and Upstox Socket Token."); return; }
-      appState.accountId = acct; appState.accessToken = tok; appState.savedAt = Date.now(); appState.brokerChoice = broker;
+      appState.accountId = acct; appState.accessToken = tok; appState.savedAt = Date.now();
+      if (newPin.length >= 4) appState.appPin = newPin;
       saveState(); updatePrivacyDisplay(); closeModal("authModal");
       setConnBadge(true, "● CONNECTING SOCKET...");
       reconnectSocketAndSync();
@@ -1549,7 +1715,6 @@
       notifyUser(`🔔 TING-TONG! AUTO-EXECUTED ${confirmed.title} @ ₹${confirmed.ltp}`);
     }
 
-    // --- BLACK-SCHOLES GREEKS CALCULATOR ---
     function normPdf(x) { return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI); }
     function normCdf(x) {
       const t = 1 / (1 + 0.2316419 * Math.abs(x));
@@ -1598,7 +1763,6 @@
         }
         if (expDate.startsWith("2026-12") && idxVal === "NSE_INDEX|Nifty 50") {
           decOptionChain = json.data;
-          // Auto-calibrate FII Call-Selling Wall & Put-Selling Floor from highest live OI strikes
           let maxCeOi = 0, maxCeStrike = 26000, maxPeOi = 0, maxPeStrike = 25100;
           json.data.forEach(r => {
             const cOi = r.call_options?.market_data?.oi || 0;
@@ -1606,7 +1770,7 @@
             if (r.strike_price >= 25800 && cOi > maxCeOi) { maxCeOi = cOi; maxCeStrike = r.strike_price; }
             if (r.strike_price <= 25500 && pOi > maxPeOi) { maxPeOi = pOi; maxPeStrike = r.strike_price; }
           });
-          fiiBands.callSellWallLow = maxCeStrike - 100;
+          fiiBands.callSellWallLow = maxCeStrike - 150;
           fiiBands.callSellWallHigh = maxCeStrike + 100;
           fiiBands.putSellFloorLow = maxPeStrike - 100;
           fiiBands.putSellFloorHigh = maxPeStrike + 100;
@@ -1662,11 +1826,16 @@
 
     function renderAerial() {
       const n = getQ(INDEX_KEYS.NIFTY);
+      const sx = getQ(INDEX_KEYS.SENSEX);
       const v = getQ(INDEX_KEYS.VIX);
 
       document.getElementById("liveNifty").textContent = n ? n.ltp.toLocaleString("en-IN") : "--";
       document.getElementById("liveNiftyChg").textContent = n ? `${n.chg >= 0 ? "+" : ""}${n.chg} (${n.pct}%)` : "Socket Ready";
       document.getElementById("liveNiftyChg").className = `metric-sub ${n && n.chg >= 0 ? "green" : "red"}`;
+
+      document.getElementById("liveBnf").textContent = sx ? sx.ltp.toLocaleString("en-IN") : "--";
+      document.getElementById("liveBnfChg").textContent = sx ? `${sx.chg >= 0 ? "+" : ""}${sx.chg} (${sx.pct}%)` : "Socket Ready";
+      document.getElementById("liveBnfChg").className = `metric-sub ${sx && sx.chg >= 0 ? "green" : "red"}`;
 
       document.getElementById("liveVix").textContent = v ? v.ltp.toFixed(2) : "--";
       document.getElementById("vixRegime").textContent = "Cheap Put Insurance";
@@ -1721,7 +1890,6 @@
       }
     }
 
-    // --- TWO-STEP REVERSAL STRATEGY + HEADROOM EQUITIES BUILDER ---
     function buildDynamicOpportunities() {
       const n = getQ(INDEX_KEYS.NIFTY);
       const list = [];
@@ -1729,7 +1897,7 @@
       if (n && decOptionChain.length > 0) {
         const atmStrike = Math.round(n.ltp / 100) * 100;
 
-        // STEP 1 SETUP: Long-Validity 29 Dec Put on Bounce into Call-Selling Wall (25,850 - 26,000)
+        // STEP 1 SETUP: Long-Validity 29 Dec Put on Bounce into Call-Selling Wall (25,850 - 26,100)
         const putRow = decOptionChain.find(r => r.strike_price === 25600) || decOptionChain.find(r => r.strike_price === atmStrike) || decOptionChain[0];
         const pe = putRow?.put_options?.market_data;
         if (pe && pe.ltp) {
@@ -1746,8 +1914,8 @@
             gateType: nearWall ? "GO_SELL" : "WAIT",
             gateText: nearWall
               ? `🔴 AT FII CALL-SELLING WALL (${fiiBands.callSellWallLow}–${fiiBands.callSellWallHigh}) — BUY 29 DEC PUT`
-              : `⏳ STEP 1 TRIGGER: BUY PUT IF NIFTY BOUNCES TO 25,850–26,000 CALL WALL`,
-            reason: "FIIs sold -1.64L Calls at 25,900–26,100 & hold +3.14L Puts. Ride the 400–500 pt institutional pullback."
+              : `⏳ STEP 1 TRIGGER: BUY PUT IF NIFTY BOUNCES TO 25,850–26,100 CALL WALL`,
+            reason: "FIIs sold -1,63,977 Calls (~₹3,690 Cr) at 25,850–26,100 & hold +3,14,421 Puts (~₹6,130 Cr)."
           });
         }
 
@@ -1773,7 +1941,7 @@
           });
         }
 
-        // Hedged Bear Put Spread (Risk-Capped Downside Hedge)
+        // Hedged Bear Put Spread
         const longPutRow = decOptionChain.find(r => r.strike_price === atmStrike);
         const shortPutRow = decOptionChain.find(r => r.strike_price === atmStrike - 400);
         const p1 = longPutRow?.put_options?.market_data?.ltp;
@@ -1934,22 +2102,22 @@
           analysis = `Weekly options decay fast. Use <strong>29 Dec 2026</strong> or <strong>28 Jan 2027</strong> monthly contracts.`;
           plan = `Select M+1 or M+2 expiry in the 13M Chain tab.`;
         } else if (isPut && action === "BUY") {
-          verdict = niftySpot > fiiBands.putSellFloorHigh ? "✅ ALIGNED WITH FII PUT POSITIONING (+3.14L LONG PUTS)" : "⚠️ AT PUT-SELLING FLOOR — BOOK PROFIT & SWITCH TO CALL";
+          verdict = niftySpot > fiiBands.putSellFloorHigh ? "✅ ALIGNED WITH FII PUT POSITIONING (+3,14,421 LONG PUTS)" : "⚠️ AT PUT-SELLING FLOOR — BOOK PROFIT & SWITCH TO CALL";
           colorCls = niftySpot > fiiBands.putSellFloorHigh ? "green" : "amber";
-          analysis = `FIIs sold -1.64L Calls at <strong>${fiiBands.callSellWallLow}–${fiiBands.callSellWallHigh}</strong> and hold +3.14L Puts. Holding a 29 Dec Put works down to the <strong>${fiiBands.putSellFloorLow}–${fiiBands.putSellFloorHigh} Put-Selling Floor</strong>.`;
+          analysis = `FIIs hold <strong>-1,63,977 net short Calls (~₹3,690 Cr)</strong> at <strong>${fiiBands.callSellWallLow}–${fiiBands.callSellWallHigh}</strong> and <strong>+3,14,421 net long Puts (~₹6,130 Cr)</strong>. Holding a 29 Dec Put remains favorable down to the <strong>${fiiBands.putSellFloorLow}–${fiiBands.putSellFloorHigh} Put-Selling Floor</strong>.`;
           const sl = price ? (price * 0.85).toFixed(1) : "15% below entry";
           const t1 = price ? (price * 1.25).toFixed(1) : "+25% gain";
           const t2 = price ? (price * 1.48).toFixed(1) : "+48% gain";
-          plan = `Entry: ₹${price || "Market"} | Stop Loss: ₹${sl} | Target 1: ₹${t1} | Target 2: ₹${t2} (Exit Put & buy Call near 25,100).`;
+          plan = `Entry: ₹${price || "Market"} | Stop Loss: ₹${sl} | Target 1: ₹${t1} | Target 2: ₹${t2} (Book Put & buy Call near 25,100).`;
         } else {
           verdict = niftySpot <= fiiBands.callReEntryHigh + 50 ? "🟢 STEP 2 RE-ENTRY ZONE — BUY DISCOUNTED CALL" : "⏳ WAIT FOR 400–500 PT CORRECTION INTO 25,000–25,200";
           colorCls = niftySpot <= fiiBands.callReEntryHigh + 50 ? "green" : "amber";
-          analysis = `Nifty has already surged +3,389 pts from 22,603 and faces an FII Call-Selling Wall at <strong>${fiiBands.callSellWallLow}–${fiiBands.callSellWallHigh}</strong>. Wait for a dip into <strong>${fiiBands.callReEntryLow}–${fiiBands.callReEntryHigh}</strong> to buy cheap Calls.`;
+          analysis = `Nifty sits at 81.7% of its 1Y range below an FII Call-Selling Wall at <strong>${fiiBands.callSellWallLow}–${fiiBands.callSellWallHigh}</strong>. Wait for a dip into <strong>${fiiBands.callReEntryLow}–${fiiBands.callReEntryHigh}</strong> to buy cheap Calls.`;
           plan = `Target Re-Entry Spot: 25,050–25,200 | SL: 15% below premium.`;
         }
       } else if (seg === "COMMODITY") {
-        verdict = "🟢 SAFE-HAVEN TAILWIND (GOLD +3% / BRENT $94+)"; colorCls = "green";
-        analysis = `Middle East tanker/refinery strikes, US 10Y yield volatility, and INR at ₹${appState.usdInr.toFixed(2)} support MCX Gold & Silver on dips.`;
+        verdict = "🟢 SAFE-HAVEN TAILWIND (GOLD +3.05% / BRENT $94.50)"; colorCls = "green";
+        analysis = `Middle East tanker/refinery strikes, US 10Y yields at 4.94%, and INR at ₹${appState.usdInr.toFixed(2)} support MCX Gold & Silver on dips.`;
         plan = `Buy on intraday dips with a 1.5% trailing stop-loss.`;
       } else {
         const match = WATCHLIST_STOCKS.find(s => sym.includes(s.sym));
@@ -2046,7 +2214,7 @@
       const opp = buildDynamicOpportunities().find(x => x.id === id);
       if (!opp) return;
       document.getElementById("algoJsonBox").value = JSON.stringify({
-        strategy: "AnuragPulse_v15_4Band_TwoStep",
+        strategy: "AnuragPulse_v16_4Band_TwoStep",
         fii_4_bands: fiiBands,
         symbol: opp.title, side: opp.side, quantity: appState.lots * opp.lotSize,
         entry: opp.entry, target_1: opp.t1, target_2: opp.t2, stop_loss: opp.sl
