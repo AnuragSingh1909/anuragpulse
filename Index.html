@@ -32,10 +32,10 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg-base); color: var(--text-1); padding-bottom: 86px; }
 
-    /* App Entry Security Lock Overlay (PIN/Password + Biometric Fingerprint) */
+    /* App Entry Security Lock Overlay */
     #appLockScreen {
       position: fixed; inset: 0; z-index: 9999; background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
-      display: flex; align-items: center; justify-content: center; padding: 20px; color: #f8fafc;
+      display: none; align-items: center; justify-content: center; padding: 20px; color: #f8fafc;
     }
     .lock-card {
       background: #ffffff; color: #0f172a; border-radius: 18px; padding: 22px 18px; width: 100%; max-width: 380px;
@@ -51,39 +51,51 @@
       padding: 11px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; margin-top: 8px;
       display: flex; align-items: center; justify-content: center; gap: 6px;
     }
+    .forgot-link {
+      display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 700; color: #2563eb;
+      background: none; border: none; text-decoration: underline; cursor: pointer;
+    }
 
     .topbar {
       position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border); padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding: 10px 10px; display: flex; justify-content: space-between; align-items: center;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
-    .brand { display: flex; align-items: center; gap: 7px; }
+    .brand { display: flex; align-items: center; gap: 6px; }
     .brand-icon {
-      width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #2563eb, #059669);
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #fff;
+      width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #2563eb, #059669);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; color: #fff;
     }
-    .brand h1 { font-size: 13px; font-weight: 800; color: var(--text-1); display: flex; align-items: center; gap: 4px; }
+    .brand h1 { font-size: 12.5px; font-weight: 800; color: var(--text-1); display: flex; align-items: center; gap: 4px; }
     .privacy-pill {
-      font-size: 9.5px; font-weight: 700; color: var(--text-3); background: var(--bg-input);
-      border: 1px solid var(--border); padding: 1px 6px; border-radius: 5px; cursor: pointer;
+      font-size: 9px; font-weight: 700; color: var(--text-3); background: var(--bg-input);
+      border: 1px solid var(--border); padding: 1px 5px; border-radius: 5px; cursor: pointer;
     }
-    .badge { font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 99px; display: inline-flex; align-items: center; gap: 4px; }
+    .badge { font-size: 8.5px; font-weight: 800; padding: 2px 6px; border-radius: 99px; display: inline-flex; align-items: center; gap: 3px; }
     .badge-off { background: var(--red-bg); color: var(--red); border: 1px solid #fca5a5; }
     .badge-live { background: var(--green-bg); color: var(--green); border: 1px solid #6ee7b7; }
-    .top-actions { display: flex; gap: 4px; }
+    .top-actions { display: flex; gap: 3.5px; }
     .btn-sm {
       border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-1);
-      padding: 6px 7px; border-radius: 8px; font-size: 10px; font-weight: 700; cursor: pointer;
+      padding: 5px 6.5px; border-radius: 8px; font-size: 10px; font-weight: 700; cursor: pointer;
     }
     .btn-connect { background: linear-gradient(135deg, #2563eb, #4f46e5); border: none; color: #fff; }
     #alertToast {
-      display: none; position: sticky; top: 51px; z-index: 49; background: linear-gradient(90deg, #059669, #2563eb);
+      display: none; position: sticky; top: 50px; z-index: 49; background: linear-gradient(90deg, #059669, #2563eb);
       color: #fff; padding: 8px 14px; font-size: 11px; font-weight: 700; justify-content: space-between; align-items: center;
     }
+    #alertToast.panic-toast { background: linear-gradient(90deg, #dc2626, #991b1b); }
+
     .container { max-width: 700px; margin: 0 auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
     .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
     .step-pill { background: #dbeafe; color: #1d4ed8; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; }
+
+    /* Institutional Position Shift Alert Banner */
+    .shift-banner {
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff); border: 1px solid #a5b4fc; border-left: 4px solid #4f46e5;
+      border-radius: 10px; padding: 9px 11px; font-size: 10.5px; line-height: 1.45; margin-bottom: 10px; color: var(--text-1);
+    }
 
     /* Dual 1-Year Range Bars (Nifty & Sensex) with Arrow Markers */
     .dual-range-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
@@ -135,7 +147,7 @@
       border-radius: 10px; padding: 11px 12px; font-size: 11px; line-height: 1.5; margin-bottom: 10px; color: var(--text-2);
     }
 
-    /* FII 4-Band Option Positioning Matrix */
+    /* Short-Term vs Long-Term Option OI + Futures Cross-Check Matrix */
     .fii-box-wrap {
       background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 10px;
     }
@@ -143,6 +155,9 @@
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; text-align: center;
     }
     .fii-oi-chip { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 4px; font-size: 10px; }
+    .horizon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
+    @media (max-width: 480px) { .horizon-grid { grid-template-columns: 1fr; } }
+    .horizon-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px; padding: 8px 9px; font-size: 10.5px; }
     .band-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     @media (max-width: 480px) { .band-grid { grid-template-columns: 1fr; } }
     .band-card { border-radius: 9px; padding: 8px 9px; font-size: 10.5px; border: 1px solid var(--border); }
@@ -207,9 +222,9 @@
       background: #f3e8ff; border: 1px solid #d8b4fe;
       border-radius: 10px; padding: 9px 11px; margin-bottom: 10px; font-size: 11px;
     }
-    .seg-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 12px; }
+    .seg-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 12px; }
     .seg-tab {
-      padding: 7px 2px; text-align: center; border-radius: 8px; font-size: 10px; font-weight: 700;
+      padding: 7px 2px; text-align: center; border-radius: 8px; font-size: 9.5px; font-weight: 700;
       background: var(--bg-input); border: 1px solid var(--border); color: var(--text-2); cursor: pointer;
     }
     .seg-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 800; }
@@ -301,21 +316,40 @@
 </head>
 <body>
 
-  <!-- BIOMETRIC FINGERPRINT & PIN/PASSWORD SECURITY GATE -->
+  <!-- BIOMETRIC FINGERPRINT & PIN/PASSWORD SECURITY GATE (WITH FORGOT PIN ACCOUNT-ID RECOVERY) -->
   <div id="appLockScreen">
     <div class="lock-card">
       <div class="lock-logo">AP</div>
       <h2 style="font-size:16px;font-weight:900;margin-bottom:4px;">AnuragPulse Pro Security</h2>
       <p id="lockSubText" style="font-size:11px;color:#64748b;margin-bottom:12px;">
-        Create a 4–6 digit PIN / Password or enable Fingerprint Biometric unlock.
+        Enter your PIN / Password or use Fingerprint Biometric unlock.
       </p>
 
-      <input type="password" id="lockPinInput" placeholder="Enter PIN / Password..." style="text-align:center;font-size:15px;letter-spacing:3px;margin-bottom:8px;" onkeyup="if(event.key==='Enter') handlePinSubmit()" />
-      <button class="btn-paper" style="width:100%;padding:10px;font-size:12px;" id="pinSubmitBtn" onclick="handlePinSubmit()">Unlock Terminal</button>
+      <div id="pinEntryPanel">
+        <input type="password" id="lockPinInput" placeholder="Enter PIN / Password..." style="text-align:center;font-size:15px;letter-spacing:3px;margin-bottom:8px;" onkeyup="if(event.key==='Enter') handlePinSubmit()" />
+        <button class="btn-paper" style="width:100%;padding:10px;font-size:12px;" id="pinSubmitBtn" onclick="handlePinSubmit()">Unlock Terminal</button>
 
-      <button class="bio-btn" id="bioUnlockBtn" onclick="triggerBiometricAuth()">
-        <span>👆</span> <span id="bioBtnLabel">Unlock with Fingerprint / Biometric</span>
-      </button>
+        <button class="bio-btn" id="bioUnlockBtn" onclick="triggerBiometricAuth()">
+          <span>👆</span> <span id="bioBtnLabel">Unlock with Fingerprint / Biometric</span>
+        </button>
+
+        <button class="forgot-link" id="forgotPinBtn" onclick="toggleForgotPinPanel(true)">Forgot PIN? Reset via Account ID</button>
+      </div>
+
+      <!-- FORGOT PIN RECOVERY PANEL (NO DATA LOSS) -->
+      <div id="forgotPinPanel" class="hidden" style="text-align:left;margin-top:8px;">
+        <div style="font-size:11px;color:#334155;margin-bottom:8px;background:#f1f5f9;padding:8px;border-radius:8px;">
+          Verify your locally saved <strong>Upstox Account ID</strong> to set a new PIN without losing your saved token or paper trades.
+        </div>
+        <label style="font-size:10.5px;font-weight:700;color:#475569;">Saved Account ID</label>
+        <input type="text" id="recoverAcctInput" placeholder="e.g. 84BKKN" style="margin:3px 0 8px;" />
+        <label style="font-size:10.5px;font-weight:700;color:#475569;">New 4–6 Digit PIN / Password</label>
+        <input type="password" id="recoverNewPinInput" placeholder="Enter new PIN..." style="margin:3px 0 10px;" />
+        <div style="display:flex;gap:6px;">
+          <button class="btn-paper" style="flex:1;" onclick="executePinRecovery()">Reset PIN & Unlock</button>
+          <button class="btn-sm" onclick="toggleForgotPinPanel(false)">Back</button>
+        </div>
+      </div>
 
       <div id="lockErrorMsg" style="font-size:11px;color:#dc2626;font-weight:700;margin-top:8px;"></div>
     </div>
@@ -329,13 +363,14 @@
           AnuragPulse Pro
           <span class="privacy-pill" id="acctMaskBtn" onclick="togglePrivacyMask()" title="Tap to reveal/hide ID">••••</span>
         </h1>
-        <span id="connBadge" class="badge badge-off">● SOCKET OFFLINE (TAP SETUP)</span>
+        <span id="connBadge" class="badge badge-off">● SOCKET OFFLINE</span>
       </div>
     </div>
     <div class="top-actions">
       <button class="btn-sm" onclick="lockTerminalNow()" title="Lock App">🔒</button>
-      <button class="btn-sm" onclick="playRailwayTingTong()" title="Test Railway Ting-Tong Chime">🔔</button>
-      <button class="btn-sm" onclick="reconnectSocketAndSync()">↻ Sync</button>
+      <button class="btn-sm" onclick="playRailwayTingTong()" title="Railway Ting-Tong Chime">🔔</button>
+      <button class="btn-sm" style="color:var(--red);" onclick="playPanicSiren()" title="Test Loud Panic/Reversal Siren">🚨</button>
+      <button class="btn-sm" onclick="forceFullSync()" title="Refresh Forecast & Lists Now">↻ Sync</button>
       <button class="btn-sm btn-connect" onclick="openAuthModal()">🔑 Setup</button>
     </div>
   </header>
@@ -347,12 +382,20 @@
 
   <main class="container">
 
-    <!-- PAGE 1: DUAL 1Y RANGE BARS + GLOBAL SENTIMENTS + FII 4-BAND MATRIX -->
+    <!-- PAGE 1: DUAL 1Y RANGE BARS + FII/DII POSITION SHIFT + SHORT/LONG OPTION OI + FUTURES CROSS-CHECK -->
     <div id="view-aerial">
       <section class="card">
         <div class="card-header">
-          <span class="step-pill">Page 1 • Market Forecast & FII 4-Band Option Box</span>
+          <span class="step-pill">Page 1 • Market Forecast & Institutional OI Matrix</span>
           <span style="font-size:10px;color:var(--text-2);" id="lastTickTime">Socket Ready</span>
+        </div>
+
+        <!-- FII / DII POSITION-SHIFT TRACKER IN AERIAL VIEW SUMMARY -->
+        <div class="shift-banner" id="fiiShiftBanner">
+          <strong style="color:#4338ca;">🔄 FII / DII POSITION-SHIFT MONITOR (LIVE + EOD):</strong>
+          <div id="fiiShiftText" style="margin-top:2px;">
+            FIIs remain heavily net short Index Futures (<strong>-92,872 contracts</strong>) & net short Calls (<strong>-1,63,977</strong>), while DIIs & passive MSCI rebalance flows absorbed intraday dips near VWAP. Watching Futures Basis & Short-Term Call OI for any sudden short-covering shift.
+          </div>
         </div>
 
         <!-- 1. DUAL 1-YEAR RANGE BARS (NIFTY 50 & BSE SENSEX WITH DIRECTIONAL ARROWS) -->
@@ -363,9 +406,9 @@
               <span id="niftyExPct" style="font-weight:900;color:var(--red);">81.7% (Near Ceiling)</span>
             </div>
             <div class="ex-bar-track">
-              <span class="ex-arrow-cur" id="niftyCurPin" style="left:82%;">▼ 25,607</span>
-              <span class="ex-arrow-sup" style="left:69%;">▲ Floor 25,100</span>
-              <span class="ex-arrow-res" style="left:91%;">▲ Wall 26,000</span>
+              <span class="ex-arrow-cur" id="niftyCurPin" style="left:82%;">▼ 25,887</span>
+              <span class="ex-arrow-sup" id="niftyFloorPin" style="left:69%;">▲ Floor 25,100</span>
+              <span class="ex-arrow-res" id="niftyWallPin" style="left:91%;">▲ Wall 26,000</span>
             </div>
             <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:700;color:var(--text-2);">
               <span>1Y Low: 22,180</span>
@@ -406,7 +449,7 @@
           </div>
         </div>
 
-        <!-- 4 CORE LIVE DRIVERS -->
+        <!-- 4 CORE LIVE SOCKET NUMBERS -->
         <div class="macro-four">
           <div class="metric-box">
             <div class="metric-lbl">NIFTY 50 SOCKET</div>
@@ -421,7 +464,7 @@
           <div class="metric-box">
             <div class="metric-lbl">INDIA VIX (FEAR)</div>
             <div class="metric-val amber" id="liveVix">--</div>
-            <div class="metric-sub" id="vixRegime">Cheap Put Insurance</div>
+            <div class="metric-sub" id="vixRegime">Volatility Monitor</div>
           </div>
           <div class="metric-box">
             <div class="metric-lbl">USD/INR & FII USD</div>
@@ -430,22 +473,25 @@
           </div>
         </div>
 
-        <!-- 3. MARKET FORECAST & CROSS-CHECKED FII DERIVATIVES EXPOSURE (CONTRACTS + ₹ CR + STRIKES) -->
+        <!-- 3. CALM MARKET FORECAST (UPDATED EVERY 45s SO YOU CAN READ WITHOUT FLICKER) -->
         <div class="forecast-box">
-          <div style="font-weight:900;color:#1d4ed8;margin-bottom:4px;">🧭 Market Forecast & Cross-Checked FII Positioning (Next 1–4 Sessions):</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <strong style="color:#1d4ed8;">🧭 Market Forecast & FII Positioning (Updates every 45s):</strong>
+            <span style="font-size:9px;color:var(--text-3);" id="forecastSyncTag">Stabilized</span>
+          </div>
           <div id="marketForecastText">
-            <strong>1. Cycle & Macro Alignment:</strong> Nifty (<strong>25,607</strong>) and Sensex (<strong>83,339</strong>) have surged <strong>+3,427 pts</strong> and <strong>+12,046 pts</strong> off their 1-year lows and sit at <strong>~81%</strong> of their 1-year range. Meanwhile, <strong>Global Sentiments</strong> remain adverse (US 10Y Yield <strong>4.94%</strong>, Brent Crude <strong>$94.50</strong>, Gold <strong>+3.05%</strong>, INR <strong>₹93.00</strong>).<br/>
-            <strong>2. Cross-Checked FII F&O Exposure (Contracts & Value):</strong><br/>
-            • <strong>Index Futures:</strong> Net Short <strong>-92,872 contracts</strong> (<strong>~₹15,540 Cr</strong>) — 77.9% short against Nifty Dec Futures (<strong>~25,745</strong>), creating resistance at <strong>25,850–26,050</strong>.<br/>
-            • <strong>Call Options (`CE`):</strong> Net Short <strong>-1,63,977 contracts</strong> (<strong>~₹27,450 Cr</strong> notional / <strong>~₹3,690 Cr</strong> net premium sold) concentrated in the <strong>25,850–26,100 Call-Selling Wall</strong>.<br/>
-            • <strong>Put Options (`PE`):</strong> Net Long <strong>+3,14,421 contracts</strong> (<strong>~₹52,300 Cr</strong> notional / <strong>~₹6,130 Cr</strong> net premium held) positioned across <strong>25,500–25,800</strong> (Put-Buying) down to the <strong>25,000–25,200</strong> Put-Selling / Profit-Booking Floor.
+            <strong>1. Cycle & Macro Alignment:</strong> Nifty & Sensex sit at <strong>~82%</strong> of their 1-year range below major overhead supply, while <strong>Global Sentiments</strong> remain adverse (US 10Y Yield <strong>4.94%</strong>, Brent Crude <strong>$94.50</strong>, Gold <strong>+3.05%</strong>, INR <strong>₹93.00</strong>).<br/>
+            <strong>2. FII F&O Exposure & Stop-Loss Pain Zones:</strong><br/>
+            • <strong>Index Futures:</strong> Net Short <strong>-92,872 contracts (~₹15,540 Cr)</strong>.<br/>
+            • <strong>Call Options (`CE`):</strong> Net Short <strong>-1,63,977 contracts (~₹27,450 Cr notional / ~₹3,690 Cr premium)</strong>.<br/>
+            • <strong>Put Options (`PE`):</strong> Net Long <strong>+3,14,421 contracts (~₹52,300 Cr notional / ~₹6,130 Cr premium)</strong>.
           </div>
         </div>
 
-        <!-- 4. FII 4-BAND OPTION POSITIONING MATRIX -->
+        <!-- 4. SHORT-TERM vs LONG-TERM OPTION CHAIN OI + FUTURES CROSS-CHECK -->
         <div class="fii-box-wrap">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:4px;">
-            <strong style="font-size:11px;color:var(--text-1);">🏦 FII 4-BAND OPTION MATRIX (CROSS-CHECKED WITH NIFTY FUTURES)</strong>
+            <strong style="font-size:11px;color:var(--text-1);">🏦 SHORT-TERM & LONG-TERM CE/PE OI + FUTURES CROSS-CHECK</strong>
             <button class="btn-sm" style="padding:2px 7px;font-size:9.5px;" onclick="openModal('flowModal')">✎ Edit FII OI</button>
           </div>
 
@@ -464,11 +510,32 @@
             </div>
           </div>
 
+          <!-- SHORT-TERM (WEEKLY) VS LONG-TERM (MONTHLY 29 DEC) HORIZONS -->
+          <div class="horizon-grid">
+            <div class="horizon-card">
+              <div style="font-weight:900;color:var(--blue);margin-bottom:3px;">⚡ SHORT-TERM (WEEKLY CHAIN OI)</div>
+              <div id="shortTermOiSummary" style="color:var(--text-2);line-height:1.4;">
+                <strong>CE Sold (Ceiling):</strong> <span class="red" id="stCeSold">26,000 CE</span><br/>
+                <strong>PE Sold (Floor):</strong> <span class="green" id="stPeSold">25,700 PE</span><br/>
+                <strong>SL-Hunt Zone:</strong> <span id="stSlHunt">25,640–25,670 (Retail PE SLs)</span>
+              </div>
+            </div>
+            <div class="horizon-card">
+              <div style="font-weight:900;color:var(--purple);margin-bottom:3px;">📅 LONG-TERM (29 DEC MONTHLY OI)</div>
+              <div id="longTermOiSummary" style="color:var(--text-2);line-height:1.4;">
+                <strong>CE Sold / Bought:</strong> <span class="red" id="ltCeZone">Sold 26,000 CE | Bought 25,200 CE</span><br/>
+                <strong>PE Bought / Sold:</strong> <span class="green" id="ltPeZone">Bought 25,600 PE | Sold 25,000–25,200 PE</span><br/>
+                <strong>FII Pain Trigger:</strong> <span class="red" id="ltPainTrigger">Above 26,180 (Short Squeeze)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-BAND INSTITUTIONAL ACTION BOX -->
           <div class="band-grid">
             <div class="band-card band-sell-ce">
               <div style="font-weight:900;color:var(--red);">1. CALL-SELLING WALL (CEILING)</div>
-              <div style="font-size:12px;font-weight:900;margin:2px 0;" id="bandSellCe">25,850 – 26,100</div>
-              <div style="color:var(--text-2);font-size:9.5px;">-1.64L net short Calls + -92.8K short Futures cap upside here.</div>
+              <div style="font-size:12px;font-weight:900;margin:2px 0;" id="bandSellCe">25,900 – 26,100</div>
+              <div style="color:var(--text-2);font-size:9.5px;">Highest active Call OI + FII short Futures cap upside here.</div>
             </div>
             <div class="band-card band-buy-pe">
               <div style="font-weight:900;color:#b45309;">2. PUT-BUYING ZONE (ACTIVE)</div>
@@ -490,16 +557,16 @@
 
         <!-- 5. TWO-STEP REVERSAL GAMEPLAN -->
         <div style="font-size:10.5px;font-weight:800;color:var(--blue);margin-bottom:6px;text-transform:uppercase;">
-          🎯 Two-Step Reversal Strategy Engine (29 Dec 2026 Monthly Chain):
+          🎯 1-Step-Ahead Strategy Engine (29 Dec 2026 Monthly Chain):
         </div>
         <div class="twostep-grid">
           <div class="step-box-1">
-            <strong style="color:var(--red);">STEP 1 • NEAR 25,850–26,100 WALL:</strong>
-            <div style="color:var(--text-2);margin-top:2px;">Avoid buying Calls near 26,000. Buy a long-validity <strong>29 Dec 2026 Put (PE)</strong> on bounce rejection to capture the 400–500 pt pullback.</div>
+            <strong style="color:var(--red);">STEP 1 • NEAR CALL-SELLING WALL:</strong>
+            <div style="color:var(--text-2);margin-top:2px;" id="step1DynamicText">Avoid chasing Calls near 26,000. Buy a long-validity <strong>29 Dec 2026 Put (PE)</strong> on bounce rejection to capture the 400–500 pt pullback.</div>
           </div>
           <div class="step-box-2">
-            <strong style="color:var(--green);">STEP 2 • AFTER 400–500 PT CORRECTION:</strong>
-            <div style="color:var(--text-2);margin-top:2px;">Once Nifty enters the <strong>25,000–25,200 Put-Selling Floor</strong>, book Put profits and switch to a <strong>29 Dec 2026 Call (CE)</strong> for the bounce.</div>
+            <strong style="color:var(--green);">STEP 2 • AT PUT-SELLING FLOOR:</strong>
+            <div style="color:var(--text-2);margin-top:2px;" id="step2DynamicText">Once Nifty enters the <strong>25,000–25,200 Put-Selling Floor</strong>, book Put profits and switch to a <strong>29 Dec 2026 Call (CE)</strong> for the bounce.</div>
           </div>
         </div>
 
@@ -508,17 +575,19 @@
           <span id="vwapRsiQuick" style="color:var(--blue);font-weight:700;">VWAP & RSI(9/20): Syncing...</span>
         </div>
 
+        <!-- STABILIZED GAINERS & DECLINERS (20s CADENCE + PAUSE TOGGLE) -->
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <span style="font-size:10px;font-weight:800;color:var(--text-2);">LIVE GAINERS & DECLINERS (WITH 52-WEEK RANGE BAR):</span>
+          <span style="font-size:10px;font-weight:800;color:var(--text-2);">GAINERS & DECLINERS (RANKED BY UPSIDE POTENTIAL):</span>
+          <button class="btn-sm" style="padding:2px 7px;font-size:9.5px;" id="freezeListBtn" onclick="toggleListFreeze()">⏸ Freeze List</button>
         </div>
 
         <div class="inst-cols">
           <div class="inst-panel">
-            <div style="font-size:11px;font-weight:800;color:var(--green);margin-bottom:6px;">▲ GAINERS / HEADROOM STOCKS</div>
+            <div style="font-size:11px;font-weight:800;color:var(--green);margin-bottom:6px;">▲ HIGHEST GAIN POTENTIAL</div>
             <div id="instBuyList"><div style="font-size:11px;color:var(--text-3);">Syncing live quotes...</div></div>
           </div>
           <div class="inst-panel">
-            <div style="font-size:11px;font-weight:800;color:var(--red);margin-bottom:6px;">▼ DECLINERS / NEAR 52W HIGH</div>
+            <div style="font-size:11px;font-weight:800;color:var(--red);margin-bottom:6px;">▼ DECLINERS / AT 52W HIGH</div>
             <div id="instSellList"><div style="font-size:11px;color:var(--text-3);">Syncing live quotes...</div></div>
           </div>
         </div>
@@ -565,18 +634,21 @@
             <button class="btn-sm" style="padding:2px 7px;font-size:10px;" onclick="openModal('usdModal')">USD/INR: ₹<span id="usdRateDisplay">93.00</span></button>
           </div>
           <div>
-            With US 10Y Treasury yields at <strong>4.94%</strong> and USD/INR at <strong>₹93.00</strong>, FIIs face steep currency + tax erosion on Indian equities—explaining why they wrote -1,63,977 Calls at 25,850–26,100 and bought +3,14,421 Puts.
+            With US 10Y Treasury yields at <strong>4.94%</strong> and USD/INR at <strong>₹93.00</strong>, FIIs face steep currency + tax erosion on Indian equities—explaining why they wrote -1,63,977 Calls and bought +3,14,421 Puts.
           </div>
         </div>
       </section>
     </div>
 
-    <!-- PAGE 3: SIGNALS & TWO-STEP REVERSAL OPPORTUNITIES -->
+    <!-- PAGE 3: SIGNALS, DESCENDING GAIN-POTENTIAL STOCKS & HIGH-GMP MAINBOARD IPOs -->
     <div id="view-opps" class="hidden">
       <section class="card">
         <div class="card-header">
-          <span class="step-pill">Two-Step Reversal Signals • 29 Dec 2026 Chain</span>
-          <span style="font-size:10px;color:var(--text-2);">Lots: <strong id="lotTag" style="color:var(--text-1);">1</strong></span>
+          <span class="step-pill">Suggest • Ranked Gains, 2-Step & High-GMP IPOs</span>
+          <div style="display:flex;gap:5px;align-items:center;">
+            <button class="btn-sm" style="padding:2px 7px;font-size:9.5px;" onclick="openModal('ipoModal')">✎ Edit IPOs</button>
+            <span style="font-size:10px;color:var(--text-2);">Lots: <strong id="lotTag" style="color:var(--text-1);">1</strong></span>
+          </div>
         </div>
 
         <div class="auto-bar">
@@ -588,13 +660,14 @@
         </div>
 
         <div id="zoneGateSummary" class="gate-banner gate-wait">
-          <span>⏳ Checking Call-Selling Wall (25,850–26,100) & Put-Selling Floor (25,000–25,200)...</span>
+          <span>⏳ Checking Call-Selling Wall & Put-Selling Floor...</span>
         </div>
 
         <div class="seg-tabs">
-          <button class="seg-tab active" onclick="filterOpps('all', this)">All Setups</button>
-          <button class="seg-tab" onclick="filterOpps('twostep', this)">2-Step Options</button>
-          <button class="seg-tab" onclick="filterOpps('equity', this)">Headroom Eq</button>
+          <button class="seg-tab active" onclick="filterOpps('all', this)">All Picks</button>
+          <button class="seg-tab" onclick="filterOpps('twostep', this)">2-Step Opt</button>
+          <button class="seg-tab" onclick="filterOpps('equity', this)">Top Gain Eq</button>
+          <button class="seg-tab" onclick="filterOpps('ipo', this)">Strong IPOs</button>
           <button class="seg-tab" onclick="filterOpps('hedge', this)">Hedges</button>
         </div>
 
@@ -602,16 +675,16 @@
       </section>
     </div>
 
-    <!-- PAGE 4: STRUCTURAL THEMES WITH 52W RANGE BAR -->
+    <!-- PAGE 4: STRUCTURAL THEMES WITH 52W RANGE BAR (SORTED BY DESCENDING GAIN POTENTIAL) -->
     <div id="view-themes" class="hidden">
       <section class="card">
         <div class="card-header">
-          <span class="step-pill">Structural Geopolitical Themes & 52W Range Bars</span>
+          <span class="step-pill">Structural Themes • Ranked by Gain Potential</span>
           <span style="font-size:10px;color:var(--green);">Current vs Target & SL Arrows</span>
         </div>
 
         <div class="summary-box">
-          <strong class="amber">💎 Visual 52-Week Range Guide:</strong> Colorful 52-Week Low → High bar showing <strong>Current LTP (▼)</strong>, <strong>Stop Loss (▲)</strong>, and <strong>Target Price (▲)</strong>.
+          <strong class="amber">💎 Visual 52-Week Range Guide:</strong> Sorted in <strong>descending order of upside gain potential</strong> with <strong>Current LTP (▼)</strong>, <strong>Stop Loss (▲)</strong>, and <strong>Target Price (▲)</strong>.
         </div>
 
         <div id="themesContainer"></div>
@@ -673,7 +746,7 @@
         </div>
 
         <div class="summary-box">
-          Enter any <strong>Equity, Commodity, Future, or Option Strike</strong> below. The AI engine cross-checks live socket spot/LTP, the FII 4-Band Option Box, US 10Y yield (4.94%), INR (₹93.00), and 52-week headroom.
+          Enter any <strong>Equity, Commodity, Future, or Option Strike</strong> below. The AI engine cross-checks live socket spot/LTP, Short-Term & Long-Term Option OI, US 10Y yield (4.94%), INR (₹93.00), and 52-week headroom.
         </div>
 
         <div class="ai-form-grid">
@@ -702,7 +775,7 @@
           </div>
           <div>
             <label style="font-size:10px;color:var(--text-2);">Your Entry / Current Price (₹)</label>
-            <input type="number" step="0.05" id="aiPriceInput" placeholder="e.g. 297.50" />
+            <input type="number" step="0.05" id="aiPriceInput" placeholder="e.g. 203.00" />
           </div>
         </div>
 
@@ -751,7 +824,8 @@
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--text-2);">
             <span>Auto-Paper: <strong id="deskAutoStatus">OFF</strong></span>
             <div>
-              <button class="btn-sm" onclick="playRailwayTingTong()">🔔 Test Railway Ting-Tong</button>
+              <button class="btn-sm" onclick="playRailwayTingTong()">🔔 Ting-Tong</button>
+              <button class="btn-sm" style="color:var(--red);" onclick="playPanicSiren()">🚨 Panic Alarm</button>
               <button class="btn-sm" onclick="resetPaper()">Reset ₹1L</button>
             </div>
           </div>
@@ -770,7 +844,7 @@
   <nav class="bottom-nav">
     <button class="nav-btn active" id="nav-aerial" onclick="switchView('aerial')"><span class="nav-ico">🧭</span><span>Forecast</span></button>
     <button class="nav-btn" id="nav-global" onclick="switchView('global')"><span class="nav-ico">📈</span><span>Chart/USD</span></button>
-    <button class="nav-btn" id="nav-opps" onclick="switchView('opps')"><span class="nav-ico">🎯</span><span>2-Step</span></button>
+    <button class="nav-btn" id="nav-opps" onclick="switchView('opps')"><span class="nav-ico">🎯</span><span>Suggest</span></button>
     <button class="nav-btn" id="nav-themes" onclick="switchView('themes')"><span class="nav-ico">💎</span><span>52W/Themes</span></button>
     <button class="nav-btn" id="nav-chain" onclick="switchView('chain')"><span class="nav-ico">⛓️</span><span>13M Chain</span></button>
     <button class="nav-btn" id="nav-ai" onclick="switchView('ai')"><span class="nav-ico">🤖</span><span>AI Opinion</span></button>
@@ -801,7 +875,7 @@
   <!-- FLOW & FII BANDS MODAL -->
   <div class="modal-bg" id="flowModal">
     <div class="modal-box">
-      <h3 style="font-size:15px;margin-bottom:8px;">Update FII / DII Cash & Option OI</h3>
+      <h3 style="font-size:15px;margin-bottom:8px;">Update FII / DII Cash & Position Shift</h3>
       <label style="font-size:11px;color:var(--text-2);">FII Net Cash (₹ Cr)</label>
       <input type="number" id="inFii" value="1634" style="margin:4px 0 10px;" />
       <label style="font-size:11px;color:var(--text-2);">DII Net Cash (₹ Cr)</label>
@@ -809,6 +883,24 @@
       <div style="display:flex;gap:8px;">
         <button class="btn-paper" style="flex:1;" onclick="saveFlows()">Update</button>
         <button class="btn-sm" onclick="closeModal('flowModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIGH-GMP IPO MANAGER MODAL -->
+  <div class="modal-bg" id="ipoModal">
+    <div class="modal-box">
+      <h3 style="font-size:15px;margin-bottom:6px;">🏛️ Add Strong Mainboard IPO (GMP ≥ 15%)</h3>
+      <p style="font-size:10.5px;color:var(--text-2);margin-bottom:8px;">Weak IPOs with GMP below 15% are automatically blocked.</p>
+      <label style="font-size:11px;color:var(--text-2);">IPO Company Name</label>
+      <input type="text" id="inIpoName" placeholder="e.g. Monomark Engineering" style="margin:3px 0 8px;" />
+      <label style="font-size:11px;color:var(--text-2);">Price Band & Dates</label>
+      <input type="text" id="inIpoMeta" placeholder="e.g. ₹60–₹65 • 02–04 Dec 2026" style="margin:3px 0 8px;" />
+      <label style="font-size:11px;color:var(--text-2);">Expected GMP (%)</label>
+      <input type="number" id="inIpoGmp" placeholder="e.g. 28" style="margin:3px 0 10px;" />
+      <div style="display:flex;gap:8px;">
+        <button class="btn-paper" style="flex:1;" onclick="addCustomIpo()">Add IPO</button>
+        <button class="btn-sm" onclick="closeModal('ipoModal')">Close</button>
       </div>
     </div>
   </div>
@@ -855,9 +947,10 @@
   </div>
 
   <script>
-    const STORE_KEY = "anuragpulse_master_v16";
-    const LEGACY_KEYS = ["anuragpulse_master_v15", "anuragpulse_master_v14", "anuragpulse_master_v13", "anuragpulse_v12_state", "anuragpulse_v11_state"];
-    const QUOTE_CACHE_KEY = "anuragpulse_master_quotes_v16";
+    const STORE_KEY = "anuragpulse_master_v17";
+    const LEGACY_KEYS = ["anuragpulse_master_v16", "anuragpulse_master_v15", "anuragpulse_master_v14", "anuragpulse_master_v13"];
+    const QUOTE_CACHE_KEY = "anuragpulse_master_quotes_v17";
+    const SESSION_UNLOCK_KEY = "anuragpulse_session_unlocked_v17";
 
     let appState = {
       appPin: "",
@@ -872,31 +965,50 @@
       lastAutoSignalId: "",
       fiiCash: 1634,
       diiCash: 3120,
+      prevFiiCash: 5843,
       usdInr: 93.00,
       brentCrude: 94.50,
       us10YYield: 4.94,
       paperCapital: 100000,
       realizedPnl: 0,
       positions: [],
-      alerts: []
+      alerts: [],
+      ipos: [
+        { name: "Monomark Engineering (India)", band: "₹60 – ₹65", dates: "02 Dec – 04 Dec 2026", gmpPct: 28, estList: 83, size: "₹175 Cr Mainboard", note: "Top GMP (+28%) • Strong institutional & HNI subscription demand." },
+        { name: "Encube Ethicals Ltd", band: "₹625 – ₹657", dates: "03 Dec – 07 Dec 2026", gmpPct: 24.7, estList: 819, size: "₹2,830 Cr Mainboard", note: "Institutional pharma leader backed by Kotak / Axis / JP Morgan." },
+        { name: "Matangi Rubber Ltd", band: "₹163 – ₹172", dates: "01 Dec – 03 Dec 2026", gmpPct: 17, estList: 201, size: "Mainboard", note: "Opens Dec 1 with healthy +17% GMP listing cushion." }
+      ]
     };
 
     let revealAccountId = false;
     let liveQuotes = {};
     let decOptionChain = [];
+    let weeklyOptionChain = [];
     let chartCandles = [];
     let activeTimeframe = "1D";
+    let listFrozen = false;
 
-    // Cross-Checked FII 4-Band Option Positioning State (Aligned with Nifty Futures ~25,745 & NSE EOD Participant OI)
+    // Stabilized Render Timers (Prevents UI Flickering)
+    let lastStockListRenderTs = 0;
+    let lastForecastRenderTs = 0;
+
+    // Sudden Reversal / Panic Shock Tracker
+    let shockBaselineNifty = null;
+    let shockBaselineTime = 0;
+    let lastPanicAlarmTs = 0;
+
     let fiiBands = {
-      callSellWallLow: 25850,
+      stCeSold: 26000,
+      stPeSold: 25700,
+      callSellWallLow: 25900,
       callSellWallHigh: 26100,
       putBuyZoneLow: 25500,
       putBuyZoneHigh: 25800,
       putSellFloorLow: 25000,
       putSellFloorHigh: 25200,
       callReEntryLow: 25000,
-      callReEntryHigh: 25200
+      callReEntryHigh: 25200,
+      painTrigger: 26180
     };
 
     let techState = {
@@ -941,21 +1053,70 @@
       { sym: "BEL", key: "NSE_EQ|INE263A01024", low52: 240, high52: 435, theme: "DEFENCE ELECTRONICS", lotSize: 25, thesis: "Strong defence radar/EW order execution with healthy headroom below 52W peak." }
     ];
 
-    // --- BIOMETRIC FINGERPRINT (WEBAUTHN) & PIN/PASSWORD LOCK ENGINE ---
+    // --- SMART SESSION-UNLOCK MEMORY + FORGOT PIN RECOVERY ---
     function initSecurityLock() {
+      const lockScreen = document.getElementById("appLockScreen");
       const sub = document.getElementById("lockSubText");
       const btn = document.getElementById("pinSubmitBtn");
       const bioLabel = document.getElementById("bioBtnLabel");
+      const forgotBtn = document.getElementById("forgotPinBtn");
+
+      // If already unlocked in this browser tab session, bypass prompt on refresh
+      if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === "true" && appState.appPin) {
+        lockScreen.style.display = "none";
+        return;
+      }
+
+      lockScreen.style.display = "flex";
+      toggleForgotPinPanel(false);
 
       if (!appState.appPin) {
         sub.textContent = "Set your personal 4–6 digit PIN / Password to secure AnuragPulse Pro:";
         btn.textContent = "Set PIN & Enter Terminal";
         bioLabel.textContent = "Register Fingerprint / Biometric";
+        forgotBtn.style.display = "none";
       } else {
         sub.textContent = "Enter your PIN / Password or use Fingerprint Biometric to unlock:";
         btn.textContent = "Unlock Terminal";
         bioLabel.textContent = appState.bioCredId ? "Unlock with Fingerprint / Biometric" : "Enable & Unlock with Fingerprint";
+        forgotBtn.style.display = "inline-block";
       }
+    }
+
+    function toggleForgotPinPanel(show) {
+      document.getElementById("lockErrorMsg").textContent = "";
+      if (show) {
+        document.getElementById("pinEntryPanel").classList.add("hidden");
+        document.getElementById("forgotPinPanel").classList.remove("hidden");
+      } else {
+        document.getElementById("forgotPinPanel").classList.add("hidden");
+        document.getElementById("pinEntryPanel").classList.remove("hidden");
+      }
+    }
+
+    function executePinRecovery() {
+      const enteredAcct = (document.getElementById("recoverAcctInput").value || "").trim().toUpperCase();
+      const newPin = (document.getElementById("recoverNewPinInput").value || "").trim();
+      const errEl = document.getElementById("lockErrorMsg");
+
+      if (!appState.accountId) {
+        errEl.textContent = "No Account ID saved yet. Enter any 4-digit PIN to reset.";
+        appState.appPin = newPin.length >= 4 ? newPin : "1909";
+        saveState();
+        unlockTerminalSuccess();
+        return;
+      }
+      if (enteredAcct !== appState.accountId.toUpperCase()) {
+        errEl.textContent = "Account ID does not match your saved device record.";
+        return;
+      }
+      if (newPin.length < 4) {
+        errEl.textContent = "New PIN must be at least 4 characters/digits.";
+        return;
+      }
+      appState.appPin = newPin;
+      saveState();
+      unlockTerminalSuccess();
     }
 
     function handlePinSubmit() {
@@ -974,7 +1135,7 @@
       if (val === appState.appPin) {
         unlockTerminalSuccess();
       } else {
-        errEl.textContent = "Incorrect PIN / Password. Try again or use Fingerprint.";
+        errEl.textContent = "Incorrect PIN / Password. Try again or tap Forgot PIN below.";
       }
     }
 
@@ -989,7 +1150,6 @@
         window.crypto.getRandomValues(challenge);
 
         if (!appState.bioCredId) {
-          // Register device platform authenticator (Fingerprint / Face)
           const cred = await navigator.credentials.create({
             publicKey: {
               challenge,
@@ -1002,7 +1162,7 @@
           });
           if (cred) {
             appState.bioCredId = btoa(String.fromCharCode(...new Uint8Array(cred.rawId)));
-            if (!appState.appPin) appState.appPin = "1909"; // Fallback default PIN if unlocked directly via biometric
+            if (!appState.appPin) appState.appPin = "1909";
             saveState();
             unlockTerminalSuccess();
           }
@@ -1019,24 +1179,25 @@
           if (assertion) unlockTerminalSuccess();
         }
       } catch (e) {
-        errEl.textContent = "Fingerprint prompt cancelled or unavailable—enter your PIN above.";
+        errEl.textContent = "Fingerprint cancelled or unavailable—enter your PIN above.";
       }
     }
 
     function unlockTerminalSuccess() {
+      sessionStorage.setItem(SESSION_UNLOCK_KEY, "true");
       document.getElementById("lockErrorMsg").textContent = "";
       document.getElementById("lockPinInput").value = "";
       document.getElementById("appLockScreen").style.display = "none";
-      updateSentimentAndExhaustion();
+      updateSentimentAndForecast(true);
       if (!appState.accessToken) openAuthModal();
     }
 
     function lockTerminalNow() {
+      sessionStorage.removeItem(SESSION_UNLOCK_KEY);
       initSecurityLock();
-      document.getElementById("appLockScreen").style.display = "flex";
     }
 
-    // --- INDIAN RAILWAY STATION "TING-TONG" PA ANNOUNCEMENT CHIME ---
+    // --- 1. ROUTINE INDIAN RAILWAY STATION "TING-TONG" CHIME ---
     function playRailwayTingTong() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1053,10 +1214,10 @@
           oscMain.frequency.setValueAtTime(n.freq, now + n.start);
           oscHarm.frequency.setValueAtTime(n.overtone, now + n.start);
           gainMain.gain.setValueAtTime(0.001, now + n.start);
-          gainMain.gain.linearRampToValueAtTime(0.42, now + n.start + 0.015);
+          gainMain.gain.linearRampToValueAtTime(0.45, now + n.start + 0.015);
           gainMain.gain.exponentialRampToValueAtTime(0.0008, now + n.start + n.dur);
           gainHarm.gain.setValueAtTime(0.001, now + n.start);
-          gainHarm.gain.linearRampToValueAtTime(0.14, now + n.start + 0.01);
+          gainHarm.gain.linearRampToValueAtTime(0.16, now + n.start + 0.01);
           gainHarm.gain.exponentialRampToValueAtTime(0.0005, now + n.start + n.dur * 0.6);
           oscMain.connect(gainMain); oscHarm.connect(gainHarm);
           gainMain.connect(ctx.destination); gainHarm.connect(ctx.destination);
@@ -1064,6 +1225,62 @@
           oscMain.stop(now + n.start + n.dur + 0.02); oscHarm.stop(now + n.start + n.dur + 0.02);
         });
       } catch (e) {}
+    }
+
+    // --- 2. LOUD SUDDEN REVERSAL / PANIC SIREN ALARM ---
+    function playPanicSiren() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        // 4 urgent alternating high-volume emergency pulses (980Hz <-> 1380Hz)
+        for (let i = 0; i < 4; i++) {
+          const start = now + i * 0.28;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(980, start);
+          osc.frequency.linearRampToValueAtTime(1380, start + 0.14);
+          osc.frequency.linearRampToValueAtTime(980, start + 0.26);
+
+          gain.gain.setValueAtTime(0.01, start);
+          gain.gain.linearRampToValueAtTime(0.75, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.01, start + 0.27);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.28);
+        }
+      } catch (e) {}
+    }
+
+    function checkSuddenReversalOrPanic(niftyLtp) {
+      if (!niftyLtp) return;
+      const now = Date.now();
+      if (!shockBaselineNifty || (now - shockBaselineTime) > 600000) {
+        shockBaselineNifty = niftyLtp;
+        shockBaselineTime = now;
+        return;
+      }
+      const move10m = niftyLtp - shockBaselineNifty;
+      if (Math.abs(move10m) >= 120 && (now - lastPanicAlarmTs) > 300000) {
+        lastPanicAlarmTs = now;
+        shockBaselineNifty = niftyLtp;
+        const dir = move10m > 0 ? "SURGE / SHORT-COVERING SQUEEZE" : "SUDDEN PANIC SELL-OFF";
+        triggerPanicAlert(`🚨 ${dir}: Nifty moved ${move10m > 0 ? "+" : ""}${move10m.toFixed(0)} pts in <10 mins!`);
+      }
+    }
+
+    function triggerPanicAlert(msg) {
+      playPanicSiren();
+      const toast = document.getElementById("alertToast");
+      toast.classList.add("panic-toast");
+      document.getElementById("alertToastMsg").textContent = msg;
+      toast.style.display = "flex";
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("🚨 AnuragPulse PANIC / REVERSAL ALERT", { body: msg });
+      }
     }
 
     // --- 13-MONTH ROLLING EXPIRY DROPDOWN GENERATOR ---
@@ -1113,14 +1330,12 @@
       ctx.textAlign = "center"; ctx.fillText("NEUTRAL", cx, cy - radius - 11);
       ctx.textAlign = "right"; ctx.fillText("STRONG BUY", cx + radius + 14, cy + 12);
 
-      // Needle
       const clamped = Math.max(0, Math.min(100, Math.round(score0to100)));
       const angle = Math.PI + (clamped / 100) * Math.PI;
       ctx.beginPath(); ctx.moveTo(cx, cy);
       ctx.lineTo(cx + Math.cos(angle) * (radius - 6), cy + Math.sin(angle) * (radius - 6));
       ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2.8; ctx.stroke();
 
-      // Center Dial Badge Displaying Score Out of 100
       ctx.beginPath();
       ctx.roundRect(cx - 26, cy - 12, 52, 22, 6);
       ctx.fillStyle = "#0f172a";
@@ -1132,20 +1347,58 @@
       ctx.fillText(`${clamped}/100`, cx, cy + 3);
     }
 
-    function updateSentimentAndExhaustion() {
+    // --- FAST IN-PLACE SOCKET PRICE UPDATER (ZERO FLICKER) ---
+    function updateLiveNumbersOnly() {
       const n = getQ(INDEX_KEYS.NIFTY);
       const sx = getQ(INDEX_KEYS.SENSEX);
-      const niftySpot = n ? n.ltp : 25607.20;
+      const v = getQ(INDEX_KEYS.VIX);
+
+      if (n) {
+        document.getElementById("liveNifty").textContent = n.ltp.toLocaleString("en-IN");
+        document.getElementById("liveNiftyChg").textContent = `${n.chg >= 0 ? "+" : ""}${n.chg} (${n.pct}%)`;
+        document.getElementById("liveNiftyChg").className = `metric-sub ${n.chg >= 0 ? "green" : "red"}`;
+        document.getElementById("macroRatioSub").textContent = `FII USD: $${(n.ltp / appState.usdInr).toFixed(2)}`;
+        checkSuddenReversalOrPanic(n.ltp);
+      }
+      if (sx) {
+        document.getElementById("liveBnf").textContent = sx.ltp.toLocaleString("en-IN");
+        document.getElementById("liveBnfChg").textContent = `${sx.chg >= 0 ? "+" : ""}${sx.chg} (${sx.pct}%)`;
+        document.getElementById("liveBnfChg").className = `metric-sub ${sx.chg >= 0 ? "green" : "red"}`;
+      }
+      if (v) {
+        document.getElementById("liveVix").textContent = v.ltp.toFixed(2);
+      }
+    }
+
+    // --- STABILIZED 45-SECOND FORECAST & FII POSITION-SHIFT UPDATER ---
+    function updateSentimentAndForecast(force = false) {
+      const now = Date.now();
+      if (!force && (now - lastForecastRenderTs) < 45000) return;
+      lastForecastRenderTs = now;
+
+      const n = getQ(INDEX_KEYS.NIFTY);
+      const sx = getQ(INDEX_KEYS.SENSEX);
+      const niftySpot = n ? n.ltp : 25887.20;
       const sensexSpot = sx ? sx.ltp : 83339.26;
 
-      // 1. Nifty 1-Year Range Bar (22,180 Low -> 26,373 Peak)
+      // Update FII/DII Position-Shift Banner in Aerial Summary
+      const fiiDelta = appState.fiiCash - (appState.prevFiiCash || 5843);
+      const shiftStatus = niftySpot > fiiBands.painTrigger
+        ? `⚠️ FII SHORT-COVERING SHIFT: Nifty crossed FII Call-Writing Pain Trigger (${fiiBands.painTrigger}); short Call writers are forced to cover.`
+        : (fiiDelta < -2000
+          ? `🔻 FII CASH DECELERATION (${appState.fiiCash >= 0 ? "+" : ""}₹${appState.fiiCash} Cr vs prior +₹${appState.prevFiiCash} Cr) + -92,872 Short Index Futures — Institutional distribution active below ${fiiBands.callSellWallHigh}.`
+          : `🔄 FII / DII POSITIONING: FIIs hold -92,872 Short Index Futures & -1,63,977 Short Calls while DIIs (+₹${appState.diiCash} Cr) defend dips near VWAP.`);
+      document.getElementById("fiiShiftText").textContent = shiftStatus;
+
+      // Dual 1-Year Range Bars
       const nLow = 22180, nPeak = 26373;
       const nPct = Math.max(2, Math.min(98, Math.round(((niftySpot - nLow) / (nPeak - nLow)) * 100)));
       document.getElementById("niftyExPct").textContent = `${nPct}% (+${Math.round(niftySpot - nLow).toLocaleString("en-IN")} pts)`;
       document.getElementById("niftyCurPin").style.left = `${nPct}%`;
       document.getElementById("niftyCurPin").textContent = `▼ ${Math.round(niftySpot).toLocaleString("en-IN")}`;
+      document.getElementById("niftyFloorPin").textContent = `▲ Floor ${fiiBands.putSellFloorLow}`;
+      document.getElementById("niftyWallPin").textContent = `▲ Wall ${fiiBands.callSellWallLow}`;
 
-      // 2. Sensex 1-Year Range Bar (71,293 Low -> 86,159 Peak)
       const sLow = 71293, sPeak = 86159;
       const sPct = Math.max(2, Math.min(98, Math.round(((sensexSpot - sLow) / (sPeak - sLow)) * 100)));
       document.getElementById("sensexExPct").textContent = `${sPct}% (+${Math.round(sensexSpot - sLow).toLocaleString("en-IN")} pts)`;
@@ -1185,10 +1438,84 @@
       drawSpeedometer("globalGaugeCanvas", globalScore);
       drawSpeedometer("indiaGaugeCanvas", indiaScore);
 
+      // Update Short-Term & Long-Term Horizon Cards + 4-Band Matrix
+      document.getElementById("stCeSold").textContent = `${fiiBands.stCeSold} CE (Intraday Resistance)`;
+      document.getElementById("stPeSold").textContent = `${fiiBands.stPeSold} PE (Intraday Support)`;
+      document.getElementById("stSlHunt").textContent = `${fiiBands.stPeSold - 60}–${fiiBands.stPeSold - 25} (Retail PE SLs)`;
+
+      document.getElementById("ltCeZone").textContent = `Sold ${fiiBands.callSellWallLow}–${fiiBands.callSellWallHigh} | Buy ${fiiBands.callReEntryLow}`;
+      document.getElementById("ltPeZone").textContent = `Bought ${fiiBands.putBuyZoneLow}–${fiiBands.putBuyZoneHigh} | Sold ${fiiBands.putSellFloorLow}–${fiiBands.putSellFloorHigh}`;
+      document.getElementById("ltPainTrigger").textContent = `Above ${fiiBands.painTrigger} (FII Call SL Squeeze)`;
+
       document.getElementById("bandSellCe").textContent = `${fiiBands.callSellWallLow.toLocaleString("en-IN")} – ${fiiBands.callSellWallHigh.toLocaleString("en-IN")}`;
       document.getElementById("bandBuyPe").textContent = `${fiiBands.putBuyZoneLow.toLocaleString("en-IN")} – ${fiiBands.putBuyZoneHigh.toLocaleString("en-IN")}`;
       document.getElementById("bandSellPe").textContent = `${fiiBands.putSellFloorLow.toLocaleString("en-IN")} – ${fiiBands.putSellFloorHigh.toLocaleString("en-IN")}`;
       document.getElementById("bandBuyCe").textContent = `${fiiBands.callReEntryLow.toLocaleString("en-IN")} – ${fiiBands.callReEntryHigh.toLocaleString("en-IN")}`;
+
+      document.getElementById("step1DynamicText").innerHTML = `Avoid chasing Calls near <strong>${fiiBands.callSellWallLow}–${fiiBands.callSellWallHigh}</strong>. Buy a long-validity <strong>29 Dec 2026 Put (PE)</strong> on bounce rejection (SL if Nifty closes above <strong>${fiiBands.painTrigger}</strong>).`;
+      document.getElementById("step2DynamicText").innerHTML = `Once Nifty enters the <strong>${fiiBands.putSellFloorLow}–${fiiBands.putSellFloorHigh} Put-Selling Floor</strong>, book Put profits and switch to a <strong>29 Dec 2026 Call (CE)</strong> for the bounce.`;
+      document.getElementById("forecastSyncTag").textContent = "Updated: " + new Date().toLocaleTimeString();
+    }
+
+    function toggleListFreeze() {
+      listFrozen = !listFrozen;
+      const btn = document.getElementById("freezeListBtn");
+      btn.textContent = listFrozen ? "▶ Unfreeze List" : "⏸ Freeze List";
+      if (!listFrozen) renderGainersLosers(true);
+    }
+
+    // --- STABILIZED 20-SECOND GAINERS & DECLINERS (SORTED BY UPSIDE POTENTIAL) ---
+    function renderGainersLosers(force = false) {
+      if (listFrozen && !force) return;
+      const now = Date.now();
+      if (!force && (now - lastStockListRenderTs) < 20000) return;
+      lastStockListRenderTs = now;
+
+      const ranked = WATCHLIST_STOCKS.map(s => {
+        const q = getQ(s.key);
+        const high52 = q?.high52 || s.high52;
+        const low52 = s.low52;
+        const pctFromHigh = q && high52 ? +(((high52 - q.ltp) / high52) * 100).toFixed(1) : 0;
+        const gainPotential = q ? +((pctFromHigh * 0.65) + (Math.max(0, q.pct) * 1.4)).toFixed(1) : 0;
+        return { ...s, q, high52, low52, pctFromHigh, gainPotential, nearTop: pctFromHigh <= 2.0 };
+      }).filter(x => x.q);
+
+      if (ranked.length > 0) {
+        // Descending order of potential gain
+        const gainers = [...ranked].filter(x => x.q.pct >= 0 && !x.nearTop).sort((a, b) => b.gainPotential - a.gainPotential);
+        const declinersOrCeiling = [...ranked].filter(x => x.q.pct < 0 || x.nearTop).sort((a, b) => a.q.pct - b.q.pct);
+
+        const renderStockCard = (s, idx) => {
+          const sl = +(s.q.ltp * 0.975).toFixed(1);
+          const tgt = +(s.q.ltp * (1 + Math.min(0.08, Math.max(0.035, s.pctFromHigh / 200)))).toFixed(1);
+          return `
+            <div class="inst-item">
+              <div class="inst-item-top">
+                <div>
+                  <strong>#${idx + 1} ${s.sym}</strong>
+                  <span class="${s.q.pct >= 0 ? "green" : "red"}" style="font-size:10px;font-weight:800;">
+                    ${s.q.pct >= 0 ? "+" : ""}${s.q.pct}%
+                  </span>
+                  ${s.nearTop ? `<span class="amber" style="font-size:9px;font-weight:800;"> ⚠️ AT 52W HIGH</span>` : ""}
+                </div>
+                <div style="font-weight:800;">₹${s.q.ltp}</div>
+              </div>
+              <div style="font-size:9.5px;color:var(--text-3);margin-top:2px;">
+                Gain Score: <strong class="blue">${s.gainPotential}</strong> • ${s.pctFromHigh}% below 52W High
+              </div>
+              ${build52WBarHtml(s.q.ltp, s.low52, s.high52, sl, tgt)}
+            </div>
+          `;
+        };
+
+        document.getElementById("instBuyList").innerHTML = gainers.length
+          ? gainers.map(renderStockCard).join("")
+          : `<div style="font-size:11px;color:var(--text-3);">No green movers with headroom</div>`;
+
+        document.getElementById("instSellList").innerHTML = declinersOrCeiling.length
+          ? declinersOrCeiling.map(renderStockCard).join("")
+          : `<div style="font-size:11px;color:var(--text-3);">All tracked stocks green</div>`;
+      }
     }
 
     function togglePrivacyMask() {
@@ -1235,7 +1562,8 @@
           }
         }
         if (raw) {
-          appState = { ...appState, ...JSON.parse(raw) };
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed, ipos: parsed.ipos || appState.ipos };
           localStorage.setItem(STORE_KEY, JSON.stringify(appState));
         }
         const cached = localStorage.getItem(QUOTE_CACHE_KEY);
@@ -1251,14 +1579,25 @@
       updatePrivacyDisplay();
       updateAutoTradeUI();
 
-      renderAll();
+      updateLiveNumbersOnly();
+      updateSentimentAndForecast(true);
+      renderGainersLosers(true);
+      renderOpportunities();
+      renderThemes();
+      renderDesk();
 
       if (appState.accessToken) {
-        setConnBadge(true, "● UPSTOX SOCKET READY");
+        setConnBadge(true, "● SOCKET READY");
         reconnectSocketAndSync();
       } else {
-        setConnBadge(false, "● SOCKET OFFLINE (TAP SETUP)");
+        setConnBadge(false, "● SOCKET OFFLINE");
       }
+    }
+
+    function forceFullSync() {
+      updateSentimentAndForecast(true);
+      renderGainersLosers(true);
+      reconnectSocketAndSync();
     }
 
     function saveState() {
@@ -1305,7 +1644,7 @@
       appState.accountId = acct; appState.accessToken = tok; appState.savedAt = Date.now();
       if (newPin.length >= 4) appState.appPin = newPin;
       saveState(); updatePrivacyDisplay(); closeModal("authModal");
-      setConnBadge(true, "● CONNECTING SOCKET...");
+      setConnBadge(true, "● CONNECTING...");
       reconnectSocketAndSync();
     }
 
@@ -1313,8 +1652,7 @@
       appState.accountId = ""; appState.accessToken = ""; liveQuotes = {};
       localStorage.removeItem(QUOTE_CACHE_KEY); saveState();
       if (socketConn) socketConn.close();
-      updatePrivacyDisplay(); setConnBadge(false, "● SOCKET OFFLINE (TAP SETUP)"); closeModal("authModal");
-      renderAll();
+      updatePrivacyDisplay(); setConnBadge(false, "● SOCKET OFFLINE"); closeModal("authModal");
     }
 
     function setConnBadge(ok, text) {
@@ -1343,7 +1681,7 @@
           headers: { "Authorization": `Bearer ${appState.accessToken}`, "Accept": "application/json" }
         });
         if (authRes.status === 401) {
-          setConnBadge(false, "● TOKEN EXPIRED (TAP SETUP)");
+          setConnBadge(false, "● TOKEN EXPIRED");
           healthEl.textContent = "Socket Status: HTTP 401 — Daily token expired.";
           healthEl.style.color = "var(--red)";
           return;
@@ -1373,7 +1711,7 @@
 
         socketConn.onclose = () => {
           if (appState.accessToken) {
-            setConnBadge(true, "● SOCKET STANDBY (MARKET CLOSED / RECONNECT)");
+            setConnBadge(true, "● SOCKET STANDBY");
             healthEl.textContent = "Socket Status: Standby (Re-syncs automatically at market open)";
           }
         };
@@ -1425,8 +1763,7 @@
 
       if (updated) {
         try { localStorage.setItem(QUOTE_CACHE_KEY, JSON.stringify(liveQuotes)); } catch (e) {}
-        evaluateAlertsAndPositions();
-        renderAll();
+        onSocketTickReceived();
       }
     }
 
@@ -1444,7 +1781,16 @@
           updated = true;
         }
       });
-      if (updated) { evaluateAlertsAndPositions(); renderAll(); }
+      if (updated) onSocketTickReceived();
+    }
+
+    function onSocketTickReceived() {
+      updateLiveNumbersOnly();
+      evaluateAlertsAndPositions();
+      renderDesk();
+      // Throttled calm updates for text & lists
+      updateSentimentAndForecast(false);
+      renderGainersLosers(false);
     }
 
     async function fetchInitialSnapshotAndHistory() {
@@ -1497,7 +1843,9 @@
         }
 
         try { localStorage.setItem(QUOTE_CACHE_KEY, JSON.stringify(liveQuotes)); } catch (e) {}
-        renderAll();
+        updateLiveNumbersOnly();
+        renderGainersLosers(true);
+        renderThemes();
         await fetchHistoricalCandlesByTimeframe(activeTimeframe);
         await fetchLiveOptionChain();
       } catch (e) {} finally { isFetching = false; }
@@ -1575,7 +1923,7 @@
           document.getElementById("vwapRsiQuick").textContent = `VWAP: ${latestVwap} | RSI(9/20): ${r9 ?? "--"}/${r20 ?? "--"}`;
           drawCharts();
           evaluateAutoPaperTrigger();
-          renderAll();
+          renderOpportunities();
         }
       } catch (e) {}
     }
@@ -1741,6 +2089,7 @@
       return { delta: delta.toFixed(2), theta: thetaDaily.toFixed(1), gamma: gamma.toFixed(4), vega: vega.toFixed(1) };
     }
 
+    // --- LIVE OPTION CHAIN SCANNER (DERIVES CE/PE SOLD & BOUGHT WITHOUT ARBITRARY CAPS) ---
     async function fetchLiveOptionChain() {
       const tbody = document.getElementById("ocBody");
       const statusEl = document.getElementById("ocStatus");
@@ -1761,25 +2110,47 @@
           tbody.innerHTML = "";
           return;
         }
-        if (expDate.startsWith("2026-12") && idxVal === "NSE_INDEX|Nifty 50") {
-          decOptionChain = json.data;
-          let maxCeOi = 0, maxCeStrike = 26000, maxPeOi = 0, maxPeStrike = 25100;
+
+        const spot = json.data[0].underlying_spot_price || getQ(idxVal)?.ltp || 25887;
+
+        // Calibrate Short-Term vs Long-Term Option OI walls dynamically using OI + Volume weighting (filters out zero-volume lottery strikes)
+        if (idxVal === "NSE_INDEX|Nifty 50") {
+          if (expDate.startsWith("2026-12")) {
+            decOptionChain = json.data;
+          }
+          let bestCeScore = 0, bestCeStrike = 26000, bestCeLtp = 180;
+          let bestPeScore = 0, bestPeStrike = 25100;
+
           json.data.forEach(r => {
-            const cOi = r.call_options?.market_data?.oi || 0;
-            const pOi = r.put_options?.market_data?.oi || 0;
-            if (r.strike_price >= 25800 && cOi > maxCeOi) { maxCeOi = cOi; maxCeStrike = r.strike_price; }
-            if (r.strike_price <= 25500 && pOi > maxPeOi) { maxPeOi = pOi; maxPeStrike = r.strike_price; }
+            const cMd = r.call_options?.market_data || {};
+            const pMd = r.put_options?.market_data || {};
+            // Score = OI * sqrt(Volume + 1) so liquid institutional battleground strikes beat illiquid lottery strikes
+            const ceScore = (cMd.oi || 0) * Math.sqrt((cMd.volume || 0) + 1);
+            const peScore = (pMd.oi || 0) * Math.sqrt((pMd.volume || 0) + 1);
+
+            if (r.strike_price >= spot - 100 && ceScore > bestCeScore) {
+              bestCeScore = ceScore;
+              bestCeStrike = r.strike_price;
+              bestCeLtp = cMd.ltp || 180;
+            }
+            if (r.strike_price <= spot + 100 && peScore > bestPeScore) {
+              bestPeScore = peScore;
+              bestPeStrike = r.strike_price;
+            }
           });
-          fiiBands.callSellWallLow = maxCeStrike - 150;
-          fiiBands.callSellWallHigh = maxCeStrike + 100;
-          fiiBands.putSellFloorLow = maxPeStrike - 100;
-          fiiBands.putSellFloorHigh = maxPeStrike + 100;
-          fiiBands.callReEntryLow = maxPeStrike - 100;
-          fiiBands.callReEntryHigh = maxPeStrike + 100;
-          updateSentimentAndExhaustion();
+
+          fiiBands.stCeSold = bestCeStrike;
+          fiiBands.stPeSold = Math.max(bestPeStrike, Math.round(spot / 100) * 100 - 200);
+          fiiBands.callSellWallLow = bestCeStrike - 100;
+          fiiBands.callSellWallHigh = bestCeStrike + 100;
+          fiiBands.putSellFloorLow = bestPeStrike - 100;
+          fiiBands.putSellFloorHigh = bestPeStrike + 100;
+          fiiBands.callReEntryLow = bestPeStrike - 100;
+          fiiBands.callReEntryHigh = bestPeStrike + 100;
+          fiiBands.painTrigger = Math.round(bestCeStrike + bestCeLtp);
+          updateSentimentAndForecast(true);
         }
 
-        const spot = json.data[0].underlying_spot_price || getQ(idxVal)?.ltp || 0;
         const daysToExp = Math.max(5, Math.round((new Date(expDate) - new Date()) / 86400000));
         statusEl.textContent = `Live Chain (${expDate} • ${daysToExp}d left) • Spot: ${spot}`;
 
@@ -1824,72 +2195,7 @@
       }
     }
 
-    function renderAerial() {
-      const n = getQ(INDEX_KEYS.NIFTY);
-      const sx = getQ(INDEX_KEYS.SENSEX);
-      const v = getQ(INDEX_KEYS.VIX);
-
-      document.getElementById("liveNifty").textContent = n ? n.ltp.toLocaleString("en-IN") : "--";
-      document.getElementById("liveNiftyChg").textContent = n ? `${n.chg >= 0 ? "+" : ""}${n.chg} (${n.pct}%)` : "Socket Ready";
-      document.getElementById("liveNiftyChg").className = `metric-sub ${n && n.chg >= 0 ? "green" : "red"}`;
-
-      document.getElementById("liveBnf").textContent = sx ? sx.ltp.toLocaleString("en-IN") : "--";
-      document.getElementById("liveBnfChg").textContent = sx ? `${sx.chg >= 0 ? "+" : ""}${sx.chg} (${sx.pct}%)` : "Socket Ready";
-      document.getElementById("liveBnfChg").className = `metric-sub ${sx && sx.chg >= 0 ? "green" : "red"}`;
-
-      document.getElementById("liveVix").textContent = v ? v.ltp.toFixed(2) : "--";
-      document.getElementById("vixRegime").textContent = "Cheap Put Insurance";
-
-      if (n) {
-        const fiiUsdPts = (n.ltp / appState.usdInr).toFixed(2);
-        document.getElementById("macroRatioSub").textContent = `FII USD: $${fiiUsdPts}`;
-      }
-
-      updateSentimentAndExhaustion();
-
-      const ranked = WATCHLIST_STOCKS.map(s => {
-        const q = getQ(s.key);
-        const high52 = q?.high52 || s.high52;
-        const low52 = s.low52;
-        const pctFromHigh = q && high52 ? +(((high52 - q.ltp) / high52) * 100).toFixed(1) : null;
-        return { ...s, q, high52, low52, pctFromHigh, nearTop: pctFromHigh !== null && pctFromHigh <= 2.0 };
-      }).filter(x => x.q);
-
-      if (ranked.length > 0) {
-        const gainers = [...ranked].filter(x => x.q.pct >= 0 && !x.nearTop).sort((a, b) => b.q.pct - a.q.pct);
-        const declinersOrCeiling = [...ranked].filter(x => x.q.pct < 0 || x.nearTop).sort((a, b) => a.q.pct - b.q.pct);
-
-        const renderStockCard = s => {
-          const sl = +(s.q.ltp * 0.975).toFixed(1);
-          const tgt = +(s.q.ltp * 1.045).toFixed(1);
-          return `
-            <div class="inst-item">
-              <div class="inst-item-top">
-                <div>
-                  <strong>${s.sym}</strong>
-                  <span class="${s.q.pct >= 0 ? "green" : "red"}" style="font-size:10px;font-weight:800;">
-                    ${s.q.pct >= 0 ? "+" : ""}${s.q.pct}%
-                  </span>
-                  ${s.nearTop ? `<span class="amber" style="font-size:9px;font-weight:800;"> ⚠️ AT 52W HIGH</span>` : ""}
-                </div>
-                <div style="font-weight:800;">₹${s.q.ltp}</div>
-              </div>
-              <div style="font-size:9.5px;color:var(--text-3);margin-top:2px;">${s.sector} • ${s.pctFromHigh}% below 52W High</div>
-              ${build52WBarHtml(s.q.ltp, s.low52, s.high52, sl, tgt)}
-            </div>
-          `;
-        };
-
-        document.getElementById("instBuyList").innerHTML = gainers.length
-          ? gainers.map(renderStockCard).join("")
-          : `<div style="font-size:11px;color:var(--text-3);">No green movers with headroom</div>`;
-
-        document.getElementById("instSellList").innerHTML = declinersOrCeiling.length
-          ? declinersOrCeiling.map(renderStockCard).join("")
-          : `<div style="font-size:11px;color:var(--text-3);">All tracked stocks green</div>`;
-      }
-    }
-
+    // --- SUGGESTIONS BUILDER (2-STEP OPTIONS + DESCENDING GAIN EQUITIES + HIGH-GMP MAINBOARD IPOs) ---
     function buildDynamicOpportunities() {
       const n = getQ(INDEX_KEYS.NIFTY);
       const list = [];
@@ -1897,36 +2203,36 @@
       if (n && decOptionChain.length > 0) {
         const atmStrike = Math.round(n.ltp / 100) * 100;
 
-        // STEP 1 SETUP: Long-Validity 29 Dec Put on Bounce into Call-Selling Wall (25,850 - 26,100)
+        // STEP 1: 29 Dec Put on Bounce into Call-Selling Wall
         const putRow = decOptionChain.find(r => r.strike_price === 25600) || decOptionChain.find(r => r.strike_price === atmStrike) || decOptionChain[0];
         const pe = putRow?.put_options?.market_data;
         if (pe && pe.ltp) {
-          const nearWall = n.ltp >= 25850;
+          const nearWall = n.ltp >= fiiBands.callSellWallLow;
           list.push({
             id: "step1_wall_pe", seg: "twostep", isConfirmedReversal: techState.confirmedTopReversal,
             title: `STEP 1: NIFTY 29 DEC ${putRow.strike_price} PE (Fade Call-Selling Wall)`,
             key: putRow.put_options.instrument_key, side: "BUY", badge: "STEP 1 • BUY PUT", lotSize: 65,
             ltp: pe.ltp,
-            entry: nearWall ? pe.ltp : +(pe.ltp * 0.88).toFixed(1),
+            entry: nearWall ? pe.ltp : +(pe.ltp * 0.90).toFixed(1),
             t1: +(pe.ltp * 1.25).toFixed(1),
             t2: +(pe.ltp * 1.50).toFixed(1),
-            sl: +(pe.ltp * 0.84).toFixed(1),
+            sl: +(pe.ltp * 0.82).toFixed(1),
             gateType: nearWall ? "GO_SELL" : "WAIT",
             gateText: nearWall
               ? `🔴 AT FII CALL-SELLING WALL (${fiiBands.callSellWallLow}–${fiiBands.callSellWallHigh}) — BUY 29 DEC PUT`
-              : `⏳ STEP 1 TRIGGER: BUY PUT IF NIFTY BOUNCES TO 25,850–26,100 CALL WALL`,
-            reason: "FIIs sold -1,63,977 Calls (~₹3,690 Cr) at 25,850–26,100 & hold +3,14,421 Puts (~₹6,130 Cr)."
+              : `⏳ STEP 1 TRIGGER: BUY PUT ON REJECTION AT ${fiiBands.callSellWallLow}–${fiiBands.callSellWallHigh} WALL`,
+            reason: `FII Pain Trigger (SL): ${fiiBands.painTrigger}. Ride pullback toward ${fiiBands.putSellFloorLow}–${fiiBands.putSellFloorHigh}.`
           });
         }
 
-        // STEP 2 SETUP: Long-Validity 29 Dec Call After 400-500 Pt Drop into Put-Selling Floor (25,000 - 25,200)
-        const callRow = decOptionChain.find(r => r.strike_price === 25200) || decOptionChain.find(r => r.strike_price === atmStrike - 300) || decOptionChain[0];
+        // STEP 2: 29 Dec Call After Drop into Put-Selling Floor
+        const callRow = decOptionChain.find(r => r.strike_price === fiiBands.putSellFloorHigh) || decOptionChain.find(r => r.strike_price === atmStrike - 300) || decOptionChain[0];
         const ce = callRow?.call_options?.market_data;
         if (ce && ce.ltp) {
           const atFloor = n.ltp <= fiiBands.putSellFloorHigh + 40;
           list.push({
             id: "step2_floor_ce", seg: "twostep", isConfirmedReversal: techState.confirmedBottomReversal,
-            title: `STEP 2: NIFTY 29 DEC ${callRow.strike_price} CE (After 400–500 Pt Drop)`,
+            title: `STEP 2: NIFTY 29 DEC ${callRow.strike_price} CE (At Put-Selling Floor)`,
             key: callRow.call_options.instrument_key, side: "BUY", badge: "STEP 2 • BUY CALL", lotSize: 65,
             ltp: ce.ltp,
             entry: atFloor ? ce.ltp : +(ce.ltp * 0.68).toFixed(1),
@@ -1936,8 +2242,8 @@
             gateType: atFloor ? "GO_BUY" : "WAIT",
             gateText: atFloor
               ? `🟢 AT FII PUT-SELLING FLOOR (${fiiBands.putSellFloorLow}–${fiiBands.putSellFloorHigh}) — BUY CHEAP 29 DEC CALL`
-              : `⏳ STEP 2 TRIGGER: WAIT FOR 400–500 PT DROP INTO 25,000–25,200 FLOOR BEFORE BUYING CALL`,
-            reason: "Once FIIs book profit on their Puts at 25,000–25,200, switch from Put to discounted 29 Dec Call."
+              : `⏳ STEP 2 TRIGGER: SWITCH TO CALL AFTER DROP TO ${fiiBands.putSellFloorLow}–${fiiBands.putSellFloorHigh}`,
+            reason: "Re-enter discounted 29 Dec Call once FIIs book profit on their Long Puts."
           });
         }
 
@@ -1957,33 +2263,71 @@
             ltp: netDebit, entry: netDebit, t1: +(netDebit * 1.30).toFixed(1), t2: +(netDebit * 1.60).toFixed(1), sl: +(netDebit * 0.75).toFixed(1),
             gateType: "GO_BUY",
             gateText: `🛡️ RISK-CAPPED DOWNSIDE HEDGE (MAX LOSS ₹${netDebit}/pt)`,
-            reason: "Mirrors FII positioning (Long upper Put + Short lower Put) with capped maximum risk."
+            reason: "Mirrors FII positioning with strictly capped maximum risk."
           });
         }
       }
 
+      // Momentum Stocks Sorted Strictly in Descending Order of Upside Gain Potential
       const movers = WATCHLIST_STOCKS.map(s => {
         const q = getQ(s.key);
         const high52 = q?.high52 || s.high52;
-        const pctFromHigh = q && high52 ? +(((high52 - q.ltp) / high52) * 100).toFixed(1) : null;
-        return { ...s, q, high52, pctFromHigh, nearTop: pctFromHigh !== null && pctFromHigh <= 2.0 };
-      }).filter(x => x.q && x.q.pct > 0.1 && !x.nearTop).sort((a, b) => b.q.pct - a.q.pct).slice(0, 3);
+        const pctFromHigh = q && high52 ? +(((high52 - q.ltp) / high52) * 100).toFixed(1) : 0;
+        const gainPotential = q ? +((pctFromHigh * 0.65) + (Math.max(0, q.pct) * 1.4)).toFixed(1) : 0;
+        return { ...s, q, high52, pctFromHigh, gainPotential, nearTop: pctFromHigh <= 2.0 };
+      }).filter(x => x.q && x.q.pct > 0.05 && !x.nearTop).sort((a, b) => b.gainPotential - a.gainPotential);
 
-      movers.forEach(m => {
+      movers.forEach((m, idx) => {
         const ltp = m.q.ltp;
         const entry = +(ltp * 0.996).toFixed(2);
+        const upsideTgtPct = Math.min(0.08, Math.max(0.03, m.pctFromHigh / 200));
         list.push({
           id: `eq_${m.sym}`, seg: "equity", isConfirmedReversal: false,
-          title: `${m.sym} (+${m.q.pct}% • ${m.pctFromHigh}% below 52W High ₹${m.high52})`,
-          key: m.key, side: "BUY", badge: "HEADROOM EQUITY", lotSize: 25,
-          ltp, entry, t1: +(entry * 1.022).toFixed(2), t2: +(entry * 1.045).toFixed(2), sl: +(entry * 0.985).toFixed(2),
+          title: `#${idx + 1} ${m.sym} (+${m.q.pct}% • ${m.pctFromHigh}% Headroom to 52W High)`,
+          key: m.key, side: "BUY", badge: `GAIN SCORE ${m.gainPotential}`, lotSize: 25,
+          ltp, entry,
+          t1: +(entry * (1 + upsideTgtPct * 0.55)).toFixed(2),
+          t2: +(entry * (1 + upsideTgtPct)).toFixed(2),
+          sl: +(entry * 0.985).toFixed(2),
           gateType: "GO_BUY",
-          gateText: `🟢 ${m.pctFromHigh}% HEADROOM TO 52W HIGH (₹${m.high52})`,
+          gateText: `🟢 RANK #${idx + 1} UPSIDE POTENTIAL (${m.pctFromHigh}% BELOW 52W HIGH ₹${m.high52})`,
           reason: `Sector: ${m.sector}.`
         });
       });
 
+      // High-GMP Mainboard IPOs Only (Strictly filters out weak IPOs with GMP < 15%)
+      const strongIpos = [...(appState.ipos || [])].filter(i => i.gmpPct >= 15).sort((a, b) => b.gmpPct - a.gmpPct);
+      strongIpos.forEach((ipo, idx) => {
+        const upperBand = parseFloat((ipo.band.split("–")[1] || ipo.band).replace(/[^0-9.]/g, "")) || 100;
+        list.push({
+          id: `ipo_${idx}`, seg: "ipo", isIpo: true, isConfirmedReversal: false,
+          title: `🏛️ MAINBOARD IPO #${idx + 1}: ${ipo.name}`,
+          key: "", side: "BUY", badge: `+${ipo.gmpPct}% GMP`, lotSize: 1,
+          ltp: upperBand, entry: upperBand, t1: ipo.estList, t2: +(ipo.estList * 1.08).toFixed(0), sl: +(upperBand * 0.92).toFixed(0),
+          gateType: "GO_BUY",
+          gateText: `🟢 STRONG MAINBOARD IPO (+${ipo.gmpPct}% GMP • ${ipo.dates})`,
+          reason: `${ipo.size} • Band: ${ipo.band}. ${ipo.note}`
+        });
+      });
+
       return list;
+    }
+
+    function addCustomIpo() {
+      const name = (document.getElementById("inIpoName").value || "").trim();
+      const meta = (document.getElementById("inIpoMeta").value || "").trim();
+      const gmp = parseFloat(document.getElementById("inIpoGmp").value) || 0;
+      if (!name) return;
+      if (gmp < 15) {
+        alert("Weak IPO Blocked: Only Mainboard IPOs with GMP >= 15% are permitted.");
+        return;
+      }
+      const upper = parseFloat((meta.split("–")[1] || meta).replace(/[^0-9.]/g, "")) || 100;
+      appState.ipos.unshift({
+        name, band: meta || "Mainboard", dates: "Upcoming", gmpPct: gmp,
+        estList: Math.round(upper * (1 + gmp / 100)), size: "Mainboard", note: "User-verified high-GMP Mainboard issue."
+      });
+      saveState(); closeModal("ipoModal"); renderOpportunities();
     }
 
     function filterOpps(seg, btn) {
@@ -1996,13 +2340,13 @@
     function renderOpportunities() {
       const gateBar = document.getElementById("zoneGateSummary");
       gateBar.className = "gate-banner gate-wait";
-      gateBar.innerHTML = `<span>🎯 2-STEP PLAN: Fade bounces at ${fiiBands.callSellWallLow}–${fiiBands.callSellWallHigh} (Buy 29 Dec PE) → Switch to 29 Dec CE after drop to ${fiiBands.putSellFloorLow}–${fiiBands.putSellFloorHigh}</span>`;
+      gateBar.innerHTML = `<span>🎯 1-STEP AHEAD: Fade ${fiiBands.callSellWallLow}–${fiiBands.callSellWallHigh} (Buy 29 Dec PE) → Switch to 29 Dec CE at ${fiiBands.putSellFloorLow}–${fiiBands.putSellFloorHigh}</span>`;
 
       const allOpps = buildDynamicOpportunities();
       const container = document.getElementById("oppsContainer");
       const list = allOpps.filter(o => currentOppFilter === "all" || o.seg === currentOppFilter);
       if (list.length === 0) {
-        container.innerHTML = `<div style="text-align:center;color:var(--text-2);font-size:12px;padding:18px;">Tap <strong>↻ Sync</strong> in the top bar to load live quotes and 2-Step setups.</div>`;
+        container.innerHTML = `<div style="text-align:center;color:var(--text-2);font-size:12px;padding:18px;">Tap <strong>↻ Sync</strong> in the top bar to load live setups.</div>`;
         return;
       }
 
@@ -2020,14 +2364,14 @@
               <span class="pill ${pillCls}">${o.badge}</span>
             </div>
             <div class="levels-grid">
-              <div class="ltp-box"><div class="lvl-k blue">LIVE LTP</div><div class="lvl-v blue">₹${o.ltp}</div></div>
-              <div><div class="lvl-k">TRIGGER</div><div class="lvl-v">₹${o.entry}</div></div>
-              <div><div class="lvl-k">TARGET 1</div><div class="lvl-v green">₹${o.t1}</div></div>
+              <div class="ltp-box"><div class="lvl-k blue">${o.isIpo ? "CUT-OFF" : "LIVE LTP"}</div><div class="lvl-v blue">₹${o.ltp}</div></div>
+              <div><div class="lvl-k">${o.isIpo ? "ISSUE BAND" : "TRIGGER"}</div><div class="lvl-v">₹${o.entry}</div></div>
+              <div><div class="lvl-k">${o.isIpo ? "EST LISTING" : "TARGET 1"}</div><div class="lvl-v green">₹${o.t1}</div></div>
               <div><div class="lvl-k">TARGET 2</div><div class="lvl-v green">₹${o.t2}</div></div>
               <div><div class="lvl-k">STOP LOSS</div><div class="lvl-v red">₹${o.sl}</div></div>
             </div>
             <div class="action-grid">
-              <button class="btn-paper" onclick="executeOppPaper('${o.id}')">▶ Paper Trade (${appState.lots}L)</button>
+              <button class="btn-paper" onclick="executeOppPaper('${o.id}')">${o.isIpo ? "▶ Track IPO Lot" : `▶ Paper Trade (${appState.lots}L)`}</button>
               <button class="btn-alert" onclick="armOppAlert('${o.id}')">🔔 Alert</button>
               <button class="btn-algo" onclick="openOppAlgo('${o.id}')">{ } Algo</button>
             </div>
@@ -2037,39 +2381,44 @@
     }
 
     function renderThemes() {
-      document.getElementById("themesContainer").innerHTML = STRUCTURAL_THEMES.map(t => {
+      // Sorted strictly in descending order of upside gain potential
+      const sortedThemes = STRUCTURAL_THEMES.map(t => {
         const q = getQ(t.key);
         const ltp = q ? q.ltp : null;
-        const pct = q ? q.pct : null;
+        const pct = q ? q.pct : 0;
         const high52 = q?.high52 || t.high52;
-        const pctFromHigh = ltp ? +(((high52 - ltp) / high52) * 100).toFixed(1) : null;
-        const nearTop = pctFromHigh !== null && pctFromHigh <= 2.0;
+        const pctFromHigh = ltp ? +(((high52 - ltp) / high52) * 100).toFixed(1) : 15;
+        const gainPotential = +((pctFromHigh * 0.65) + (Math.max(0, pct) * 1.4)).toFixed(1);
+        return { ...t, q, ltp, pct, high52, pctFromHigh, gainPotential };
+      }).sort((a, b) => b.gainPotential - a.gainPotential);
 
-        const entry = ltp ? +(ltp * 0.992).toFixed(2) : null;
-        const t1 = ltp ? +(ltp * 1.045).toFixed(2) : null;
-        const t2 = ltp ? +(ltp * 1.090).toFixed(2) : null;
-        const sl = ltp ? +(ltp * 0.965).toFixed(2) : null;
+      document.getElementById("themesContainer").innerHTML = sortedThemes.map((t, idx) => {
+        const nearTop = t.ltp && t.pctFromHigh <= 2.0;
+        const entry = t.ltp ? +(t.ltp * 0.992).toFixed(2) : null;
+        const t1 = t.ltp ? +(t.ltp * 1.045).toFixed(2) : null;
+        const t2 = t.ltp ? +(t.ltp * 1.090).toFixed(2) : null;
+        const sl = t.ltp ? +(t.ltp * 0.965).toFixed(2) : null;
 
         return `
           <div class="setup-card">
             <div class="gate-banner ${nearTop ? "gate-wait" : "gate-go-buy"}">
-              <span>${ltp ? (nearTop ? `⚠️ AT 52W/ATH HIGH (₹${high52}) — WAIT FOR DIP` : `🟢 ${pctFromHigh}% HEADROOM BELOW 52W HIGH (₹${high52})`) : "Awaiting live LTP..."}</span>
+              <span>${t.ltp ? (nearTop ? `⚠️ AT 52W/ATH HIGH (₹${t.high52}) — WAIT FOR DIP` : `🟢 RANK #${idx + 1} GAIN SCORE ${t.gainPotential} (${t.pctFromHigh}% BELOW 52W HIGH)`) : "Awaiting live LTP..."}</span>
             </div>
             <div class="setup-top">
               <div>
-                <div class="setup-title">${t.sym} ${pct !== null ? `<span class="${pct >= 0 ? "green" : "red"}">(${pct >= 0 ? "+" : ""}${pct}%)</span>` : ""}</div>
+                <div class="setup-title">#${idx + 1} ${t.sym} ${t.ltp ? `<span class="${t.pct >= 0 ? "green" : "red"}">(${t.pct >= 0 ? "+" : ""}${t.pct}%)</span>` : ""}</div>
                 <div class="setup-sub">${t.thesis}</div>
               </div>
               <span class="pill pill-hedge">${t.theme}</span>
             </div>
             <div class="levels-grid">
-              <div class="ltp-box"><div class="lvl-k blue">LIVE LTP</div><div class="lvl-v blue">${ltp ? "₹" + ltp : "--"}</div></div>
+              <div class="ltp-box"><div class="lvl-k blue">LIVE LTP</div><div class="lvl-v blue">${t.ltp ? "₹" + t.ltp : "--"}</div></div>
               <div><div class="lvl-k">ACCUM ZONE</div><div class="lvl-v">${entry ? "₹" + entry : "--"}</div></div>
               <div><div class="lvl-k">TARGET 1</div><div class="lvl-v green">${t1 ? "₹" + t1 : "--"}</div></div>
               <div><div class="lvl-k">TARGET 2</div><div class="lvl-v green">${t2 ? "₹" + t2 : "--"}</div></div>
               <div><div class="lvl-k">STOP LOSS</div><div class="lvl-v red">${sl ? "₹" + sl : "--"}</div></div>
             </div>
-            ${ltp ? build52WBarHtml(ltp, t.low52, high52, sl, t2) : ""}
+            ${t.ltp ? build52WBarHtml(t.ltp, t.low52, t.high52, sl, t2) : ""}
             <div class="action-grid" style="margin-top:6px;">
               <button class="btn-paper" onclick="paperThemeStock('${t.sym}')">▶ Paper Swing (${appState.lots}L)</button>
               <button class="btn-alert" onclick="alertThemeStock('${t.sym}')">🔔 Alert</button>
@@ -2089,7 +2438,7 @@
       if (!sym) { alert("Please enter a stock symbol, commodity, or option strike."); return; }
 
       const n = getQ(INDEX_KEYS.NIFTY);
-      const niftySpot = n ? n.ltp : 25607;
+      const niftySpot = n ? n.ltp : 25887;
       const out = document.getElementById("aiOpinionOutput");
 
       let verdict = "HOLD / WAIT FOR CONFIRMATION", colorCls = "amber", analysis = "", plan = "";
@@ -2102,18 +2451,18 @@
           analysis = `Weekly options decay fast. Use <strong>29 Dec 2026</strong> or <strong>28 Jan 2027</strong> monthly contracts.`;
           plan = `Select M+1 or M+2 expiry in the 13M Chain tab.`;
         } else if (isPut && action === "BUY") {
-          verdict = niftySpot > fiiBands.putSellFloorHigh ? "✅ ALIGNED WITH FII PUT POSITIONING (+3,14,421 LONG PUTS)" : "⚠️ AT PUT-SELLING FLOOR — BOOK PROFIT & SWITCH TO CALL";
-          colorCls = niftySpot > fiiBands.putSellFloorHigh ? "green" : "amber";
-          analysis = `FIIs hold <strong>-1,63,977 net short Calls (~₹3,690 Cr)</strong> at <strong>${fiiBands.callSellWallLow}–${fiiBands.callSellWallHigh}</strong> and <strong>+3,14,421 net long Puts (~₹6,130 Cr)</strong>. Holding a 29 Dec Put remains favorable down to the <strong>${fiiBands.putSellFloorLow}–${fiiBands.putSellFloorHigh} Put-Selling Floor</strong>.`;
-          const sl = price ? (price * 0.85).toFixed(1) : "15% below entry";
-          const t1 = price ? (price * 1.25).toFixed(1) : "+25% gain";
-          const t2 = price ? (price * 1.48).toFixed(1) : "+48% gain";
-          plan = `Entry: ₹${price || "Market"} | Stop Loss: ₹${sl} | Target 1: ₹${t1} | Target 2: ₹${t2} (Book Put & buy Call near 25,100).`;
+          verdict = niftySpot < fiiBands.painTrigger ? "✅ HOLD PUT — BELOW FII CALL-WRITING PAIN TRIGGER" : "🚨 EXIT PUT — FII SHORT-COVERING SQUEEZE ACTIVE";
+          colorCls = niftySpot < fiiBands.painTrigger ? "green" : "red";
+          analysis = `Nifty (<strong>${niftySpot}</strong>) is below the FII Call-Selling Wall (<strong>${fiiBands.callSellWallLow}–${fiiBands.callSellWallHigh}</strong>) and FII Pain Trigger (<strong>${fiiBands.painTrigger}</strong>). Your 29 Dec contract has 29 days of validity through RBI MPC (04 Dec) and US FOMC (09 Dec).`;
+          const sl = price ? (price * 0.62).toFixed(1) : "₹125";
+          const t1 = price ? (price * 1.15).toFixed(1) : "+15% recovery";
+          const t2 = price ? (price * 1.40).toFixed(1) : "+40% target";
+          plan = `Entry: ₹${price || "Market"} | Stop Loss: ₹${sl} (or Nifty close > ${fiiBands.painTrigger}) | Target 1: ₹${t1} | Target 2: ₹${t2}.`;
         } else {
-          verdict = niftySpot <= fiiBands.callReEntryHigh + 50 ? "🟢 STEP 2 RE-ENTRY ZONE — BUY DISCOUNTED CALL" : "⏳ WAIT FOR 400–500 PT CORRECTION INTO 25,000–25,200";
+          verdict = niftySpot <= fiiBands.callReEntryHigh + 50 ? "🟢 STEP 2 RE-ENTRY ZONE — BUY DISCOUNTED CALL" : `⏳ WAIT FOR PULLBACK INTO ${fiiBands.putSellFloorLow}–${fiiBands.putSellFloorHigh}`;
           colorCls = niftySpot <= fiiBands.callReEntryHigh + 50 ? "green" : "amber";
-          analysis = `Nifty sits at 81.7% of its 1Y range below an FII Call-Selling Wall at <strong>${fiiBands.callSellWallLow}–${fiiBands.callSellWallHigh}</strong>. Wait for a dip into <strong>${fiiBands.callReEntryLow}–${fiiBands.callReEntryHigh}</strong> to buy cheap Calls.`;
-          plan = `Target Re-Entry Spot: 25,050–25,200 | SL: 15% below premium.`;
+          analysis = `Nifty sits near upper 1Y supply below the FII Call-Selling Wall (<strong>${fiiBands.callSellWallLow}–${fiiBands.callSellWallHigh}</strong>). Wait for a dip into <strong>${fiiBands.callReEntryLow}–${fiiBands.callReEntryHigh}</strong> to buy cheap Calls.`;
+          plan = `Target Re-Entry Spot: ${fiiBands.putSellFloorLow}–${fiiBands.putSellFloorHigh} | SL: 15% below premium.`;
         }
       } else if (seg === "COMMODITY") {
         verdict = "🟢 SAFE-HAVEN TAILWIND (GOLD +3.05% / BRENT $94.50)"; colorCls = "green";
@@ -2214,8 +2563,8 @@
       const opp = buildDynamicOpportunities().find(x => x.id === id);
       if (!opp) return;
       document.getElementById("algoJsonBox").value = JSON.stringify({
-        strategy: "AnuragPulse_v16_4Band_TwoStep",
-        fii_4_bands: fiiBands,
+        strategy: "AnuragPulse_v17_ShortLongOI_TwoStep",
+        fii_bands: fiiBands,
         symbol: opp.title, side: opp.side, quantity: appState.lots * opp.lotSize,
         entry: opp.entry, target_1: opp.t1, target_2: opp.t2, stop_loss: opp.sl
       }, null, 2);
@@ -2274,8 +2623,10 @@
 
     function notifyUser(msg) {
       playRailwayTingTong();
+      const toast = document.getElementById("alertToast");
+      toast.classList.remove("panic-toast");
       document.getElementById("alertToastMsg").textContent = msg;
-      document.getElementById("alertToast").style.display = "flex";
+      toast.style.display = "flex";
       if ("Notification" in window && Notification.permission === "granted") {
         new Notification("AnuragPulse Pro", { body: msg });
       }
@@ -2348,16 +2699,17 @@
     }
 
     function saveFlows() {
+      appState.prevFiiCash = appState.fiiCash;
       appState.fiiCash = parseFloat(document.getElementById("inFii").value) || 0;
       appState.diiCash = parseFloat(document.getElementById("inDii").value) || 0;
-      saveState(); closeModal("flowModal"); updateSentimentAndExhaustion();
+      saveState(); closeModal("flowModal"); updateSentimentAndForecast(true);
     }
 
     function saveUsdRate() {
       appState.usdInr = Math.max(50, parseFloat(document.getElementById("inUsdInr").value) || 93.00);
       document.getElementById("usdRateDisplay").textContent = appState.usdInr.toFixed(2);
       document.getElementById("topUsdVal").textContent = appState.usdInr.toFixed(2);
-      saveState(); closeModal("usdModal"); updateSentimentAndExhaustion(); drawCharts(); renderAerial();
+      saveState(); closeModal("usdModal"); updateSentimentAndForecast(true); drawCharts();
     }
 
     function resetPaper() {
@@ -2377,13 +2729,6 @@
 
     function openModal(id) { document.getElementById(id).style.display = "flex"; }
     function closeModal(id) { document.getElementById(id).style.display = "none"; }
-
-    function renderAll() {
-      renderAerial();
-      renderOpportunities();
-      renderThemes();
-      renderDesk();
-    }
 
     loadState();
   </script>
