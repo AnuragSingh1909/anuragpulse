@@ -91,13 +91,23 @@
     .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
     .step-pill { background: #dbeafe; color: #1d4ed8; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; }
 
-    /* Institutional Position Shift Alert Banner */
+    /* Cross-Index Expiry & Rollover Radar */
+    .radar-strip {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px;
+    }
+    @media (max-width: 460px) { .radar-strip { grid-template-columns: 1fr; } }
+    .radar-chip {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 9px; padding: 7px 9px; font-size: 10px;
+    }
+    .radar-chip.hot { background: #fef2f2; border-color: #fca5a5; }
+
+    /* Surge vs Drag Unwind & FII/DII Shift Banner */
     .shift-banner {
       background: linear-gradient(135deg, #eff6ff, #f5f3ff); border: 1px solid #a5b4fc; border-left: 4px solid #4f46e5;
       border-radius: 10px; padding: 9px 11px; font-size: 10.5px; line-height: 1.45; margin-bottom: 10px; color: var(--text-1);
     }
 
-    /* Dual 1-Year Range Bars (Nifty & Sensex) with Arrow Markers */
+    /* Dual 1-Year Range Bars (Nifty & Sensex) */
     .dual-range-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     @media (max-width: 480px) { .dual-range-grid { grid-template-columns: 1fr; } }
     .exhaustion-card {
@@ -141,7 +151,7 @@
     .metric-val { font-size: 13px; font-weight: 800; margin-top: 2px; color: var(--text-1); }
     .metric-sub { font-size: 9.5px; font-weight: 700; margin-top: 2px; color: var(--text-2); }
 
-    /* Simple Two-Card Short-Term vs Long-Term Institutional Plan */
+    /* Two-Card Short-Term vs Long-Term Institutional Plan */
     .fii-box-wrap {
       background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 10px;
     }
@@ -162,10 +172,10 @@
     }
     .plan-row:last-child { border-bottom: none; padding-bottom: 0; }
 
-    /* Market Forecast Box */
-    .forecast-box {
-      background: #f8fafc; border: 1px solid #93c5fd; border-left: 4px solid #2563eb;
-      border-radius: 10px; padding: 11px 12px; font-size: 11px; line-height: 1.5; margin-bottom: 10px; color: var(--text-2);
+    /* Explicit 3-Line Action Play Card Box */
+    .play-spec-box {
+      background: var(--bg-card); border: 1px solid #93c5fd; border-radius: 8px; padding: 7px 9px;
+      margin-bottom: 8px; font-size: 10.5px; line-height: 1.45;
     }
 
     .health-bar {
@@ -220,7 +230,7 @@
     }
     .seg-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin-bottom: 12px; }
     .seg-tab {
-      padding: 7px 1px; text-align: center; border-radius: 8px; font-size: 9px; font-weight: 700;
+      padding: 7px 1px; text-align: center; border-radius: 8px; font-size: 8.5px; font-weight: 700;
       background: var(--bg-input); border: 1px solid var(--border); color: var(--text-2); cursor: pointer;
     }
     .seg-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 800; }
@@ -367,7 +377,7 @@
       <button class="btn-sm" onclick="lockTerminalNow()" title="Lock App">🔒</button>
       <button class="btn-sm" onclick="playRailwayTingTong()" title="Railway Ting-Tong Chime">🔔</button>
       <button class="btn-sm" style="color:var(--red);" onclick="playPanicSiren()" title="Test Loud Panic/Reversal Siren">🚨</button>
-      <button class="btn-sm" onclick="forceFullSync()" title="Refresh Expiries, Forecast & Lists">↻ Sync</button>
+      <button class="btn-sm" onclick="forceFullSync()" title="Refresh Expiries, Rollover & Lists">↻ Sync</button>
       <button class="btn-sm btn-connect" onclick="openAuthModal()">🔑 Setup</button>
     </div>
   </header>
@@ -379,23 +389,38 @@
 
   <main class="container">
 
-    <!-- PAGE 1: DUAL 1Y RANGE BARS + FII/DII SHIFT + CLEAR SHORT-TERM vs LONG-TERM PLANS -->
+    <!-- PAGE 1: CROSS-INDEX EXPIRY/ROLLOVER RADAR + SURGE vs DRAG PREDICTOR + EXPLICIT PLAY CARDS -->
     <div id="view-aerial">
       <section class="card">
         <div class="card-header">
-          <span class="step-pill">Page 1 • Market Forecast & Institutional Strategy</span>
+          <span class="step-pill">Page 1 • Cross-Index Expiry Radar & Institutional Plan</span>
           <span style="font-size:10px;color:var(--text-2);" id="lastTickTime">Socket Ready</span>
         </div>
 
-        <!-- FII / DII POSITION-SHIFT TRACKER -->
-        <div class="shift-banner" id="fiiShiftBanner">
-          <strong style="color:#4338ca;">🔄 FII / DII POSITION-SHIFT MONITOR (LIVE + EOD):</strong>
-          <div id="fiiShiftText" style="margin-top:2px;">
-            FIIs hold net short Index Futures (<strong>-92,872 contracts</strong>) & net short Calls (<strong>-1,63,977</strong>), while DIIs (+₹3,120 Cr) defend intraday dips near VWAP.
+        <!-- CROSS-INDEX EXPIRY & ROLLOVER RADAR (NIFTY + SENSEX T-N COUNTDOWN) -->
+        <div class="radar-strip">
+          <div class="radar-chip" id="niftyExpiryChip">
+            <strong style="color:var(--blue);">🇮🇳 NIFTY EXPIRY RADAR:</strong>
+            <div id="niftyExpiryCountdown" style="margin-top:2px;color:var(--text-2);">Syncing exchange dates...</div>
+          </div>
+          <div class="radar-chip" id="sensexExpiryChip">
+            <strong style="color:var(--purple);">🏛️ SENSEX EXPIRY RADAR:</strong>
+            <div id="sensexExpiryCountdown" style="margin-top:2px;color:var(--text-2);">Syncing exchange dates...</div>
           </div>
         </div>
 
-        <!-- 1. DUAL 1-YEAR RANGE BARS (NIFTY 50 & BSE SENSEX WITH DIRECTIONAL ARROWS) -->
+        <!-- T-2 ANCHOR: SURGE vs DRAG UNWIND & ROLLOVER PREDICTOR -->
+        <div class="shift-banner" id="fiiShiftBanner">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;">
+            <strong style="color:#4338ca;">🔄 T-2 ANCHOR & ROLLOVER UNWIND PREDICTOR:</strong>
+            <button class="btn-sm" style="padding:1px 6px;font-size:9px;" onclick="openModal('flowModal')">✎ Edit T-2 Book</button>
+          </div>
+          <div id="fiiShiftText" style="margin-top:3px;">
+            <strong>Unwind Bias — CONTROLLED DRAG / RESISTANCE SELL:</strong> Because FIIs hold <strong>-1,63,977 Short Calls</strong> & <strong>+3,14,421 Long Puts</strong> from the T-2 anchor session, institutions profit by dragging Nifty down ahead of expiry/rollover to buy back sold Calls cheap.
+          </div>
+        </div>
+
+        <!-- 1. DUAL 1-YEAR RANGE BARS (NIFTY 50 & BSE SENSEX) -->
         <div class="dual-range-grid">
           <div class="exhaustion-card">
             <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;">
@@ -420,8 +445,8 @@
             </div>
             <div class="ex-bar-track">
               <span class="ex-arrow-cur" id="sensexCurPin" style="left:81%;">▼ 83,339</span>
-              <span class="ex-arrow-sup" style="left:68%;">▲ Floor 81,500</span>
-              <span class="ex-arrow-res" style="left:91%;">▲ Wall 84,800</span>
+              <span class="ex-arrow-sup" id="sensexFloorPin" style="left:68%;">▲ Floor 81,500</span>
+              <span class="ex-arrow-res" id="sensexWallPin" style="left:91%;">▲ Wall 84,800</span>
             </div>
             <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:700;color:var(--text-2);">
               <span>1Y Low: 71,293</span>
@@ -470,73 +495,68 @@
           </div>
         </div>
 
-        <!-- 3. TWO CRYSTAL-CLEAR INSTITUTIONAL CARDS (NIFTY SPOT LEVEL vs OPTION STRIKE CLEARLY SEPARATED) -->
+        <!-- 3. TWO CRYSTAL-CLEAR INSTITUTIONAL CARDS + EXPLICIT PLAY CARDS -->
         <div class="fii-box-wrap">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:4px;">
-            <strong style="font-size:11px;color:var(--text-1);">🏦 FII / DII POSITIONS & NEXT 1–4 SESSIONS STRATEGY</strong>
-            <button class="btn-sm" style="padding:2px 7px;font-size:9.5px;" onclick="openModal('flowModal')">✎ Edit FII OI</button>
-          </div>
-
           <div class="fii-oi-strip">
             <div class="fii-oi-chip">
               <div style="color:var(--text-3);font-weight:700;">INDEX FUTURES</div>
-              <div class="red" style="font-weight:900;">-92,872 (~₹15,540 Cr)</div>
+              <div class="red" style="font-weight:900;" id="chipFutNet">-92,872 (~₹15,540 Cr)</div>
             </div>
             <div class="fii-oi-chip">
               <div style="color:var(--text-3);font-weight:700;">CALL OPTIONS</div>
-              <div class="red" style="font-weight:900;">-1,63,977 (~₹3,690 Cr)</div>
+              <div class="red" style="font-weight:900;" id="chipCeNet">-1,63,977 (~₹3,690 Cr)</div>
             </div>
             <div class="fii-oi-chip">
               <div style="color:var(--text-3);font-weight:700;">PUT OPTIONS</div>
-              <div class="green" style="font-weight:900;">+3,14,421 (~₹6,130 Cr)</div>
+              <div class="green" style="font-weight:900;" id="chipPeNet">+3,14,421 (~₹6,130 Cr)</div>
             </div>
           </div>
 
           <div class="simple-plan-grid">
-            <!-- CARD 1: SHORT-TERM PLAN (WEEKLY EXPIRY) -->
+            <!-- CARD 1: SHORT-TERM PLAN -->
             <div class="plan-card-st">
               <div style="font-weight:900;color:#92400e;font-size:11.5px;margin-bottom:5px;" id="stCardHeader">
                 ⚡ 1. SHORT-TERM PLAN (Weekly Chain)
               </div>
               <div class="plan-row">
-                <strong>Call Sold (Ceiling):</strong> Big players sold <span class="red" style="font-weight:800;" id="stCeSoldStrike">26,000 CE</span>.<br/>
-                <em>Nifty Resistance:</em> <strong id="stCeNiftyZone">25,950 – 26,050</strong><br/>
-                <em>Institutional SL:</em> If Nifty crosses <strong class="red" id="stCeSlLevel">26,120</strong>, Call writers panic-cover.
+                <strong>Call Sold (Ceiling):</strong> Sold <span class="red" style="font-weight:800;" id="stCeSoldStrike">26,000 CE</span>.<br/>
+                <em>If Nifty Touches:</em> <strong id="stCeNiftyZone">25,950 – 26,050</strong><br/>
+                <em>Institutional SL:</em> Nifty > <strong class="red" id="stCeSlLevel">26,120</strong>
               </div>
               <div class="plan-row">
-                <strong>Put Sold (Floor):</strong> Big players sold <span class="green" style="font-weight:800;" id="stPeSoldStrike">25,700 PE</span>.<br/>
-                <em>Nifty Support:</em> <strong id="stPeNiftyZone">25,650 – 25,750</strong><br/>
-                <em>Institutional SL:</em> If Nifty breaks <strong class="red" id="stPeSlLevel">25,600</strong>, fast drop to 25,300.
+                <strong>Put Sold (Floor):</strong> Sold <span class="green" style="font-weight:800;" id="stPeSoldStrike">25,700 PE</span>.<br/>
+                <em>If Nifty Touches:</em> <strong id="stPeNiftyZone">25,650 – 25,750</strong><br/>
+                <em>Institutional SL:</em> Nifty < <strong class="red" id="stPeSlLevel">25,600</strong>
               </div>
               <div class="plan-row" style="color:#0f172a;">
-                <strong>Next 1–4 Sessions Action:</strong><br/>
-                <span id="stActionGuide">• Near 25,950–26,050 rejection → Buy <strong>25,800 PE (Monthly)</strong>.<br/>• Near 25,650–25,750 bounce → Buy <strong>25,800 CE (Monthly)</strong>.</span>
+                <strong>Exact Strike Play Card:</strong><br/>
+                <span id="stActionGuide">• Nifty at <strong>25,950–26,050</strong> → Buy <strong>25,900 PE (Monthly)</strong>.<br/>• Nifty at <strong>25,650–25,750</strong> → Buy <strong>25,700 CE (Monthly)</strong>.</span>
               </div>
             </div>
 
-            <!-- CARD 2: LONG-TERM POSITIONAL PLAN (MONTHLY EXPIRY) -->
+            <!-- CARD 2: LONG-TERM POSITIONAL PLAN -->
             <div class="plan-card-lt">
               <div style="font-weight:900;color:#1d4ed8;font-size:11.5px;margin-bottom:5px;" id="ltCardHeader">
                 📅 2. LONG-TERM PLAN (Monthly Chain)
               </div>
               <div class="plan-row">
-                <strong>Calls Bought (`CE`):</strong> Accumulated <span class="green" style="font-weight:800;" id="ltCeBoughtStrike">25,200 & 25,500 CE</span> (expect Nifty to hold above 25,100).
+                <strong>Calls Bought (`CE`):</strong> Accumulated <span class="green" style="font-weight:800;" id="ltCeBoughtStrike">25,200 & 25,500 CE</span>.
               </div>
               <div class="plan-row">
-                <strong>Calls Sold (`CE`):</strong> Written <span class="red" style="font-weight:800;" id="ltCeSoldStrike">26,000 & 26,200 CE</span> (caps monthly upside below 26,150).
+                <strong>Calls Sold (`CE`):</strong> Written <span class="red" style="font-weight:800;" id="ltCeSoldStrike">26,000 & 26,200 CE</span>.
               </div>
               <div class="plan-row">
-                <strong>Puts Bought (`PE`):</strong> Holding <span class="amber" style="font-weight:800;" id="ltPeBoughtStrike">25,600 & 25,800 PE</span> as pullback insurance.
+                <strong>Puts Bought (`PE`):</strong> Holding <span class="amber" style="font-weight:800;" id="ltPeBoughtStrike">25,600 & 25,800 PE</span>.
               </div>
               <div class="plan-row">
-                <strong>Puts Sold (`PE` Floor):</strong> Written <span class="blue" style="font-weight:800;" id="ltPeSoldStrike">25,000 & 25,100 PE</span> — when Nifty drops to <strong>25,050–25,200</strong>, they book Put profits & buy Calls.
+                <strong>Puts Sold (`PE` Floor):</strong> Written <span class="blue" style="font-weight:800;" id="ltPeSoldStrike">25,000 & 25,100 PE</span> — when Nifty hits <strong>25,050–25,200</strong>, buy <strong>25,100 CE (Monthly)</strong>.
               </div>
             </div>
           </div>
 
           <!-- WEEKLY EXPIRY THETA-DROP DISCOUNT BANNER -->
           <div id="expiryThetaBanner" style="background:#f3e8ff;border:1px solid #c4b5fd;border-radius:8px;padding:7px 9px;font-size:10.5px;color:#4c1d95;font-weight:700;">
-            🏷️ <strong>Weekly Expiry Theta-Drop Monitor:</strong> Scanning next-week & monthly strikes for discounted IV/Theta entries...
+            🏷️ <strong>Weekly Expiry Theta-Drop Monitor:</strong> Scanning Nifty & Sensex expiry windows for discounted monthly entries...
           </div>
         </div>
 
@@ -564,7 +584,7 @@
       </section>
     </div>
 
-    <!-- PAGE 2: LIGHT-THEMED MULTI-TIMEFRAME CHART (1D, 5D, 1M, 6M, 1Y, 5Y, MAX) & FII USD -->
+    <!-- PAGE 2: LIGHT-THEMED MULTI-TIMEFRAME CHART -->
     <div id="view-global" class="hidden">
       <section class="card">
         <div class="card-header">
@@ -604,17 +624,17 @@
             <button class="btn-sm" style="padding:2px 7px;font-size:10px;" onclick="openModal('usdModal')">USD/INR: ₹<span id="usdRateDisplay">93.00</span></button>
           </div>
           <div>
-            With US 10Y Treasury yields at <strong>4.94%</strong> and USD/INR at <strong>₹93.00</strong>, FIIs face steep currency + tax erosion on Indian equities—explaining why they wrote -1,63,977 Calls and bought +3,14,421 Puts.
+            With US 10Y Treasury yields at <strong>4.94%</strong> and USD/INR at <strong>₹93.00</strong>, FIIs face steep currency + tax erosion on Indian equities—explaining why they wrote Calls and bought Puts.
           </div>
         </div>
       </section>
     </div>
 
-    <!-- PAGE 3: SUGGEST (INTRADAY LOW-RISK, 1–4 SESSION SPREADS, EXPIRY THETA DISCOUNTS, TOP GAIN EQ & IPOs) -->
+    <!-- PAGE 3: EXPLICIT PLAY CARDS (NIFTY SPOT LEVEL -> EXACT STRIKE RECOMMENDATION) -->
     <div id="view-opps" class="hidden">
       <section class="card">
         <div class="card-header">
-          <span class="step-pill">Suggest • Low-Risk Intraday, 1–4d Spreads & IPOs</span>
+          <span class="step-pill">Suggest • Nifty Level → Exact Strike Play Cards</span>
           <div style="display:flex;gap:5px;align-items:center;">
             <button class="btn-sm" style="padding:2px 7px;font-size:9.5px;" onclick="openModal('ipoModal')">✎ Edit IPOs</button>
             <span style="font-size:10px;color:var(--text-2);">Lots: <strong id="lotTag" style="color:var(--text-1);">1</strong></span>
@@ -630,14 +650,14 @@
         </div>
 
         <div id="zoneGateSummary" class="gate-banner gate-wait">
-          <span>⏳ Checking Short-Term & Long-Term Institutional Triggers...</span>
+          <span>⏳ Checking Nifty & Sensex Expiry / Rollover Triggers...</span>
         </div>
 
         <div class="seg-tabs">
           <button class="seg-tab active" onclick="filterOpps('all', this)">All Picks</button>
           <button class="seg-tab" onclick="filterOpps('intraday', this)">Intraday</button>
           <button class="seg-tab" onclick="filterOpps('swing', this)">1–4d Spread</button>
-          <button class="seg-tab" onclick="filterOpps('theta', this)">Expiry Deal</button>
+          <button class="seg-tab" onclick="filterOpps('rollover', this)">T-1/Rollover</button>
           <button class="seg-tab" onclick="filterOpps('equity', this)">Top Eq</button>
           <button class="seg-tab" onclick="filterOpps('ipo', this)">IPOs</button>
         </div>
@@ -662,7 +682,7 @@
       </section>
     </div>
 
-    <!-- PAGE 5: COMPLETE MULTI-INDEX OPTION CHAIN (EXCHANGE-VERIFIED EXPIRIES + FULL GREEKS) -->
+    <!-- PAGE 5: COMPLETE MULTI-INDEX OPTION CHAIN -->
     <div id="view-chain" class="hidden">
       <section class="card">
         <div class="card-header">
@@ -815,7 +835,7 @@
   <nav class="bottom-nav">
     <button class="nav-btn active" id="nav-aerial" onclick="switchView('aerial')"><span class="nav-ico">🧭</span><span>Forecast</span></button>
     <button class="nav-btn" id="nav-global" onclick="switchView('global')"><span class="nav-ico">📈</span><span>Chart/USD</span></button>
-    <button class="nav-btn" id="nav-opps" onclick="switchView('opps')"><span class="nav-ico">🎯</span><span>Suggest</span></button>
+    <button class="nav-btn" id="nav-opps" onclick="switchView('opps')"><span class="nav-ico">🎯</span><span>Play Cards</span></button>
     <button class="nav-btn" id="nav-themes" onclick="switchView('themes')"><span class="nav-ico">💎</span><span>52W/Themes</span></button>
     <button class="nav-btn" id="nav-chain" onclick="switchView('chain')"><span class="nav-ico">⛓️</span><span>Expiries</span></button>
     <button class="nav-btn" id="nav-ai" onclick="switchView('ai')"><span class="nav-ico">🤖</span><span>AI Opinion</span></button>
@@ -843,16 +863,28 @@
     </div>
   </div>
 
-  <!-- FLOW & FII BANDS MODAL -->
+  <!-- T-2 INSTITUTIONAL BOOK & FLOW MODAL -->
   <div class="modal-bg" id="flowModal">
     <div class="modal-box">
-      <h3 style="font-size:15px;margin-bottom:8px;">Update FII / DII Cash & Position Shift</h3>
-      <label style="font-size:11px;color:var(--text-2);">FII Net Cash (₹ Cr)</label>
-      <input type="number" id="inFii" value="1634" style="margin:4px 0 10px;" />
-      <label style="font-size:11px;color:var(--text-2);">DII Net Cash (₹ Cr)</label>
-      <input type="number" id="inDii" value="3120" style="margin:4px 0 12px;" />
+      <h3 style="font-size:15px;margin-bottom:8px;">Update T-2 Institutional F&O Anchor & Cash</h3>
+      <label style="font-size:11px;color:var(--text-2);">FII Net Index Futures (Contracts, e.g. -92872)</label>
+      <input type="number" id="inFutNet" value="-92872" style="margin:3px 0 8px;" />
+      <label style="font-size:11px;color:var(--text-2);">FII Net Call Options (Contracts, e.g. -163977)</label>
+      <input type="number" id="inCeNet" value="-163977" style="margin:3px 0 8px;" />
+      <label style="font-size:11px;color:var(--text-2);">FII Net Put Options (Contracts, e.g. 314421)</label>
+      <input type="number" id="inPeNet" value="314421" style="margin:3px 0 8px;" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;">
+        <div>
+          <label style="font-size:10.5px;color:var(--text-2);">FII Cash (₹ Cr)</label>
+          <input type="number" id="inFii" value="1634" />
+        </div>
+        <div>
+          <label style="font-size:10.5px;color:var(--text-2);">DII Cash (₹ Cr)</label>
+          <input type="number" id="inDii" value="3120" />
+        </div>
+      </div>
       <div style="display:flex;gap:8px;">
-        <button class="btn-paper" style="flex:1;" onclick="saveFlows()">Update</button>
+        <button class="btn-paper" style="flex:1;" onclick="saveFlows()">Recalculate Surge vs Drag</button>
         <button class="btn-sm" onclick="closeModal('flowModal')">Cancel</button>
       </div>
     </div>
@@ -918,10 +950,10 @@
   </div>
 
   <script>
-    const STORE_KEY = "anuragpulse_master_v18";
-    const LEGACY_KEYS = ["anuragpulse_master_v17", "anuragpulse_master_v16", "anuragpulse_master_v15", "anuragpulse_master_v14"];
-    const QUOTE_CACHE_KEY = "anuragpulse_master_quotes_v18";
-    const SESSION_UNLOCK_KEY = "anuragpulse_session_unlocked_v18";
+    const STORE_KEY = "anuragpulse_master_v19";
+    const LEGACY_KEYS = ["anuragpulse_master_v18", "anuragpulse_master_v17", "anuragpulse_master_v16", "anuragpulse_master_v15"];
+    const QUOTE_CACHE_KEY = "anuragpulse_master_quotes_v19";
+    const SESSION_UNLOCK_KEY = "anuragpulse_session_unlocked_v19";
 
     let appState = {
       appPin: "",
@@ -934,6 +966,9 @@
       protMode: "balanced",
       autoPaperEnabled: false,
       lastAutoSignalId: "",
+      fiiFutNet: -92872,
+      fiiCeNet: -163977,
+      fiiPeNet: 314421,
       fiiCash: 1634,
       diiCash: 3120,
       prevFiiCash: 5843,
@@ -953,11 +988,13 @@
 
     let revealAccountId = false;
     let liveQuotes = {};
-    let exchangeExpiries = []; // Exact exchange-verified expiry dates from Upstox /v2/option/contract
+    let niftyExpiries = [];
+    let sensexExpiries = [];
     let activeWeeklyExpiry = "";
     let activeMonthlyExpiry = "";
+    let sensexNextExpiry = "";
+    let sensexMonthlyExpiry = "";
     let monthlyOptionChain = [];
-    let weeklyOptionChain = [];
     let thetaDiscountPicks = [];
     let chartCandles = [];
     let activeTimeframe = "1D";
@@ -1254,7 +1291,7 @@
       }
     }
 
-    // --- LIVE UPSTOX EXCHANGE EXPIRY FETCHER (/v2/option/contract — NO HARDCODED TUE/THU) ---
+    // --- HOLIDAY-PROOF DUAL-INDEX EXPIRY & ROLLOVER FETCHER (/v2/option/contract) ---
     function populateFallbackExpiriesStartingCurrentMonth() {
       const sel = document.getElementById("ocExpiry");
       if (!sel) return;
@@ -1262,7 +1299,6 @@
       const todayIso = new Date().toISOString().slice(0, 10);
       const base = new Date();
       const options = [];
-      // Starts at m = 0 (current month, e.g. Dec 2026) so current month is never skipped
       for (let m = 0; m <= 12; m++) {
         const d = new Date(base.getFullYear(), base.getMonth() + m + 1, 0);
         const yyyy = d.getFullYear(), mm = String(d.getMonth() + 1).padStart(2, "0"), dd = String(d.getDate()).padStart(2, "0");
@@ -1274,68 +1310,110 @@
       sel.innerHTML = options.join("");
     }
 
-    async function fetchExchangeExpiriesFromUpstox(indexKey) {
-      const sel = document.getElementById("ocExpiry");
-      const badge = document.getElementById("expirySourceBadge");
+    function calcTradingDaysAway(targetIso) {
+      if (!targetIso) return 99;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const tgt = new Date(targetIso + "T00:00:00");
+      let count = 0;
+      const cur = new Date(today);
+      while (cur < tgt) {
+        cur.setDate(cur.getDate() + 1);
+        const day = cur.getDay();
+        if (day !== 0 && day !== 6) count++;
+      }
+      return count;
+    }
+
+    async function fetchSingleIndexContracts(indexKey) {
+      if (!appState.accessToken) return [];
+      try {
+        const res = await fetch(`https://api.upstox.com/v2/option/contract?instrument_key=${encodeURIComponent(indexKey)}`, {
+          headers: { "Authorization": `Bearer ${appState.accessToken}`, "Accept": "application/json" }
+        });
+        const json = await res.json();
+        if (json.status === "success" && Array.isArray(json.data) && json.data.length > 0) {
+          const todayIso = new Date().toISOString().slice(0, 10);
+          const uniqueDates = [...new Set(json.data.map(c => c.expiry).filter(d => d && d >= todayIso))].sort();
+          const lastDateByMonth = {};
+          uniqueDates.forEach(dt => { lastDateByMonth[dt.slice(0, 7)] = dt; });
+          const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+          return uniqueDates.map(dt => {
+            const isMonthly = lastDateByMonth[dt.slice(0, 7)] === dt;
+            const parts = dt.split("-");
+            const dObj = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+            const dayName = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][dObj.getDay()];
+            const tMinus = calcTradingDaysAway(dt);
+            const label = `${parts[2]} ${monthNames[parseInt(parts[1]) - 1]} ${parts[0]} (${dayName}) ${isMonthly ? "[MONTHLY]" : "[WEEKLY]"} • T-${tMinus}`;
+            return { date: dt, isMonthly, tMinus, label };
+          });
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    async function fetchBothIndicesExpiriesFromUpstox() {
       if (!appState.accessToken) {
         populateFallbackExpiriesStartingCurrentMonth();
         return;
       }
 
-      try {
-        const encodedKey = encodeURIComponent(indexKey);
-        const res = await fetch(`https://api.upstox.com/v2/option/contract?instrument_key=${encodedKey}`, {
-          headers: { "Authorization": `Bearer ${appState.accessToken}`, "Accept": "application/json" }
-        });
-        const json = await res.json();
+      const [nList, sList] = await Promise.all([
+        fetchSingleIndexContracts(INDEX_KEYS.NIFTY),
+        fetchSingleIndexContracts(INDEX_KEYS.SENSEX)
+      ]);
 
-        if (json.status === "success" && Array.isArray(json.data) && json.data.length > 0) {
-          const todayIso = new Date().toISOString().slice(0, 10);
-          const uniqueDates = [...new Set(json.data.map(c => c.expiry).filter(d => d && d >= todayIso))].sort();
+      if (nList.length > 0) {
+        niftyExpiries = nList;
+        const firstWeekly = nList.find(e => !e.isMonthly) || nList[0];
+        const firstMonthly = nList.find(e => e.isMonthly) || nList[0];
+        activeWeeklyExpiry = firstWeekly.date;
+        activeMonthlyExpiry = firstMonthly.date;
 
-          if (uniqueDates.length > 0) {
-            // Identify the last expiry date in each YYYY-MM as [MONTHLY], others as [WEEKLY]
-            const lastDateByMonth = {};
-            uniqueDates.forEach(dt => {
-              const ym = dt.slice(0, 7);
-              lastDateByMonth[ym] = dt;
-            });
+        const nChip = document.getElementById("niftyExpiryChip");
+        const isHot = firstWeekly.tMinus <= 2 || firstMonthly.tMinus <= 4;
+        nChip.className = `radar-chip ${isHot ? "hot" : ""}`;
+        document.getElementById("niftyExpiryCountdown").innerHTML =
+          `Next: <strong>${firstWeekly.date} (T-${firstWeekly.tMinus})</strong> • Monthly: <strong>${firstMonthly.date} (T-${firstMonthly.tMinus})</strong>`;
+      }
 
-            const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-            exchangeExpiries = uniqueDates.map(dt => {
-              const isMonthly = lastDateByMonth[dt.slice(0, 7)] === dt;
-              const parts = dt.split("-");
-              const dObj = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-              const dayName = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][dObj.getDay()];
-              const label = `${parts[2]} ${monthNames[parseInt(parts[1]) - 1]} ${parts[0]} (${dayName}) ${isMonthly ? "[MONTHLY]" : "[WEEKLY]"}`;
-              return { date: dt, isMonthly, label };
-            });
+      if (sList.length > 0) {
+        sensexExpiries = sList;
+        const sWeekly = sList.find(e => !e.isMonthly) || sList[0];
+        const sMonthly = sList.find(e => e.isMonthly) || sList[0];
+        sensexNextExpiry = sWeekly.date;
+        sensexMonthlyExpiry = sMonthly.date;
 
-            // Default dropdown to the nearest MONTHLY expiry (e.g., Dec 2026) so positional liquidity loads first
-            const firstMonthly = exchangeExpiries.find(e => e.isMonthly) || exchangeExpiries[0];
-            const firstWeekly = exchangeExpiries.find(e => !e.isMonthly) || exchangeExpiries[0];
+        const sChip = document.getElementById("sensexExpiryChip");
+        const isHot = sWeekly.tMinus <= 2 || sMonthly.tMinus <= 4;
+        sChip.className = `radar-chip ${isHot ? "hot" : ""}`;
+        document.getElementById("sensexExpiryCountdown").innerHTML =
+          `Next: <strong>${sWeekly.date} (T-${sWeekly.tMinus})</strong>${sWeekly.tMinus <= 1 ? " ⚡ NIFTY HEAVYWEIGHT SWING!" : ""} • Monthly: <strong>${sMonthly.date} (T-${sMonthly.tMinus})</strong>`;
+      }
 
-            if (indexKey === INDEX_KEYS.NIFTY) {
-              activeWeeklyExpiry = firstWeekly.date;
-              activeMonthlyExpiry = firstMonthly.date;
-            }
+      await populateDropdownForSelectedIndex(document.getElementById("ocIndex").value);
+    }
 
-            sel.innerHTML = exchangeExpiries.map(e =>
-              `<option value="${e.date}" ${e.date === firstMonthly.date ? "selected" : ""}>${e.label}</option>`
-            ).join("");
+    async function populateDropdownForSelectedIndex(indexKey) {
+      const sel = document.getElementById("ocExpiry");
+      const badge = document.getElementById("expirySourceBadge");
+      let list = indexKey === INDEX_KEYS.NIFTY ? niftyExpiries : (indexKey === INDEX_KEYS.SENSEX ? sensexExpiries : await fetchSingleIndexContracts(indexKey));
 
-            badge.textContent = `★ Live Exchange Dates (${uniqueDates.length} Expiries)`;
-            return;
-          }
-        }
-      } catch (e) {}
-
-      populateFallbackExpiriesStartingCurrentMonth();
+      if (list && list.length > 0) {
+        const defaultMonthly = list.find(e => e.isMonthly) || list[0];
+        sel.innerHTML = list.map(e =>
+          `<option value="${e.date}" ${e.date === defaultMonthly.date ? "selected" : ""}>${e.label}</option>`
+        ).join("");
+        badge.textContent = `★ Live Exchange Dates (${list.length} Expiries)`;
+      } else {
+        populateFallbackExpiriesStartingCurrentMonth();
+      }
     }
 
     async function onOptionIndexChange() {
       const idxVal = document.getElementById("ocIndex").value;
-      await fetchExchangeExpiriesFromUpstox(idxVal);
+      await populateDropdownForSelectedIndex(idxVal);
       await fetchLiveOptionChain();
     }
 
@@ -1409,7 +1487,7 @@
       }
     }
 
-    // --- STABILIZED 45-SECOND FORECAST & CRYSTAL-CLEAR SHORT/LONG CARDS ---
+    // --- STABILIZED 45-SECOND FORECAST, SURGE vs DRAG UNWIND PREDICTOR & PLAY CARDS ---
     function updateSentimentAndForecast(force = false) {
       const now = Date.now();
       if (!force && (now - lastForecastRenderTs) < 45000) return;
@@ -1420,14 +1498,27 @@
       const niftySpot = n ? n.ltp : 25887.20;
       const sensexSpot = sx ? sx.ltp : 83339.26;
 
-      // FII/DII Position-Shift Banner
-      const fiiDelta = appState.fiiCash - (appState.prevFiiCash || 5843);
-      const shiftStatus = niftySpot > fiiBands.painTrigger
-        ? `⚠️ FII SHORT-COVERING SHIFT: Nifty crossed FII Call-Writing Pain Trigger (${fiiBands.painTrigger}); short Call writers are forced to cover.`
-        : (fiiDelta < -2000
-          ? `🔻 FII CASH DECELERATION (${appState.fiiCash >= 0 ? "+" : ""}₹${appState.fiiCash} Cr vs prior +₹${appState.prevFiiCash} Cr) + -92,872 Short Index Futures — Overhead supply active below ${fiiBands.callSellWallHigh}.`
-          : `🔄 FII / DII POSITIONING: FIIs hold -92,872 Short Index Futures & -1,63,977 Short Calls while DIIs (+₹${appState.diiCash} Cr) defend dips near VWAP.`);
-      document.getElementById("fiiShiftText").textContent = shiftStatus;
+      document.getElementById("chipFutNet").textContent = `${appState.fiiFutNet.toLocaleString("en-IN")} contracts`;
+      document.getElementById("chipCeNet").textContent = `${appState.fiiCeNet.toLocaleString("en-IN")} contracts`;
+      document.getElementById("chipPeNet").textContent = `${appState.fiiPeNet >= 0 ? "+" : ""}${appState.fiiPeNet.toLocaleString("en-IN")} contracts`;
+
+      // Surge vs. Drag Institutional Unwind Logic (Anchored dynamically to T-2 / T-3 before expiry)
+      const nMonthlyTMinus = calcTradingDaysAway(activeMonthlyExpiry);
+      const sMonthlyTMinus = calcTradingDaysAway(sensexMonthlyExpiry);
+      const rolloverActive = nMonthlyTMinus <= 4 || sMonthlyTMinus <= 4;
+      const rolloverTag = rolloverActive
+        ? ` <span class="red">[🔄 MONTHLY ROLLOVER ACTIVE: Nifty T-${nMonthlyTMinus} / Sensex T-${sMonthlyTMinus}]</span>`
+        : "";
+
+      let unwindHtml = "";
+      if (niftySpot > fiiBands.painTrigger) {
+        unwindHtml = `⚠️ <strong>SURGE / SHORT-COVERING SQUEEZE ACTIVE:</strong> Nifty crossed FII Pain Trigger (<strong>${fiiBands.painTrigger}</strong>). Short Call writers are forced to buy back Calls, driving an upside squeeze.${rolloverTag}`;
+      } else if (appState.fiiCeNet < 0 && appState.fiiPeNet > 0) {
+        unwindHtml = `🔻 <strong>Unwind Bias — CONTROLLED DRAG / RESISTANCE SELL:</strong> From the T-2 anchor, FIIs hold net short Calls (<strong>${appState.fiiCeNet.toLocaleString("en-IN")}</strong>) & net long Puts (<strong>+${appState.fiiPeNet.toLocaleString("en-IN")}</strong>). They profit by dragging Nifty down ahead of expiry/rollover to buy back sold Calls cheap.${rolloverTag}`;
+      } else {
+        unwindHtml = `🟢 <strong>Unwind Bias — PRE-EXPIRY SURGE TO WIND OFF BOUGHT CALLS:</strong> FIIs hold net long Calls (<strong>+${appState.fiiCeNet.toLocaleString("en-IN")}</strong>) & short Puts. Expect an upside push ahead of expiry to unwind bought Calls at higher prices.${rolloverTag}`;
+      }
+      document.getElementById("fiiShiftText").innerHTML = unwindHtml;
 
       // Dual 1-Year Range Bars
       const nLow = 22180, nPeak = 26373;
@@ -1470,12 +1561,12 @@
 
       document.getElementById("indiaGaugeLabel").textContent = iMeta.label;
       document.getElementById("indiaGaugeLabel").className = `gauge-verdict ${iMeta.cls}`;
-      document.getElementById("indiaGaugeFactors").textContent = `FII Fut -92.8K • Short Calls -1.64L • Long Puts +3.14L`;
+      document.getElementById("indiaGaugeFactors").textContent = `FII Fut ${appState.fiiFutNet.toLocaleString("en-IN")} • Net CE ${appState.fiiCeNet.toLocaleString("en-IN")}`;
 
       drawSpeedometer("globalGaugeCanvas", globalScore);
       drawSpeedometer("indiaGaugeCanvas", indiaScore);
 
-      // Populate Simple Card 1 (Short-Term Weekly) & Card 2 (Long-Term Monthly)
+      // Populate Simple Card 1 & Card 2 with Explicit Nifty Spot Trigger -> Recommended Strike
       const wkLabel = activeWeeklyExpiry || "Weekly Chain";
       const moLabel = activeMonthlyExpiry || "Monthly Chain";
       document.getElementById("stCardHeader").textContent = `⚡ 1. SHORT-TERM PLAN (${wkLabel})`;
@@ -1490,24 +1581,26 @@
       document.getElementById("stPeSlLevel").textContent = fiiBands.stPeSlLevel;
 
       const putStrikeIdea = Math.round(niftySpot / 100) * 100;
-      document.getElementById("stActionGuide").innerHTML = `• Near <strong>${fiiBands.stCeNiftyZone}</strong> rejection → Buy <strong>${putStrikeIdea} PE (${moLabel})</strong>.<br/>• Near <strong>${fiiBands.stPeNiftyZone}</strong> bounce → Buy <strong>${putStrikeIdea} CE (${moLabel})</strong>.`;
+      document.getElementById("stActionGuide").innerHTML =
+        `• <strong>If Nifty hits ${fiiBands.stCeNiftyZone}:</strong> Buy <strong>${putStrikeIdea} PE (${moLabel})</strong> (SL: Nifty > ${fiiBands.stCeSlLevel}).<br/>` +
+        `• <strong>If Nifty hits ${fiiBands.stPeNiftyZone}:</strong> Buy <strong>${putStrikeIdea} CE (${moLabel})</strong> (SL: Nifty < ${fiiBands.stPeSlLevel}).`;
 
       document.getElementById("ltCeBoughtStrike").textContent = `${fiiBands.putSellFloorHigh} & ${fiiBands.putSellFloorHigh + 300} CE`;
       document.getElementById("ltCeSoldStrike").textContent = `${fiiBands.callSellWallLow + 100} & ${fiiBands.callSellWallHigh + 100} CE`;
       document.getElementById("ltPeBoughtStrike").textContent = `${putStrikeIdea - 200} & ${putStrikeIdea} PE`;
       document.getElementById("ltPeSoldStrike").textContent = `${fiiBands.putSellFloorLow} & ${fiiBands.putSellFloorHigh} PE`;
 
-      // Weekly Expiry Theta-Crush Discount Banner
-      const todayIso = new Date().toISOString().slice(0, 10);
-      const isExpiryTodayOrTomorrow = activeWeeklyExpiry && ((new Date(activeWeeklyExpiry) - new Date(todayIso)) <= 86400000);
+      // Weekly Expiry Theta-Crush & Sensex Cross-Impact Banner
+      const nTMinus = calcTradingDaysAway(activeWeeklyExpiry);
+      const sTMinus = calcTradingDaysAway(sensexNextExpiry);
       const thetaBanner = document.getElementById("expiryThetaBanner");
       if (thetaDiscountPicks.length > 0) {
         const topPick = thetaDiscountPicks[0];
-        thetaBanner.innerHTML = `🏷️ <strong>EXPIRY THETA DISCOUNT DETECTED (${moLabel}):</strong> ${topPick.label} is trading at a discounted IV/Theta level (<strong>₹${topPick.ltp}</strong>, Δ ${topPick.delta}) — see <strong>Suggest → Expiry Deal</strong>.`;
-      } else if (isExpiryTodayOrTomorrow) {
-        thetaBanner.innerHTML = `🏷️ <strong>WEEKLY EXPIRY WINDOW (${activeWeeklyExpiry}):</strong> Zero-day Theta decay active on weekly strikes — watch <strong>${moLabel}</strong> ATM Calls & Puts for afternoon IV compression discounts!`;
+        thetaBanner.innerHTML = `🏷️ <strong>EXPIRY THETA DISCOUNT (${moLabel}):</strong> ${topPick.label} is discounted (<strong>₹${topPick.ltp}</strong>, Δ ${topPick.delta}) — see <strong>Play Cards → T-1/Rollover</strong>.`;
+      } else if (nTMinus <= 1 || sTMinus <= 1) {
+        thetaBanner.innerHTML = `⚡ <strong>T-1 / EXPIRY WINDOW ACTIVE (Nifty T-${nTMinus} | Sensex T-${sTMinus}):</strong> Heavyweight arbitrage & zero-day Theta crush active — watch <strong>${moLabel}</strong> strikes for discounted entries!`;
       } else {
-        thetaBanner.innerHTML = `🏷️ <strong>Weekly Expiry Theta-Drop Monitor:</strong> Next weekly expiry is <strong>${wkLabel}</strong>. App automatically flags discounted <strong>${moLabel}</strong> strikes when Theta crushes premiums.`;
+        thetaBanner.innerHTML = `🏷️ <strong>Cross-Index Expiry Monitor:</strong> Nifty Weekly T-${nTMinus} (${wkLabel}) • Sensex Weekly T-${sTMinus} (${sensexNextExpiry || "Syncing"}).`;
       }
     }
 
@@ -1715,7 +1808,7 @@
 
     async function reconnectSocketAndSync() {
       if (!appState.accessToken) return;
-      await fetchExchangeExpiriesFromUpstox(document.getElementById("ocIndex").value);
+      await fetchBothIndicesExpiriesFromUpstox();
       await fetchInitialSnapshotAndHistory();
       await connectDirectUpstoxSocket();
     }
@@ -2141,7 +2234,7 @@
       return { delta: delta.toFixed(2), theta: thetaDaily.toFixed(1), gamma: gamma.toFixed(4), vega: vega.toFixed(1) };
     }
 
-    // --- LIVE OPTION CHAIN FETCHER + WEEKLY THETA-DISCOUNT SCANNER ---
+    // --- LIVE OPTION CHAIN FETCHER + THETA-DISCOUNT SCANNER ---
     async function fetchLiveOptionChain() {
       const tbody = document.getElementById("ocBody");
       const statusEl = document.getElementById("ocStatus");
@@ -2169,12 +2262,8 @@
         const lotSize = idxVal.includes("Bank") ? 30 : (idxVal.includes("SENSEX") ? 20 : 65);
         const prefix = idxVal.includes("Bank") ? "BANKNIFTY" : (idxVal.includes("SENSEX") ? "SENSEX" : "NIFTY");
 
-        // Calibrate Short-Term vs Long-Term Option OI walls & scan for Weekly Expiry Theta-Crush Discounts
         if (idxVal === INDEX_KEYS.NIFTY) {
-          const isSelectedMonthly = expDate === activeMonthlyExpiry || daysToExp >= 12;
-          if (isSelectedMonthly) monthlyOptionChain = json.data;
-          else weeklyOptionChain = json.data;
-
+          monthlyOptionChain = json.data;
           let bestCeScore = 0, bestCeStrike = 26000, bestCeLtp = 180;
           let bestPeScore = 0, bestPeStrike = 25100;
           const discounted = [];
@@ -2192,12 +2281,12 @@
               bestPeScore = peScore; bestPeStrike = r.strike_price;
             }
 
-            // Detect Discounted Monthly/Next-Week Options (Low IV <= 13.8% & High Delta 0.42 - 0.62)
             if (daysToExp >= 7 && Math.abs(r.strike_price - spot) <= 300) {
               const ceG = r.call_options?.option_greeks || computeOptionGreeks(spot, r.strike_price, daysToExp, cMd.iv || 14.5, true);
               const peG = r.put_options?.option_greeks || computeOptionGreeks(spot, r.strike_price, daysToExp, pMd.iv || 14.8, false);
               if (cMd.ltp && (cMd.iv || 14.5) <= 13.8 && parseFloat(ceG.delta) >= 0.42) {
                 discounted.push({
+                  strike: r.strike_price, type: "CE",
                   label: `${prefix} ${expDate} ${r.strike_price} CE`,
                   ltp: cMd.ltp, iv: (cMd.iv || 13.2).toFixed(1), delta: ceG.delta, theta: ceG.theta,
                   key: r.call_options.instrument_key, lotSize
@@ -2205,6 +2294,7 @@
               }
               if (pMd.ltp && (pMd.iv || 14.8) <= 14.0 && Math.abs(parseFloat(peG.delta)) >= 0.42) {
                 discounted.push({
+                  strike: r.strike_price, type: "PE",
                   label: `${prefix} ${expDate} ${r.strike_price} PE`,
                   ltp: pMd.ltp, iv: (pMd.iv || 13.5).toFixed(1), delta: peG.delta, theta: peG.theta,
                   key: r.put_options.instrument_key, lotSize
@@ -2277,23 +2367,28 @@
       }
     }
 
-    // --- SUGGESTIONS BUILDER (INTRADAY LOW-RISK + 1–4d SPREADS + EXPIRY THETA DEALS + TOP EQ + IPOs) ---
+    // --- EXPLICIT PLAY CARDS BUILDER (NIFTY SPOT LEVEL -> EXACT RECOMMENDED STRIKE) ---
     function buildDynamicOpportunities() {
       const n = getQ(INDEX_KEYS.NIFTY);
       const list = [];
       const moExp = activeMonthlyExpiry || document.getElementById("ocExpiry")?.value || "2026-12-29";
+      const nTMinus = calcTradingDaysAway(activeWeeklyExpiry);
+      const sTMinus = calcTradingDaysAway(sensexNextExpiry);
 
       if (n && monthlyOptionChain.length > 0) {
         const atmStrike = Math.round(n.ltp / 100) * 100;
 
-        // 1A. INTRADAY LOW-RISK SETUP: Morning Spike Fade at Short-Term Call Ceiling
+        // 1A. INTRADAY PLAY CARD: Morning Spike Fade at Short-Term Call Ceiling
         const intraPutRow = monthlyOptionChain.find(r => r.strike_price === atmStrike) || monthlyOptionChain[0];
         const iPe = intraPutRow?.put_options?.market_data;
         if (iPe && iPe.ltp) {
           const nearWall = n.ltp >= fiiBands.stCeSoldStrike - 50;
           list.push({
             id: "intra_spike_fade", seg: "intraday", isConfirmedReversal: techState.confirmedTopReversal,
-            title: `INTRADAY SPIKE FADE: BUY NIFTY ${moExp} ${atmStrike} PE`,
+            title: `INTRADAY CEILING FADE • BUY NIFTY ${moExp} ${atmStrike} PE`,
+            niftyTrigger: `IF NIFTY TOUCHES: ${fiiBands.stCeNiftyZone}`,
+            recommendedStrike: `BUY: NIFTY ${moExp} ${atmStrike} PE (Monthly Chain)`,
+            riskLine: `Target: +12% to +20% (VWAP Revert) | Spot SL: Nifty > ${fiiBands.stCeSlLevel}`,
             key: intraPutRow.put_options.instrument_key, side: "BUY", badge: "INTRADAY • SMALL GAIN", lotSize: 65,
             ltp: iPe.ltp,
             entry: nearWall ? iPe.ltp : +(iPe.ltp * 0.93).toFixed(1),
@@ -2302,20 +2397,23 @@
             sl: +(iPe.ltp * 0.90).toFixed(1),
             gateType: nearWall ? "GO_SELL" : "WAIT",
             gateText: nearWall
-              ? `🔴 AT SHORT-TERM CEILING (${fiiBands.stCeNiftyZone}) — FADE SPIKE TO VWAP`
-              : `⏳ INTRADAY TRIGGER: ENTER IF NIFTY REJECTS ${fiiBands.stCeNiftyZone} (EXIT IF > ${fiiBands.stCeSlLevel})`,
-            reason: `Book quick +12% to +20% intraday gain as Nifty reverts toward VWAP (${techState.vwap || "spot"}).`
+              ? `🔴 NIFTY IN TRIGGER ZONE (${fiiBands.stCeNiftyZone}) — BUY ${atmStrike} PE NOW`
+              : `⏳ WAIT FOR NIFTY SPOT AT ${fiiBands.stCeNiftyZone} → THEN BUY ${atmStrike} PE`,
+            reason: `Fades intraday spike at weekly ${fiiBands.stCeSoldStrike} CE wall back toward VWAP.`
           });
         }
 
-        // 1B. INTRADAY LOW-RISK SETUP: Liquidity Sweep Reversal at Short-Term Put Floor
+        // 1B. INTRADAY PLAY CARD: Liquidity Sweep Bounce at Short-Term Put Floor
         const intraCallRow = monthlyOptionChain.find(r => r.strike_price === atmStrike) || monthlyOptionChain[0];
         const iCe = intraCallRow?.call_options?.market_data;
         if (iCe && iCe.ltp) {
           const nearFloor = n.ltp <= fiiBands.stPeSoldStrike + 50;
           list.push({
             id: "intra_sweep_bounce", seg: "intraday", isConfirmedReversal: techState.confirmedBottomReversal,
-            title: `INTRADAY SWEEP BOUNCE: BUY NIFTY ${moExp} ${atmStrike} CE`,
+            title: `INTRADAY FLOOR BOUNCE • BUY NIFTY ${moExp} ${atmStrike} CE`,
+            niftyTrigger: `IF NIFTY DIPS TO: ${fiiBands.stPeNiftyZone}`,
+            recommendedStrike: `BUY: NIFTY ${moExp} ${atmStrike} CE (Monthly Chain)`,
+            riskLine: `Target: +14% to +22% Bounce | Spot SL: Nifty < ${fiiBands.stPeSlLevel}`,
             key: intraCallRow.call_options.instrument_key, side: "BUY", badge: "INTRADAY • REVERSAL", lotSize: 65,
             ltp: iCe.ltp,
             entry: nearFloor ? iCe.ltp : +(iCe.ltp * 0.92).toFixed(1),
@@ -2324,13 +2422,13 @@
             sl: +(iCe.ltp * 0.89).toFixed(1),
             gateType: nearFloor ? "GO_BUY" : "WAIT",
             gateText: nearFloor
-              ? `🟢 AT SHORT-TERM FLOOR (${fiiBands.stPeNiftyZone}) — BUY RECLAIM BOUNCE`
-              : `⏳ INTRADAY TRIGGER: ENTER AFTER SWEEP & RECLAIM OF ${fiiBands.stPeNiftyZone} (SL < ${fiiBands.stPeSlLevel})`,
-            reason: "Captures bounce after institutions sweep retail SLs below weekly Put support."
+              ? `🟢 NIFTY IN TRIGGER ZONE (${fiiBands.stPeNiftyZone}) — BUY ${atmStrike} CE NOW`
+              : `⏳ WAIT FOR NIFTY SPOT AT ${fiiBands.stPeNiftyZone} → THEN BUY ${atmStrike} CE`,
+            reason: "Captures bounce after institutions sweep retail SLs below weekly Put floor."
           });
         }
 
-        // 2A. 1–4 SESSION RISK-MINIMIZED SPREAD: Bear Put Debit Spread
+        // 2A. 1–4 SESSION SPREAD PLAY CARD: Bear Put Debit Spread
         const longPutRow = monthlyOptionChain.find(r => r.strike_price === atmStrike);
         const shortPutRow = monthlyOptionChain.find(r => r.strike_price === atmStrike - 500);
         const p1 = longPutRow?.put_options?.market_data?.ltp;
@@ -2341,19 +2439,22 @@
             id: "swing_bps", seg: "swing", isConfirmedReversal: false, isSpread: true,
             leg1: { symbol: `NIFTY ${moExp} ${atmStrike} PE`, side: "BUY", ltp: p1, key: longPutRow.put_options.instrument_key },
             leg2: { symbol: `NIFTY ${moExp} ${atmStrike - 500} PE`, side: "SELL", ltp: p2, key: shortPutRow.put_options.instrument_key },
-            title: `1–4d BEAR PUT SPREAD (${atmStrike} / ${atmStrike - 500} PE • ${moExp})`,
+            title: `1–4d BEAR PUT SPREAD (${atmStrike} / ${atmStrike - 500} PE)`,
+            niftyTrigger: `IF NIFTY REJECTS: ${fiiBands.callSellWallLow} – ${fiiBands.callSellWallHigh}`,
+            recommendedStrike: `BUY ${atmStrike} PE + SELL ${atmStrike - 500} PE (${moExp})`,
+            riskLine: `Target: Nifty ${fiiBands.putSellFloorHigh} (+40% to +80%) | Spot SL: Nifty > ${fiiBands.painTrigger}`,
             key: longPutRow.put_options.instrument_key, side: "BUY", badge: "1–4d • CAPPED RISK", lotSize: 65,
             ltp: netDebit, entry: netDebit,
             t1: +(netDebit * 1.40).toFixed(1),
             t2: +(netDebit * 1.80).toFixed(1),
             sl: +(netDebit * 0.72).toFixed(1),
             gateType: "GO_BUY",
-            gateText: `🛡️ HIGH-POTENTIAL DOWNSIDE SPREAD (MAX LOSS CAPPED AT ₹${netDebit}/pt)`,
-            reason: `Selling ${atmStrike - 500} PE cuts upfront cost by ~45% & neutralizes Theta decay over 1–4 sessions.`
+            gateText: `🛡️ CAPPED-RISK DOWNSIDE SPREAD (MAX LOSS ₹${netDebit}/pt)`,
+            reason: `Mirrors FII drag/unwind bias while cutting upfront option cost by ~45%.`
           });
         }
 
-        // 2B. 1–4 SESSION RISK-MINIMIZED SPREAD: Bull Call Debit Spread at Institutional Floor
+        // 2B. 1–4 SESSION SPREAD PLAY CARD: Bull Call Debit Spread at Institutional Floor
         const floorStrike = fiiBands.putSellFloorHigh;
         const longCallRow = monthlyOptionChain.find(r => r.strike_price === floorStrike);
         const shortCallRow = monthlyOptionChain.find(r => r.strike_price === floorStrike + 500);
@@ -2365,31 +2466,56 @@
             id: "swing_bcs", seg: "swing", isConfirmedReversal: false, isSpread: true,
             leg1: { symbol: `NIFTY ${moExp} ${floorStrike} CE`, side: "BUY", ltp: c1, key: longCallRow.call_options.instrument_key },
             leg2: { symbol: `NIFTY ${moExp} ${floorStrike + 500} CE`, side: "SELL", ltp: c2, key: shortCallRow.call_options.instrument_key },
-            title: `1–4d BULL CALL SPREAD (${floorStrike} / ${floorStrike + 500} CE • ${moExp})`,
+            title: `1–4d BULL CALL SPREAD (${floorStrike} / ${floorStrike + 500} CE)`,
+            niftyTrigger: `IF NIFTY DIPS TO: ${fiiBands.putSellFloorLow} – ${fiiBands.putSellFloorHigh}`,
+            recommendedStrike: `BUY ${floorStrike} CE + SELL ${floorStrike + 500} CE (${moExp})`,
+            riskLine: `Target: Nifty ${atmStrike} (+40% to +85%) | Spot SL: Nifty < ${fiiBands.putSellFloorLow - 80}`,
             key: longCallRow.call_options.instrument_key, side: "BUY", badge: "1–4d • FLOOR BOUNCE", lotSize: 65,
             ltp: netDebit, entry: netDebit,
             t1: +(netDebit * 1.40).toFixed(1),
             t2: +(netDebit * 1.85).toFixed(1),
             sl: +(netDebit * 0.72).toFixed(1),
             gateType: n.ltp <= floorStrike + 100 ? "GO_BUY" : "WAIT",
-            gateText: `⏳ DEPLOY WHEN NIFTY DIPS INTO ${fiiBands.putSellFloorLow}–${fiiBands.putSellFloorHigh} PUT-SELLING FLOOR`,
-            reason: "Captures the institutional rebound from the Put-Selling Floor with strictly capped risk."
+            gateText: `⏳ WAIT FOR NIFTY AT ${fiiBands.putSellFloorLow}–${fiiBands.putSellFloorHigh} → DEPLOY ${floorStrike}/${floorStrike + 500} CE`,
+            reason: "Enters discounted Call spread right where FIIs book Put profits."
+          });
+        }
+
+        // 3A. T-1 / SENSEX-NIFTY EXPIRY GAMMA-WALL REVERSAL PLAY CARD
+        const gammaPutRow = monthlyOptionChain.find(r => r.strike_price === atmStrike - 100) || intraPutRow;
+        if (gammaPutRow?.put_options?.market_data?.ltp) {
+          const gLtp = gammaPutRow.put_options.market_data.ltp;
+          list.push({
+            id: "rollover_gamma_fade", seg: "rollover", isConfirmedReversal: false,
+            title: `T-1 / SENSEX-NIFTY EXPIRY ARBITRAGE FADE (${atmStrike - 100} PE)`,
+            niftyTrigger: `IF NIFTY SPIKES TO: ${fiiBands.stCeNiftyZone} ON T-1 / EXPIRY DAY`,
+            recommendedStrike: `BUY: NIFTY ${moExp} ${atmStrike - 100} PE (Avoids 0-Day Decay)`,
+            riskLine: `Window: Nifty T-${nTMinus} / Sensex T-${sTMinus} | Spot SL: Nifty > ${fiiBands.painTrigger}`,
+            key: gammaPutRow.put_options.instrument_key, side: "BUY", badge: `T-1 / ROLLOVER PLAY`, lotSize: 65,
+            ltp: gLtp, entry: +(gLtp * 0.94).toFixed(1),
+            t1: +(gLtp * 1.20).toFixed(1), t2: +(gLtp * 1.38).toFixed(1), sl: +(gLtp * 0.85).toFixed(1),
+            gateType: (nTMinus <= 1 || sTMinus <= 1) ? "THETA" : "WAIT",
+            gateText: `⚡ CROSS-INDEX RADAR: NIFTY T-${nTMinus} | SENSEX T-${sTMinus} (HEAVYWEIGHT SWING WINDOW)`,
+            reason: "Captures mean-reversion when Sensex/Nifty expiry heavyweight arbitrage overshoots resistance."
           });
         }
       }
 
-      // 3. WEEKLY EXPIRY THETA-DROP DISCOUNT PICKS
+      // 3B. WEEKLY EXPIRY THETA-DROP DISCOUNT PICKS
       thetaDiscountPicks.forEach((tp, idx) => {
         list.push({
-          id: `theta_${idx}`, seg: "theta", isConfirmedReversal: false,
+          id: `theta_${idx}`, seg: "rollover", isConfirmedReversal: false,
           title: `🏷️ EXPIRY THETA DISCOUNT: ${tp.label}`,
-          key: tp.key, side: "BUY", badge: `IV ${tp.iv}% • Δ ${tp.delta}`, lotSize: tp.lotSize,
+          niftyTrigger: `ACTIVE NOW (IV COMPRESSED TO ${tp.iv}% ON EXPIRY WINDOW)`,
+          recommendedStrike: `BUY: ${tp.label} (Delta ${tp.delta} • Theta ${tp.theta}/day)`,
+          riskLine: `Target: +22% to +45% on IV Rebound | SL: 16% below premium`,
+          key: tp.key, side: "BUY", badge: `THETA DEAL • IV ${tp.iv}%`, lotSize: tp.lotSize,
           ltp: tp.ltp, entry: tp.ltp,
           t1: +(tp.ltp * 1.22).toFixed(1),
           t2: +(tp.ltp * 1.45).toFixed(1),
           sl: +(tp.ltp * 0.84).toFixed(1),
           gateType: "THETA",
-          gateText: `🏷️ CHEAP MONTHLY PREMIUM DUE TO WEEKLY EXPIRY THETA COMPRESSION (Θ: ${tp.theta}/day)`,
+          gateText: `🏷️ DISCOUNTED MONTHLY STRIKE DUE TO WEEKLY EXPIRY THETA CRUSH`,
           reason: "High-Delta monthly contract trading at compressed implied volatility during weekly expiry."
         });
       });
@@ -2466,19 +2592,27 @@
     function renderOpportunities() {
       const gateBar = document.getElementById("zoneGateSummary");
       gateBar.className = "gate-banner gate-wait";
-      gateBar.innerHTML = `<span>🛡️ RISK-MINIMIZED PLAYBOOK: Intraday VWAP Fades + 1–4 Session Defined-Risk Spreads (${activeMonthlyExpiry || "Monthly Chain"})</span>`;
+      gateBar.innerHTML = `<span>🎯 PLAY CARDS: Wait for exact Nifty Spot Level → Execute Recommended Strike (${activeMonthlyExpiry || "Monthly Chain"})</span>`;
 
       const allOpps = buildDynamicOpportunities();
       const container = document.getElementById("oppsContainer");
       const list = allOpps.filter(o => currentOppFilter === "all" || o.seg === currentOppFilter);
       if (list.length === 0) {
-        container.innerHTML = `<div style="text-align:center;color:var(--text-2);font-size:12px;padding:18px;">Tap <strong>↻ Sync</strong> in the top bar to load live exchange option chains and setups.</div>`;
+        container.innerHTML = `<div style="text-align:center;color:var(--text-2);font-size:12px;padding:18px;">Tap <strong>↻ Sync</strong> in the top bar to load live exchange option chains and Play Cards.</div>`;
         return;
       }
 
       container.innerHTML = list.map(o => {
-        const pillCls = o.seg === "swing" || o.seg === "theta" ? "pill-hedge" : (o.badge.includes("PE") || o.badge.includes("SELL") ? "pill-sell" : "pill-buy");
+        const pillCls = o.seg === "swing" || o.seg === "rollover" ? "pill-hedge" : (o.badge.includes("PE") || o.badge.includes("SELL") ? "pill-sell" : "pill-buy");
         const gateCls = o.gateType === "THETA" ? "gate-theta" : (o.gateType === "GO_BUY" ? "gate-go-buy" : (o.gateType === "GO_SELL" ? "gate-go-sell" : "gate-wait"));
+        const specHtml = o.niftyTrigger ? `
+          <div class="play-spec-box">
+            <div><strong style="color:var(--blue);">1. ${o.niftyTrigger}</strong></div>
+            <div><strong style="color:var(--green);">2. ${o.recommendedStrike}</strong></div>
+            <div style="color:var(--text-2);">3. ${o.riskLine}</div>
+          </div>
+        ` : "";
+
         return `
           <div class="setup-card">
             <div class="gate-banner ${gateCls}"><span>${o.gateText}</span></div>
@@ -2489,6 +2623,7 @@
               </div>
               <span class="pill ${pillCls}">${o.badge}</span>
             </div>
+            ${specHtml}
             <div class="levels-grid">
               <div class="ltp-box"><div class="lvl-k blue">${o.isIpo ? "CUT-OFF" : "LIVE LTP"}</div><div class="lvl-v blue">₹${o.ltp}</div></div>
               <div><div class="lvl-k">${o.isIpo ? "ISSUE BAND" : "TRIGGER"}</div><div class="lvl-v">₹${o.entry}</div></div>
@@ -2683,11 +2818,14 @@
       const opp = buildDynamicOpportunities().find(x => x.id === id);
       if (!opp) return;
       document.getElementById("algoJsonBox").value = JSON.stringify({
-        strategy: "AnuragPulse_v18_ExchangeExpiry_RiskMin",
-        weekly_expiry: activeWeeklyExpiry,
-        monthly_expiry: activeMonthlyExpiry,
+        strategy: "AnuragPulse_v19_CrossIndexRollover_PlayCards",
+        nifty_weekly: activeWeeklyExpiry,
+        nifty_monthly: activeMonthlyExpiry,
+        sensex_weekly: sensexNextExpiry,
         fii_bands: fiiBands,
-        symbol: opp.title, side: opp.side, quantity: appState.lots * opp.lotSize,
+        nifty_trigger: opp.niftyTrigger,
+        recommended_strike: opp.recommendedStrike,
+        quantity: appState.lots * opp.lotSize,
         entry: opp.entry, target_1: opp.t1, target_2: opp.t2, stop_loss: opp.sl
       }, null, 2);
       openModal("algoModal");
@@ -2821,10 +2959,13 @@
     }
 
     function saveFlows() {
+      appState.fiiFutNet = parseInt(document.getElementById("inFutNet").value) || 0;
+      appState.fiiCeNet = parseInt(document.getElementById("inCeNet").value) || 0;
+      appState.fiiPeNet = parseInt(document.getElementById("inPeNet").value) || 0;
       appState.prevFiiCash = appState.fiiCash;
       appState.fiiCash = parseFloat(document.getElementById("inFii").value) || 0;
       appState.diiCash = parseFloat(document.getElementById("inDii").value) || 0;
-      saveState(); closeModal("flowModal"); updateSentimentAndForecast(true);
+      saveState(); closeModal("flowModal"); updateSentimentAndForecast(true); renderOpportunities();
     }
 
     function saveUsdRate() {
