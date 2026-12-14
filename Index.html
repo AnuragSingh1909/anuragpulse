@@ -127,6 +127,22 @@
     }
     .news-item-row:last-child { border-bottom: none; padding-bottom: 0; }
 
+    /* Key Reversal Levels Radar Box */
+    .reversal-radar-box {
+      background: linear-gradient(135deg, #fefce8, #fff7ed); border: 1px solid #fdba74; border-left: 4px solid #ea580c;
+      border-radius: 10px; padding: 9px 11px; margin-bottom: 10px; font-size: 10px; line-height: 1.45;
+    }
+    .rev-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 6px;
+    }
+    @media (max-width: 480px) { .rev-grid { grid-template-columns: 1fr; } }
+    .rev-chip {
+      background: #ffffff; border: 1px solid #fed7aa; border-radius: 8px; padding: 6px 8px; font-size: 9.5px;
+    }
+    .rev-chip.hot-rev {
+      border-color: #dc2626; background: #fef2f2;
+    }
+
     /* Stop-Loss Hunt & Unwind Predictor Banner */
     .shift-banner {
       background: linear-gradient(135deg, #eff6ff, #f5f3ff); border: 1px solid #a5b4fc; border-left: 4px solid #4f46e5;
@@ -445,7 +461,7 @@
         <label style="font-size:10.5px;font-weight:700;color:#475569;">New 4–6 Digit PIN / Password</label>
         <input type="password" id="recoverNewPinInput" placeholder="Enter new PIN..." style="margin:3px 0 10px;" />
         <div style="display:flex;gap:6px;">
-          <button class="btn-paper" style="flex:1;" onclick="executePinRecovery()">Reset PIN & Unlock</button>
+          <button class="btn-paper" style="flex:1;" onclick="executePinRecovery()">Reset PIN &amp; Unlock</button>
           <button class="btn-sm" onclick="toggleForgotPinPanel(false)">Back</button>
         </div>
       </div>
@@ -481,11 +497,11 @@
 
   <main class="container">
 
-    <!-- PAGE 1: CLEAN TOP-DOWN MARKET VERDICT + LIVE NEWS & PRE-EVENT DE-RISKING + OPINION BOX -->
+    <!-- PAGE 1: CLEAN TOP-DOWN MARKET VERDICT + LIVE 3-STREAM NEWS + KEY REVERSAL LEVELS + OPINION BOX -->
     <div id="view-aerial">
       <section class="card">
         <div class="card-header">
-          <span class="step-pill">Step 1 • Market Pulse & Institutional Research</span>
+          <span class="step-pill">Step 1 • Market Pulse &amp; Institutional Research</span>
           <span style="font-size:10px;color:var(--text-3);" id="lastTickTime">Last Tick: --</span>
         </div>
 
@@ -511,23 +527,23 @@
           </div>
         </div>
 
-        <!-- DYNAMIC UPCOMING EVENT & PRE-EVENT INSTITUTIONAL DE-RISKING BANNER -->
+        <!-- DYNAMIC UPCOMING EVENT & PRE-EVENT INSTITUTIONAL DE-RISKING BANNER (ZERO HARDCODING) -->
         <div class="event-cal-bar" id="dynamicEventCalBar">
-          Loading active macro & policy event calendar...
+          Scanning live Indian &amp; global macro schedule (CPI, WPI, RBI, FOMC, GDP)...
         </div>
 
-        <!-- LIVE MARKET & GEOPOLITICAL NEWS IMPACT SCANNER (<= 6 HOURS OLD ONLY) -->
+        <!-- LIVE 3-STREAM MARKET, MACRO & GEOPOLITICAL NEWS IMPACT SCANNER -->
         <div class="news-card-box">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:4px;">
-            <strong style="color:#0369a1;">📰 LIVE NEWS & GEOPOLITICAL RISK SCANNER</strong>
+            <strong style="color:#0369a1;">📰 LIVE MACRO, POLICY &amp; GEOPOLITICAL SCANNER</strong>
             <div style="display:flex;gap:4px;align-items:center;">
-              <span id="newsBiasPill" class="pill pill-hedge">Scanning Fresh News...</span>
+              <span id="newsBiasPill" class="pill pill-hedge">Scanning Live Feeds...</span>
               <button class="btn-sm" style="padding:1px 6px;font-size:9px;" onclick="openModal('newsModal')">+ Add Headline</button>
             </div>
           </div>
           <div id="preEventDeRiskText" style="font-size:9.5px;color:#92400e;font-weight:700;margin-bottom:4px;"></div>
           <div id="liveNewsFeedList" style="color:var(--text-2);">
-            Checking fresh market & geopolitical headlines (≤ 6h old)...
+            Scanning Economy, Markets &amp; Global Geopolitical headlines...
           </div>
         </div>
 
@@ -555,6 +571,18 @@
           </div>
         </div>
 
+        <!-- DYNAMIC KEY REVERSAL LEVELS RADAR (UPPER CEILING, VWAP PIVOT, LOWER FLOOR, 1Y PEAK) -->
+        <div class="reversal-radar-box" id="keyReversalRadarBox">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;">
+            <strong style="color:#c2410c;">🔄 KEY REVERSAL LEVELS &amp; CROSS-INDEX TRAP DETECTOR</strong>
+            <span id="trapDetectorBadge" class="pill pill-hedge">Analyzing Sensex vs Nifty...</span>
+          </div>
+          <div id="trapDetectorVerdictText" style="margin-top:4px;font-size:10px;color:#1e293b;">
+            Comparing live Nifty 50 vs. BSE Sensex momentum, VWAP alignment &amp; option-writer walls...
+          </div>
+          <div class="rev-grid" id="keyReversalGrid"></div>
+        </div>
+
         <!-- DUAL SPEEDOMETERS -->
         <div class="gauge-grid">
           <div class="gauge-card">
@@ -564,7 +592,7 @@
             <div class="gauge-factors" id="globalGaugeFactors">US Yields 4.86% • Brent $93.0 • INR ₹92.98</div>
           </div>
           <div class="gauge-card">
-            <div class="gauge-title">🇮🇳 Nifty Cycle & FII F&O Bias</div>
+            <div class="gauge-title">🇮🇳 Nifty Cycle &amp; FII F&amp;O Bias</div>
             <canvas id="indiaGaugeCanvas" height="115"></canvas>
             <div class="gauge-verdict amber" id="indiaGaugeLabel">EXHAUSTED / FII HEDGED</div>
             <div class="gauge-factors" id="indiaGaugeFactors">RBI 6.00% • FII Fut -89.2K • Calls -98K</div>
@@ -596,8 +624,8 @@
             </div>
             <div class="ex-bar-track">
               <span class="ex-arrow-cur" id="sensexCurPin" style="left:89%;">▼ 84,557</span>
-              <span class="ex-arrow-sup" id="sensexFloorPin" style="left:68%;">▲ Floor 81,500</span>
-              <span class="ex-arrow-res" id="sensexWallPin" style="left:91%;">▲ Ceiling 84,800</span>
+              <span class="ex-arrow-sup" id="sensexFloorPin" style="left:68%;">▲ Floor 83,800</span>
+              <span class="ex-arrow-res" id="sensexWallPin" style="left:91%;">▲ Ceiling 85,000</span>
             </div>
             <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:700;color:var(--text-2);">
               <span>1Y Low: 71,293</span>
@@ -609,20 +637,20 @@
         <!-- COMPREHENSIVE GLOBAL + INDIAN + VIX + 1-YEAR HIGH STRATEGY OPINION BOX -->
         <div class="macro-opinion-box" id="macroStrategyOpinionBox">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;">
-            <strong style="color:#1d4ed8;">🧠 STRATEGIC MARKET OPINION: GLOBAL, INDIA, VIX & 1-YEAR HIGH CYCLE</strong>
-            <button class="btn-sm" style="padding:1px 6px;font-size:9px;" onclick="openModal('flowModal')">✎ Edit FII/DII & A/D</button>
+            <strong style="color:#1d4ed8;">🧠 STRATEGIC MARKET OPINION: GLOBAL, INDIA, VIX &amp; 1-YEAR HIGH CYCLE</strong>
+            <button class="btn-sm" style="padding:1px 6px;font-size:9px;" onclick="openModal('flowModal')">✎ Edit FII/DII &amp; A/D</button>
           </div>
           <div id="macroOpinionSummaryText" style="margin-top:4px;">
-            Synthesizing Global yields/crude/INR, RBI policy & FII/DII positioning, India VIX regime, and Nifty 1-Year High headroom...
+            Synthesizing Global yields/crude/INR, RBI policy &amp; FII/DII positioning, India VIX regime, and Nifty 1-Year High headroom...
           </div>
           <div class="macro-opinion-grid">
             <div class="opinion-subcard" id="opinionShortTermSub">
               <strong style="color:#b45309;">⚡ Short-Term Tactical View (1–4 Days):</strong><br/>
-              Loading live VIX & ceiling resistance assessment...
+              Loading live VIX &amp; ceiling resistance assessment...
             </div>
             <div class="opinion-subcard" id="opinionLongTermSub">
               <strong style="color:#1d4ed8;">📅 Long-Term Positional View (1–3 Months):</strong><br/>
-              Loading 1-Year High exhaustion & FII multi-month hedge assessment...
+              Loading 1-Year High exhaustion &amp; FII multi-month hedge assessment...
             </div>
           </div>
         </div>
@@ -631,7 +659,7 @@
         <div class="shift-banner" id="fiiShiftBanner">
           <strong style="color:#4338ca;">⚔️ EASIEST INSTITUTIONAL PROFIT PATH (STOP-LOSS HUNT):</strong>
           <div id="fiiShiftText" style="margin-top:3px;">
-            Analyzing CE/PE Seller Stop-Loss distances, RSI(9/20) momentum & live breadth...
+            Analyzing CE/PE Seller Stop-Loss distances, RSI(9/20) momentum &amp; live breadth...
           </div>
         </div>
 
@@ -664,12 +692,12 @@
               <div class="plan-row">
                 <strong>CE Sold (Ceiling):</strong> <span class="red" style="font-weight:800;" id="stCeSoldStrike">26000 CE</span>.<br/>
                 <em>If Nifty Touches:</em> <strong id="stCeNiftyZone">25950 – 26050</strong><br/>
-                <em>CE Seller Stop-Loss:</em> Nifty > <strong class="red" id="stCeSlLevel">26155</strong>
+                <em>CE Seller Stop-Loss:</em> Nifty &gt; <strong class="red" id="stCeSlLevel">26155</strong>
               </div>
               <div class="plan-row">
                 <strong>PE Sold (Floor):</strong> <span class="green" style="font-weight:800;" id="stPeSoldStrike">25500 PE</span>.<br/>
                 <em>If Nifty Touches:</em> <strong id="stPeNiftyZone">25450 – 25550</strong><br/>
-                <em>PE Seller Stop-Loss:</em> Nifty < <strong class="red" id="stPeSlLevel">25386</strong>
+                <em>PE Seller Stop-Loss:</em> Nifty &lt; <strong class="red" id="stPeSlLevel">25386</strong>
               </div>
               <div class="plan-row" style="color:#0f172a;">
                 <strong>Exact Strike Play:</strong><br/>
@@ -685,31 +713,31 @@
                 <strong>CE Bought (Active Strike):</strong> <span class="green" style="font-weight:800;" id="ltCeBoughtStrike">25900 CE</span>.
               </div>
               <div class="plan-row">
-                <strong>CE Sold (Ceiling):</strong> <span class="red" style="font-weight:800;" id="ltCeSoldStrike">26000 & 26500 CE</span> (<span id="ltCeSlText">SL > 26313</span>).
+                <strong>CE Sold (Ceiling):</strong> <span class="red" style="font-weight:800;" id="ltCeSoldStrike">26000 &amp; 26500 CE</span> (<span id="ltCeSlText">SL &gt; 26313</span>).
               </div>
               <div class="plan-row">
                 <strong>PE Bought (Active Strike):</strong> <span class="amber" style="font-weight:800;" id="ltPeBoughtStrike">26000 PE</span>.
               </div>
               <div class="plan-row">
-                <strong>PE Sold (3-Mo Floor):</strong> <span class="blue" style="font-weight:800;" id="ltPeSoldStrike">25500 & 25000 PE</span> (<span id="ltPeSlText">SL < 25386</span>).
+                <strong>PE Sold (3-Mo Floor):</strong> <span class="blue" style="font-weight:800;" id="ltPeSoldStrike">25500 &amp; 25000 PE</span> (<span id="ltPeSlText">SL &lt; 25386</span>).
               </div>
             </div>
           </div>
 
           <div id="expiryThetaBanner" style="background:#f3e8ff;border:1px solid #c4b5fd;border-radius:8px;padding:7px 9px;font-size:10.5px;color:#4c1d95;font-weight:700;">
-            🏷️ <strong>Weekly Expiry Discount Monitor:</strong> Scanning Nifty & Sensex expiry windows...
+            🏷️ <strong>Weekly Expiry Discount Monitor:</strong> Scanning Nifty &amp; Sensex expiry windows...
           </div>
         </div>
 
         <!-- DATA FEED & LIVE VWAP / RSI(9/20) STATUS BAR -->
         <div class="health-bar">
           <span id="feedHealthText" style="color:var(--text-2);">Data Feed: Ready</span>
-          <span id="vwapRsiQuick" style="color:var(--blue);font-weight:700;">VWAP & RSI(9/20): Syncing...</span>
+          <span id="vwapRsiQuick" style="color:var(--blue);font-weight:700;">VWAP &amp; RSI(9/20): Syncing...</span>
         </div>
 
         <!-- GAINERS & DECLINERS -->
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <span style="font-size:10px;font-weight:800;color:var(--text-2);">GAINERS & DECLINERS (RANKED BY VALUATION HEADROOM):</span>
+          <span style="font-size:10px;font-weight:800;color:var(--text-2);">GAINERS &amp; DECLINERS (RANKED BY VALUATION HEADROOM):</span>
           <button class="btn-sm" style="padding:2px 7px;font-size:9.5px;" id="freezeListBtn" onclick="toggleListFreeze()">⏸ Freeze List</button>
         </div>
 
@@ -730,7 +758,7 @@
     <div id="view-global" class="hidden">
       <section class="card">
         <div class="card-header">
-          <span class="step-pill">Step 2 • W1–W3 & M–M+3 Big-Investor Position Map</span>
+          <span class="step-pill">Step 2 • W1–W3 &amp; M–M+3 Big-Investor Position Map</span>
           <div style="display:flex;gap:4px;align-items:center;">
             <div class="toggle-group">
               <button class="tgl-btn active" id="mapIdx-NIFTY" onclick="setMapIndex('NIFTY')">NIFTY 50</button>
@@ -741,7 +769,7 @@
         </div>
 
         <div style="font-size:10.5px;color:var(--text-2);margin-bottom:8px;line-height:1.4;">
-          Chronologically sorted across all 7 expiries <strong>W1, W2, W3, M, M+1, M+2, M+3</strong> weighted by <strong>Deployed Capital (OI × LTP)</strong> & <strong>Volume</strong>:
+          Chronologically sorted across all 7 expiries <strong>W1, W2, W3, M, M+1, M+2, M+3</strong> weighted by <strong>Deployed Capital (OI × LTP)</strong> &amp; <strong>Volume</strong>:
         </div>
 
         <!-- VISUAL MULTI-EXPIRY CHART -->
@@ -766,15 +794,15 @@
           <table class="map-table">
             <thead>
               <tr>
-                <th>Slot & Expiry</th>
-                <th>CE Sold (Ceiling)<br/>& Seller SL</th>
+                <th>Slot &amp; Expiry</th>
+                <th>CE Sold (Ceiling)<br/>&amp; Seller SL</th>
                 <th>CE Bought<br/>(Active Band)</th>
                 <th>PE Bought<br/>(Active Band)</th>
-                <th>PE Sold (Floor)<br/>& Seller SL</th>
+                <th>PE Sold (Floor)<br/>&amp; Seller SL</th>
               </tr>
             </thead>
             <tbody id="multiExpiryMapBody">
-              <tr><td colspan="5" style="padding:12px;color:var(--text-3);">Syncing W1–W3 & M–M+3 Expiries...</td></tr>
+              <tr><td colspan="5" style="padding:12px;color:var(--text-3);">Syncing W1–W3 &amp; M–M+3 Expiries...</td></tr>
             </tbody>
           </table>
         </div>
@@ -782,7 +810,7 @@
         <div class="card-header" style="margin-top:8px;">
           <span class="step-pill">Institutional Stop-Loss Battleground Chart</span>
           <div class="toggle-group">
-            <button class="tgl-btn active" id="mode-nifty" onclick="setChartMode('NIFTY')">NIFTY + OI & SL</button>
+            <button class="tgl-btn active" id="mode-nifty" onclick="setChartMode('NIFTY')">NIFTY + OI &amp; SL</button>
             <button class="tgl-btn" id="mode-fii" onclick="setChartMode('FII_USD')">FII USD RETURN</button>
           </div>
         </div>
@@ -813,7 +841,7 @@
         <!-- FII REAL USD RETURN & CURRENCY EROSION MODEL -->
         <div class="summary-box">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <strong style="color:var(--purple);">💱 FII Real USD Return & Currency Erosion Model</strong>
+            <strong style="color:var(--purple);">💱 FII Real USD Return &amp; Currency Erosion Model</strong>
             <button class="btn-sm" style="padding:2px 7px;font-size:10px;" onclick="openModal('usdModal')">USD/INR: ₹<span id="usdRateDisplay">92.98</span></button>
           </div>
           <div>
@@ -860,7 +888,7 @@
     <div id="view-themes" class="hidden">
       <section class="card">
         <div class="card-header">
-          <span class="step-pill">Structural Themes • Valuation & 52W Headroom</span>
+          <span class="step-pill">Structural Themes • Valuation &amp; 52W Headroom</span>
           <span style="font-size:10px;color:var(--green);">Blocks Chasing Near 52W Peak</span>
         </div>
 
@@ -918,16 +946,16 @@
       </section>
     </div>
 
-    <!-- PAGE 6: UPGRADED MULTI-INDEX & LIVE GREEK AI INVESTMENT OPINION ENGINE -->
+    <!-- PAGE 6: UPGRADED MULTI-INDEX, LIVE GREEK AI INVESTMENT OPINION ENGINE -->
     <div id="view-ai" class="hidden">
       <section class="card">
         <div class="card-header">
-          <span class="step-pill">AI Investment Opinion & Risk Evaluator</span>
+          <span class="step-pill">AI Investment Opinion &amp; Risk Evaluator</span>
           <span style="font-size:10px;color:var(--green);">Nifty • BankNifty • Sensex • Eq • Comm</span>
         </div>
 
         <div class="summary-box">
-          Enter any <strong>Equity, Commodity, Future, or Option Strike</strong> (Nifty, Bank Nifty, or Sensex). Auto-validates exchange expiry dates, fetches live LTP & Greeks (Δ, Θ), separates historical buy P&L from live LTP targets, and evaluates both <strong>BUY</strong> and <strong>SELL</strong>.
+          Enter any <strong>Equity, Commodity, Future, or Option Strike</strong> (Nifty, Bank Nifty, or Sensex). Auto-validates exchange expiry dates, fetches live LTP &amp; Greeks (Δ, Θ), separates historical buy P&amp;L from live LTP targets, and evaluates both <strong>BUY</strong> and <strong>SELL</strong>.
         </div>
 
         <div class="ai-form-grid">
@@ -960,10 +988,10 @@
           </div>
         </div>
 
-        <button class="btn-paper" style="width:100%;margin-bottom:12px;" onclick="generateAiOpinion()">🧠 Analyze & Generate AI Investment Opinion</button>
+        <button class="btn-paper" style="width:100%;margin-bottom:12px;" onclick="generateAiOpinion()">🧠 Analyze &amp; Generate AI Investment Opinion</button>
 
         <div id="aiOpinionOutput" class="ai-result-card">
-          Enter a symbol or option strike above and tap <strong>Analyze & Generate AI Investment Opinion</strong>.
+          Enter a symbol or option strike above and tap <strong>Analyze &amp; Generate AI Investment Opinion</strong>.
         </div>
       </section>
     </div>
@@ -972,7 +1000,7 @@
     <div id="view-desk" class="hidden">
       <section class="card">
         <div class="card-header">
-          <span class="step-pill">Step 4 • Trades & Protection Desk</span>
+          <span class="step-pill">Step 4 • Trades &amp; Protection Desk</span>
           <span style="font-size:10px;color:var(--green);" id="deskPollerTag">0 Open</span>
         </div>
 
@@ -997,7 +1025,7 @@
             <div class="metric-val" id="paperCap">₹1,00,000</div>
           </div>
           <div class="metric-box">
-            <div class="metric-lbl">NET P&L (OPEN + CLOSED)</div>
+            <div class="metric-lbl">NET P&amp;L (OPEN + CLOSED)</div>
             <div class="metric-val" id="livePnl">₹0.00</div>
           </div>
         </div>
@@ -1045,47 +1073,55 @@
       </section>
     </div>
 
-    <!-- PAGE 8: OVERVIEW (NEW EXECUTIVE BRIEF: OPPORTUNITIES VS TRAPS & SHORT VS LONG-TERM IDEAS) -->
+    <!-- PAGE 8: OVERVIEW (EXECUTIVE BRIEF: NEXT EXPECTED MOVE, REVERSAL LEVELS, TRAPS VS OPPORTUNITIES & IDEAS) -->
     <div id="view-overview" class="hidden">
       <section class="card">
         <div class="card-header">
-          <span class="step-pill">Market Overview • Opportunities, Traps & Allocation</span>
+          <span class="step-pill">Market Overview • Next Move, Reversal Zones &amp; Strategy</span>
           <span class="badge badge-live" id="overviewSyncTag">Executive Desk Brief</span>
         </div>
 
-        <!-- 1. Plain-English Macro + Micro Synthesis -->
+        <!-- 1. Plain-English Macro + Micro Synthesis & Next Expected Move -->
         <div class="macro-opinion-box" style="margin-bottom:10px;">
-          <strong style="color:#1d4ed8;">1. WHAT IS HAPPENING RIGHT NOW (MACRO + MICRO SYNTHESIS)</strong>
+          <strong style="color:#1d4ed8;">1. WHAT IS HAPPENING RIGHT NOW &amp; NEXT EXPECTED MOVE</strong>
           <div id="overviewSummaryBody" style="margin-top:5px;">
-            Synthesizing live Nifty &amp; Sensex cross-exchange positioning, WPI/CPI macro prints, India VIX, and FII/DII flows...
+            Synthesizing live Nifty &amp; Sensex cross-exchange positioning, live macro/geopolitical news feeds, India VIX, and FII/DII flows...
           </div>
         </div>
 
-        <!-- 2. Opportunities vs Institutional Traps (Ride vs Close & Flip) -->
-        <div style="font-size:11px;font-weight:900;color:var(--text-1);margin-bottom:6px;">2. OPPORTUNITIES VS. INSTITUTIONAL TRAPS (WHEN TO RIDE VS. WHEN TO FLIP)</div>
+        <!-- 2. Dynamic Key Reversal Levels Summary -->
+        <div class="reversal-radar-box" style="margin-bottom:10px;">
+          <strong style="color:#c2410c;">2. KEY INSTITUTIONAL REVERSAL LEVELS (WHERE MARKET CAN TURN)</strong>
+          <div id="overviewReversalBody" style="margin-top:4px;font-size:10px;color:#1e293b;">
+            Loading live Nifty &amp; Sensex reversal anchors...
+          </div>
+        </div>
+
+        <!-- 3. Opportunities vs Institutional Traps (Ride vs Close & Flip) -->
+        <div style="font-size:11px;font-weight:900;color:var(--text-1);margin-bottom:6px;">3. OPPORTUNITIES VS. INSTITUTIONAL TRAPS (SENSEX VS. NIFTY)</div>
         <div class="ov-grid">
           <div class="ov-card-green">
             <strong class="green" style="font-size:11px;">✅ CONFIRMED TREND OPPORTUNITY (RIDE)</strong>
             <div id="overviewOppBody" style="margin-top:4px;">
-              Follow big institutions only when <strong>Nifty and Sensex both hold above VWAP</strong> with <strong>RSI(9) &gt; RSI(20)</strong> and positive breadth. Post-macro relief surges (such as after 12:00 PM WPI clearance) offer clean momentum follow-through when both exchanges confirm.
+              Follow big institutions only when <strong>Nifty and Sensex both hold on the same side of VWAP</strong> with <strong>RSI(9) &gt; RSI(20)</strong> and aligned breadth. Post-macro relief surges offer clean momentum follow-through when both exchanges confirm.
             </div>
           </div>
           <div class="ov-card-red">
-            <strong class="red" style="font-size:11px;">🚨 STOP-LOSS TRAP DETECTOR (CLOSE &amp; FLIP)</strong>
+            <strong class="red" style="font-size:11px;">🚨 BULL / BEAR TRAP DETECTOR (CLOSE &amp; FLIP)</strong>
             <div id="overviewTrapBody" style="margin-top:4px;">
-              <strong>Bull Trap:</strong> If Nifty pokes into the <strong>CE Sold ceiling</strong> near its 1Y peak without Sensex confirmation or RSI(9 &gt; 20), close long Calls early and flip into a <strong>Counter Put / Bear Spread</strong>.<br/>
-              <strong>Bear Trap:</strong> If Nifty sweeps briefly below the <strong>PE Sold floor</strong> to trigger retail stops and reclaims VWAP, exit Puts and flip long.
+              <strong>Bull Trap:</strong> If Nifty pokes into the <strong>CE Sold ceiling</strong> near its 1Y peak while Sensex lags (&gt;0.25% divergence) or RSI(9 &lt; 20), close long Calls early and flip into a <strong>Counter Put / Bear Spread</strong>.<br/>
+              <strong>Bear Trap:</strong> If Nifty sweeps below the <strong>PE Sold floor</strong> while Sensex holds support and reclaims VWAP, exit Puts and flip long.
             </div>
           </div>
         </div>
 
-        <!-- 3. Short-Term (1-5 Days) vs Long-Term (3-12 Months) Suggestions -->
-        <div style="font-size:11px;font-weight:900;color:var(--text-1);margin-bottom:6px;">3. SHORT-TERM (1–5 DAYS) VS. LONG-TERM (3–12 MONTHS) STRATEGY</div>
+        <!-- 4. Short-Term (1-5 Days) vs Long-Term (3-12 Months) Suggestions -->
+        <div style="font-size:11px;font-weight:900;color:var(--text-1);margin-bottom:6px;">4. SHORT-TERM (1–5 DAYS) VS. LONG-TERM (3–12 MONTHS) STRATEGY</div>
         <div class="ov-grid" style="margin-bottom:0;">
           <div class="ov-card-neutral">
             <strong class="blue" style="font-size:11px;">⚡ Short-Term Tactical Ideas (1–5 Days)</strong>
             <div id="overviewShortTermBody" style="margin-top:4px;">
-              • <strong>Defined-Risk Index Spreads:</strong> Prefer Bear Put or Bull Call spreads over naked options ahead of 4:00 PM CPI / FOMC releases.<br/>
+              • <strong>Defined-Risk Index Spreads:</strong> Prefer Bear Put or Bull Call spreads over naked options ahead of scheduled macro releases.<br/>
               • <strong>Sensex–Nifty Expiry Arbitrage Fade:</strong> Fade unconfirmed afternoon spikes on BSE/NSE expiry days when the non-expiring index lags.<br/>
               • <strong>High-Headroom Swing Stocks:</strong> Trade only watchlist leaders with <strong>&gt; 3% headroom</strong> below 52W peak on VWAP pullbacks.
             </div>
@@ -1150,12 +1186,12 @@
       <h3 style="font-size:15px;margin-bottom:6px;">📰 Add Breaking News or Geopolitical Event</h3>
       <p style="font-size:10.5px;color:var(--text-2);margin-bottom:8px;">Immediately scores sentiment, fires an alert if high-impact, and updates pre-event risk rules.</p>
       <label style="font-size:11px;color:var(--text-2);">Headline / Decision Summary</label>
-      <input type="text" id="inManualHeadline" placeholder="e.g. India WPI print cools, relief buying lifts indices" style="margin:3px 0 8px;" />
+      <input type="text" id="inManualHeadline" placeholder="e.g. CPI data postponed to Monday 4 PM IST" style="margin:3px 0 8px;" />
       <label style="font-size:11px;color:var(--text-2);">Impact Type</label>
       <select id="inManualNewsType" style="margin:3px 0 10px;">
-        <option value="BULLISH">🟢 Favorable / Bullish Catalyst</option>
+        <option value="BULLISH">🟢 Favorable / Post-Release Relief Catalyst</option>
         <option value="BEARISH">🔴 Unfavorable / Geopolitical Risk-Off</option>
-        <option value="EVENT">⚡ Awaited Policy / Pre-Event De-Risking</option>
+        <option value="EVENT">⚡ Scheduled Policy / Pre-Event De-Risking</option>
       </select>
       <div style="display:flex;gap:8px;">
         <button class="btn-paper" style="flex:1;" onclick="addManualNewsHeadline()">Apply &amp; Alert</button>
@@ -1306,16 +1342,6 @@
       ]
     };
 
-    // Updated Macro Schedule including WPI (14 Dec 12:00 PM) & Rescheduled India CPI (14 Dec 4:00 PM)
-    const SCHEDULED_EVENTS = [
-      { date: "2026-12-14", timeIst: "12:00", title: "India Nov WPI Inflation (12:00 PM IST — Uncertainty Cleared Relief Watch)", riskLevel: "MED" },
-      { date: "2026-12-14", timeIst: "16:00", title: "India Nov CPI Inflation (4:00 PM IST — Postponed from 12 Dec)", riskLevel: "HIGH" },
-      { date: "2026-12-15", timeIst: "19:00", title: "US Nov PPI Inflation (7:00 PM IST)", riskLevel: "MED" },
-      { date: "2026-12-17", timeIst: "18:45", title: "ECB & Bank of England Rate Decisions", riskLevel: "MED" },
-      { date: "2026-12-29", timeIst: "15:30", title: "Nifty Monthly F&O Expiry & Q3 Rollover", riskLevel: "HIGH" },
-      { date: "2026-12-31", timeIst: "15:30", title: "BSE Sensex Monthly F&O Expiry", riskLevel: "HIGH" }
-    ];
-
     const NSE_HOLIDAYS_2026 = ["2026-01-26", "2026-03-03", "2026-03-26", "2026-04-03", "2026-04-14", "2026-05-01", "2026-08-15", "2026-10-02", "2026-11-09", "2026-12-25"];
 
     let revealAccountId = false;
@@ -1344,9 +1370,15 @@
     let tokenVerifiedOnline = false;
     let tokenUnauthorized = false;
 
+    // Dynamic 3-stream live macro/geopolitical state (Zero Hardcoded Dates)
     let liveNewsItems = [];
+    let detectedScheduledEvents = [];
     let newsSentimentDelta = 0;
+    let postReleaseReliefActive = false;
+    let preReleaseCautionActive = false;
+    let activeEventHeadline = "";
     let lastNewsAlertKey = "";
+    let lastTrapAlertKey = "";
 
     let lastStockListRenderTs = 0;
     let lastForecastRenderTs = 0;
@@ -1440,13 +1472,16 @@
     }
 
     function getPreEventRiskStatus() {
-      const todayIso = getIstIsoDate();
-      const { mins } = getIstTimeParts();
-      const upcoming = SCHEDULED_EVENTS.filter(e => e.date >= todayIso).sort((a, b) => a.date.localeCompare(b.date));
-      const activeWindow = upcoming.find(e => calcTradingDaysAway(e.date) <= 1 && e.riskLevel === "HIGH");
-      const wpiClearedToday = todayIso === "2026-12-14" && mins >= (12 * 60);
-      const cpiPostMarketToday = todayIso === "2026-12-14" && mins < (16 * 60);
-      return { upcoming, activeWindow, isEventCaution: Boolean(activeWindow), wpiClearedToday, cpiPostMarketToday };
+      const nTMinus = calcTradingDaysAway(activeWeeklyExpiry);
+      const sTMinus = calcTradingDaysAway(sensexNextExpiry);
+      const isExpiryRolloverDay = nTMinus === 0 || sTMinus === 0;
+      const isEventCaution = preReleaseCautionActive || isExpiryRolloverDay;
+      const activeTitle = activeEventHeadline || (isExpiryRolloverDay ? "Exchange F&O Expiry & Rollover Window" : "");
+      return {
+        isEventCaution,
+        postReleaseRelief: postReleaseReliefActive,
+        activeWindow: activeTitle ? { title: activeTitle } : null
+      };
     }
 
     // --- LIVE 1-SECOND IST CLOCK & MARKET SESSION COUNTDOWN ---
@@ -1458,10 +1493,9 @@
         const clockEl = document.getElementById("liveIstClock");
         if (clockEl) clockEl.textContent = `${dateStr} • ${istStr} IST`;
 
-        const { wd, totalSecs } = (() => {
-          const p = getIstTimeParts();
-          return { wd: p.wd, totalSecs: p.secs };
-        })();
+        const p = getIstTimeParts();
+        const wd = p.wd;
+        const totalSecs = p.secs;
 
         const openSecs = 9 * 3600 + 15 * 60;
         const preSecs = 8 * 3600;
@@ -1515,50 +1549,85 @@
       return `${getP("year")}-${getP("month")}-${getP("day")}`;
     }
 
-    // --- NON-BLOCKING FRESH-ONLY (<= 6H) NEWS & GEOPOLITICAL SCANNER ---
-    function scoreHeadlineText(title, typeHint = "") {
+    // --- ZERO-HARDCODING 3-STREAM LIVE MACRO, POLICY & GEOPOLITICAL SCANNER ---
+    function classifyLiveHeadline(title, typeHint = "") {
       const t = (title || "").toLowerCase();
-      if (typeHint === "BULLISH") return { tag: "+BULLISH", cls: "pill-buy", delta: 6 };
-      if (typeHint === "BEARISH") return { tag: "-BEARISH", cls: "pill-sell", delta: -7 };
-      if (typeHint === "EVENT") return { tag: "⚡EVENT", cls: "pill-hedge", delta: -3 };
+      if (typeHint === "BULLISH") return { tag: "+RELIEF/BULL", cls: "pill-buy", delta: 6, isRelief: true, isPreEvent: false };
+      if (typeHint === "BEARISH") return { tag: "-RISK-OFF", cls: "pill-sell", delta: -7, isRelief: false, isPreEvent: false };
+      if (typeHint === "EVENT") return { tag: "⚡SCHEDULED", cls: "pill-hedge", delta: -2, isRelief: false, isPreEvent: true };
 
-      const bullWords = ["rate cut", "gdp growth", "fii buy", "inflow", "ceasefire", "crude falls", "crude drops", "profit jumps", "rally", "cooling inflation", "stimulus", "wpi eases", "relief"];
-      const bearWords = ["war", "strike", "hormuz", "tariff", "rate hike", "inflation surges", "cpi rises", "fii sell", "outflow", "recession", "sanction", "conflict", "sell-off"];
-      const eventWords = ["fomc", "fed", "rbi", "policy", "cpi", "wpi", "dot plot", "powell", "sebi"];
+      const macroKeywords = ["cpi", "wpi", "inflation", "fomc", "fed", "rbi", "mpc", "gdp", "iip", "ppi", "payroll", "tariff", "crude", "brent", "rupee", "fii", "sebi"];
+      const reliefWords = ["eases", "cools", "slows", "moderates", "relief", "in line", "rebounds", "surges", "rallies", "rate cut", "fii buy", "inflow", "ceasefire", "crude falls", "crude drops", "stimulus"];
+      const preEventWords = ["postponed", "deferred", "rescheduled", "due at", "due today", "tonight", "ahead of", "awaits", "eye ", "focus on", "scheduled"];
+      const bearWords = ["war", "strike", "hormuz", "rate hike", "inflation surges", "cpi rises", "wpi rises", "fii sell", "outflow", "recession", "sanction", "conflict", "sell-off", "slumps", "tumbles"];
 
-      if (bearWords.some(w => t.includes(w))) return { tag: "-BEARISH", cls: "pill-sell", delta: -5 };
-      if (bullWords.some(w => t.includes(w))) return { tag: "+BULLISH", cls: "pill-buy", delta: 5 };
-      if (eventWords.some(w => t.includes(w))) return { tag: "⚡EVENT", cls: "pill-hedge", delta: -2 };
+      const hasMacroTopic = macroKeywords.some(w => t.includes(w));
+      const isRelief = reliefWords.some(w => t.includes(w));
+      const isPreEvent = hasMacroTopic && preEventWords.some(w => t.includes(w));
+      const isBear = bearWords.some(w => t.includes(w));
+
+      if (isBear) return { tag: "-RISK-OFF", cls: "pill-sell", delta: -6, isRelief: false, isPreEvent: false };
+      if (isRelief) return { tag: "+RELIEF/BULL", cls: "pill-buy", delta: 6, isRelief: true, isPreEvent: false };
+      if (isPreEvent) return { tag: "⚡SCHEDULED", cls: "pill-hedge", delta: -2, isRelief: false, isPreEvent: true };
+      if (hasMacroTopic) return { tag: "📌MACRO", cls: "pill-hedge", delta: 0, isRelief: false, isPreEvent: false };
       return null;
     }
 
-    async function fetchFreshMarketNewsNonBlocking() {
-      const sixHoursMs = 6 * 3600 * 1000;
+    async function fetchSingleRssStream(rssUrl, maxAgeMs) {
       const now = Date.now();
-      const freshManual = (appState.manualNews || []).filter(n => (now - n.ts) <= sixHoursMs);
-      let fetchedScored = [];
-
+      const results = [];
       try {
         const controller = new AbortController();
-        const tid = setTimeout(() => controller.abort(), 4000);
-        const rssUrl = encodeURIComponent("https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms");
-        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`, { signal: controller.signal });
+        const tid = setTimeout(() => controller.abort(), 4500);
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`, { signal: controller.signal });
         clearTimeout(tid);
         const json = await res.json();
         if (json.status === "ok" && Array.isArray(json.items)) {
           json.items.forEach(item => {
             const pubTs = item.pubDate ? Date.parse(item.pubDate + " UTC") : 0;
-            if (pubTs && (now - pubTs) <= sixHoursMs) {
-              const sc = scoreHeadlineText(item.title);
-              if (sc) {
-                fetchedScored.push({ title: item.title, ts: pubTs, ...sc });
-              }
+            if (!pubTs || (now - pubTs) <= maxAgeMs) {
+              const sc = classifyLiveHeadline(item.title);
+              if (sc) results.push({ title: item.title, ts: pubTs || now, ...sc });
             }
           });
         }
       } catch (e) {}
+      return results;
+    }
 
-      liveNewsItems = [...freshManual, ...fetchedScored].slice(0, 4);
+    async function fetchFreshMarketNewsNonBlocking() {
+      const sixHoursMs = 6 * 3600 * 1000;
+      const twentyFourHoursMs = 24 * 3600 * 1000;
+      const now = Date.now();
+      const freshManual = (appState.manualNews || []).filter(n => (now - n.ts) <= twentyFourHoursMs);
+
+      // 3 Parallel Live Streams: (1) Indian Economy/Macro Releases, (2) Indian Markets/Flows, (3) Global Macro & Geopolitics
+      const [econItems, marketItems, globalItems] = await Promise.all([
+        fetchSingleRssStream("https://economictimes.indiatimes.com/news/economy/indicators/rssfeeds/1373380680.cms", twentyFourHoursMs),
+        fetchSingleRssStream("https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", sixHoursMs),
+        fetchSingleRssStream("https://news.google.com/rss/search?q=India+CPI+OR+WPI+OR+RBI+OR+US+Fed+OR+FOMC+OR+Brent+crude+when:1d&hl=en-IN&gl=IN&ceid=IN:en", twentyFourHoursMs)
+      ]);
+
+      // Deduplicate by normalized title prefix
+      const seen = new Set();
+      const combined = [];
+      [...freshManual, ...econItems, ...marketItems, ...globalItems].forEach(item => {
+        const key = (item.title || "").toLowerCase().slice(0, 48);
+        if (key && !seen.has(key)) {
+          seen.add(key);
+          combined.push(item);
+        }
+      });
+
+      combined.sort((a, b) => b.ts - a.ts);
+      liveNewsItems = combined.slice(0, 5);
+      detectedScheduledEvents = combined.filter(x => x.isPreEvent || x.tag === "📌MACRO").slice(0, 3);
+
+      postReleaseReliefActive = liveNewsItems.some(x => x.isRelief);
+      preReleaseCautionActive = liveNewsItems.some(x => x.isPreEvent);
+      const topSched = liveNewsItems.find(x => x.isPreEvent);
+      activeEventHeadline = topSched ? topSched.title : "";
+
       const rawSum = liveNewsItems.reduce((acc, x) => acc + x.delta, 0);
       newsSentimentDelta = Math.max(-12, Math.min(12, rawSum));
 
@@ -1570,59 +1639,65 @@
       const title = (document.getElementById("inManualHeadline").value || "").trim();
       const type = document.getElementById("inManualNewsType").value;
       if (!title) return;
-      const sc = scoreHeadlineText(title, type);
-      appState.manualNews = [{ title, ts: Date.now(), ...sc }, ...(appState.manualNews || [])].slice(0, 5);
+      const sc = classifyLiveHeadline(title, type);
+      appState.manualNews = [{ title, ts: Date.now(), ...sc }, ...(appState.manualNews || [])].slice(0, 6);
       saveState();
       closeModal("newsModal");
       document.getElementById("inManualHeadline").value = "";
       fetchFreshMarketNewsNonBlocking();
 
       if (sc.delta >= 5) {
-        notifyUser(`🔔 FAVORABLE NEWS CATALYST: ${title}`);
+        notifyUser(`🔔 FAVORABLE / RELIEF CATALYST: ${title}`);
       } else if (sc.delta <= -5) {
         triggerPanicAlert(`🚨 RISK-OFF / GEOPOLITICAL ALERT: ${title}`);
       }
     }
 
     function renderNewsAndEventCard() {
-      const evState = getPreEventRiskStatus();
       const calBar = document.getElementById("dynamicEventCalBar");
       if (calBar) {
-        const top3 = evState.upcoming.slice(0, 3).map(e => `<strong>${e.date.slice(5)}:</strong> ${e.title}`).join(" • ");
-        calBar.innerHTML = `<strong>📅 UPCOMING MACRO TRIGGERS:</strong> ${top3 || "No major scheduled triggers in next 7 days."}`;
+        const nT = calcTradingDaysAway(activeWeeklyExpiry);
+        const sT = calcTradingDaysAway(sensexNextExpiry);
+        const autoRadar = `Nifty Expiry (${activeWeeklyExpiry || "--"}, T-${nT}) • Sensex Expiry (${sensexNextExpiry || "--"}, T-${sT})`;
+        if (detectedScheduledEvents.length > 0) {
+          const headlines = detectedScheduledEvents.map(e => e.title).join(" • ");
+          calBar.innerHTML = `<strong>📅 LIVE MACRO &amp; POLICY RADAR:</strong> ${headlines} <span style="color:#92400e;">(${autoRadar})</span>`;
+        } else {
+          calBar.innerHTML = `<strong>📅 LIVE MACRO &amp; EXPIRY RADAR:</strong> ${autoRadar} • Monitoring live CPI, WPI, RBI &amp; US Fed RSS feeds automatically.`;
+        }
       }
 
       const deRiskEl = document.getElementById("preEventDeRiskText");
       if (deRiskEl) {
-        if (evState.wpiClearedToday && evState.cpiPostMarketToday) {
-          deRiskEl.textContent = "✅ 12:00 PM IST WPI Uncertainty Cleared (Relief Surge Watch) | ⚠️ India CPI (Postponed from 12 Dec) releases at 4:00 PM IST today — avoid unhedged overnight positions.";
-        } else if (evState.isEventCaution) {
-          deRiskEl.textContent = `⚠️ PRE-EVENT INSTITUTIONAL DE-RISKING (${evState.activeWindow.title}): Big players reduce overnight leverage & buy Put hedges ahead of the event.`;
+        if (postReleaseReliefActive && preReleaseCautionActive) {
+          deRiskEl.textContent = `🟢 Post-Release Relief Catalyst Detected alongside Upcoming Print (${activeEventHeadline}) — ride intraday VWAP momentum with defined spreads.`;
+        } else if (postReleaseReliefActive) {
+          deRiskEl.textContent = "🟢 Post-Release Relief Surge Window: Scheduled macro uncertainty cleared — watch Nifty + Sensex VWAP alignment for institutional follow-through.";
+        } else if (preReleaseCautionActive) {
+          deRiskEl.textContent = `⚠️ Pre-Event Institutional De-Risking (${activeEventHeadline}): Big players trim unhedged leverage ahead of scheduled data — favor defined-risk spreads.`;
         } else {
-          deRiskEl.textContent = "✅ Normal Institutional Liquidity Window (No immediate T-1 macro event shock).";
+          deRiskEl.textContent = "✅ Normal Institutional Liquidity Window (No unpriced pre-event shock detected across live feeds).";
         }
       }
 
       const biasPill = document.getElementById("newsBiasPill");
       if (biasPill) {
-        if (newsSentimentDelta >= 4) {
+        if (postReleaseReliefActive || newsSentimentDelta >= 4) {
           biasPill.className = "pill pill-buy";
-          biasPill.textContent = `🟢 Favorable Flow (+${newsSentimentDelta})`;
+          biasPill.textContent = `🟢 Relief / Bullish (+${newsSentimentDelta})`;
         } else if (newsSentimentDelta <= -4) {
           biasPill.className = "pill pill-sell";
           biasPill.textContent = `🔴 Risk-Off Flow (${newsSentimentDelta})`;
         } else {
           biasPill.className = "pill pill-hedge";
-          biasPill.textContent = evState.wpiClearedToday ? "🟢 Post-WPI Relief Watch" : (evState.isEventCaution ? "⚡ Pre-Event Caution" : "⚪ Neutral Flow");
+          biasPill.textContent = preReleaseCautionActive ? "⚡ Pre-Event Watch" : "⚪ Balanced Flow";
         }
       }
 
       const listEl = document.getElementById("liveNewsFeedList");
       if (listEl) {
         if (liveNewsItems.length === 0) {
-          listEl.innerHTML = evState.wpiClearedToday
-            ? `<div style="font-size:9.5px;color:#065f46;font-weight:700;">🟢 Post-12:00 PM WPI Event-Clearance Window: Scheduled WPI uncertainty passed — watch VWAP & RSI(9 > 20) for relief momentum while hedging before 4:00 PM CPI.</div>`
-            : `<div style="font-size:9.5px;color:var(--text-3);">No unpriced breaking shocks in the past 6 hours — institutional flows driven by scheduled event calendar & option positioning.</div>`;
+          listEl.innerHTML = `<div style="font-size:9.5px;color:var(--text-3);">No unpriced breaking shocks in live feeds — institutional flows driven by option-seller walls &amp; cross-index positioning.</div>`;
         } else {
           listEl.innerHTML = liveNewsItems.map(n => `
             <div class="news-item-row">
@@ -1635,8 +1710,157 @@
           const alertKey = `${topItem.title}_${topItem.tag}`;
           if (lastNewsAlertKey !== alertKey) {
             lastNewsAlertKey = alertKey;
-            if (topItem.delta >= 5) notifyUser(`🔔 FAVORABLE NEWS: ${topItem.title}`);
+            if (topItem.delta >= 5) notifyUser(`🔔 RELIEF / FAVORABLE NEWS: ${topItem.title}`);
             else if (topItem.delta <= -5) triggerPanicAlert(`🚨 RISK-OFF NEWS: ${topItem.title}`);
+          }
+        }
+      }
+    }
+
+    // --- CROSS-INDEX SENSEX VS NIFTY BULL/BEAR TRAP & KEY REVERSAL LEVELS ENGINE ---
+    function computeTrapAndReversalDiagnostics() {
+      const n = getQ(INDEX_KEYS.NIFTY);
+      const sx = getQ(INDEX_KEYS.SENSEX);
+      const nSpot = n ? n.ltp : 25928.0;
+      const sSpot = sx ? sx.ltp : 84557.0;
+      const nPct = n && typeof n.pct === "number" ? n.pct : 0;
+      const sPct = sx && typeof sx.pct === "number" ? sx.pct : 0;
+      const divergencePct = +(sPct - nPct).toFixed(2); // Positive = Sensex outperforming Nifty
+
+      const nCeCeil = fiiBands.stCeSoldStrike;
+      const nCeSl = fiiBands.stCeSlLevel;
+      const nPeFloor = fiiBands.stPeSoldStrike;
+      const nPeSl = fiiBands.stPeSlLevel;
+      const sCeCeil = fiiBands.sensexCeSoldStrike;
+      const sCeSl = fiiBands.sensexCeSlLevel;
+      const sPeFloor = fiiBands.sensexPeSoldStrike;
+      const sPeSl = fiiBands.sensexPeSlLevel;
+      const nVwap = techState.vwap || nSpot;
+
+      const rsiBearish = techState.rsi9 !== null && techState.rsi20 !== null && techState.rsi9 < techState.rsi20;
+      const rsiBullish = techState.rsi9 !== null && techState.rsi20 !== null && techState.rsi9 > techState.rsi20;
+
+      // 1. Bull Trap Detection: Nifty pokes into/above CE ceiling while Sensex lags or RSI/VWAP fails
+      const niftyAtCeiling = nSpot >= (nCeCeil - 40) && nSpot <= nCeSl;
+      const sensexLaggingCeiling = sSpot < (sCeCeil - 120) || divergencePct <= -0.22;
+      const isBullTrap = niftyAtCeiling && (sensexLaggingCeiling || rsiBearish || nSpot < nVwap);
+
+      // 2. Bear Trap Detection: Nifty sweeps near/below PE floor while Sensex holds support or outperforms
+      const niftyAtFloor = nSpot <= (nPeFloor + 60) && nSpot >= nPeSl;
+      const sensexHoldingFloor = sSpot > (sPeFloor + 150) || divergencePct >= 0.22;
+      const isBearTrap = niftyAtFloor && (sensexHoldingFloor || rsiBullish || nSpot > nVwap);
+
+      // 3. Confirmed Institutional Dual-Index Trend
+      const dualAlignedUp = nPct > 0.15 && sPct > 0.15 && Math.abs(divergencePct) < 0.25 && nSpot >= nVwap;
+      const dualAlignedDn = nPct < -0.15 && sPct < -0.15 && Math.abs(divergencePct) < 0.25 && nSpot <= nVwap;
+
+      let stateCode = "RANGE";
+      let badgeCls = "pill-hedge";
+      let badgeText = "⚖️ RANGE / THETA BOX";
+      let verdictHtml = `Nifty (<strong>${nPct >= 0 ? "+" : ""}${nPct}%</strong>) vs. Sensex (<strong>${sPct >= 0 ? "+" : ""}${sPct}%</strong> | Spread: <strong>${divergencePct >= 0 ? "+" : ""}${divergencePct}%</strong>) remain inside institutional option walls. Trade outer edges only.`;
+
+      if (isBullTrap) {
+        stateCode = "BULL_TRAP";
+        badgeCls = "pill-sell";
+        badgeText = "🚨 BULL TRAP DETECTED";
+        verdictHtml = `<strong>FAKE BREAKOUT WARNING:</strong> Nifty (${nSpot.toFixed(0)}) is testing <strong>${nCeCeil} CE</strong> ceiling while Sensex (${sSpot.toFixed(0)}, ${divergencePct}% vs Nifty) fails to confirm. <strong>Action:</strong> Close open Calls early &amp; flip into a <strong>Counter Put / Bear Spread</strong> (SL: Nifty &gt; ${nCeSl}).`;
+      } else if (isBearTrap) {
+        stateCode = "BEAR_TRAP";
+        badgeCls = "pill-buy";
+        badgeText = "🚨 BEAR TRAP DETECTED";
+        verdictHtml = `<strong>FAKE BREAKDOWN WARNING:</strong> Nifty (${nSpot.toFixed(0)}) swept near <strong>${nPeFloor} PE</strong> floor while Sensex (${sSpot.toFixed(0)}, +${divergencePct}% vs Nifty) holds support. <strong>Action:</strong> Close open Puts &amp; flip into a <strong>Counter Call / Bull Spread</strong> (SL: Nifty &lt; ${nPeSl}).`;
+      } else if (dualAlignedUp) {
+        stateCode = "TREND_UP";
+        badgeCls = "pill-buy";
+        badgeText = "🟢 CONFIRMED UPTREND";
+        verdictHtml = `<strong>DUAL-INDEX INSTITUTIONAL BUYING:</strong> Both Nifty (+${nPct}%) and Sensex (+${sPct}%) hold above VWAP (${nVwap}). Ride momentum toward <strong>${nCeCeil} / ${sCeCeil}</strong> ceiling.`;
+      } else if (dualAlignedDn) {
+        stateCode = "TREND_DN";
+        badgeCls = "pill-sell";
+        badgeText = "🔴 CONFIRMED DOWNTREND";
+        verdictHtml = `<strong>DUAL-INDEX INSTITUTIONAL SELLING:</strong> Both Nifty (${nPct}%) and Sensex (${sPct}%) trade below VWAP (${nVwap}). Ride downside toward <strong>${nPeFloor} / ${sPeFloor}</strong> floor.`;
+      }
+
+      // Compute distances to the 4 Key Reversal Levels
+      const distUpper = Math.round(nCeCeil - nSpot);
+      const distLower = Math.round(nSpot - nPeFloor);
+      const distVwap = Math.round(nSpot - nVwap);
+      const dist1YHigh = Math.round(26373 - nSpot);
+
+      const levels = [
+        {
+          title: "1. UPPER REVERSAL CEILING (CE SOLD)",
+          nifty: `${nCeCeil - 50}–${nCeCeil + 50} (Flip SL > ${nCeSl})`,
+          sensex: `${sCeCeil - 150}–${sCeCeil + 100} (Flip SL > ${sCeSl})`,
+          distNote: `${distUpper >= 0 ? distUpper + " pts away" : "INSIDE ZONE"} • Reject → Short / Break → Squeeze`,
+          hot: Math.abs(distUpper) <= 85
+        },
+        {
+          title: "2. INTRADAY EQUILIBRIUM (VWAP PIVOT)",
+          nifty: `VWAP ~${Math.round(nVwap)}`,
+          sensex: `Spot ${Math.round(sSpot)} (${sPct >= 0 ? "+" : ""}${sPct}%)`,
+          distNote: `Spot is ${Math.abs(distVwap)} pts ${distVwap >= 0 ? "ABOVE" : "BELOW"} VWAP • Reclaim/Fail flips intraday bias`,
+          hot: Math.abs(distVwap) <= 35
+        },
+        {
+          title: "3. LOWER REVERSAL FLOOR (PE SOLD)",
+          nifty: `${nPeFloor - 50}–${nPeFloor + 50} (Flip SL < ${nPeSl})`,
+          sensex: `${sPeFloor - 150}–${sPeFloor + 150} (Flip SL < ${sPeSl})`,
+          distNote: `${distLower >= 0 ? distLower + " pts away" : "INSIDE ZONE"} • Bounce → Long / Break → Unwind`,
+          hot: Math.abs(distLower) <= 95
+        },
+        {
+          title: "4. MULTI-MONTH CYCLE PEAK (1Y HIGH)",
+          nifty: `26,373 (${dist1YHigh} pts away)`,
+          sensex: `86,159 (${Math.round(86159 - sSpot)} pts away)`,
+          distNote: `Long-only DIIs avoid lump-sum buying within 2% of 1Y peak`,
+          hot: dist1YHigh <= 250
+        }
+      ];
+
+      return { stateCode, badgeCls, badgeText, verdictHtml, levels };
+    }
+
+    function renderReversalAndTrapRadar() {
+      const diag = computeTrapAndReversalDiagnostics();
+      const badgeEl = document.getElementById("trapDetectorBadge");
+      const textEl = document.getElementById("trapDetectorVerdictText");
+      const gridEl = document.getElementById("keyReversalGrid");
+
+      if (badgeEl) {
+        badgeEl.className = `pill ${diag.badgeCls}`;
+        badgeEl.textContent = diag.badgeText;
+      }
+      if (textEl) textEl.innerHTML = diag.verdictHtml;
+      if (gridEl) {
+        gridEl.innerHTML = diag.levels.map(l => `
+          <div class="rev-chip ${l.hot ? "hot-rev" : ""}">
+            <div style="font-weight:900;color:${l.hot ? "var(--red)" : "#9a3412"};">${l.title}</div>
+            <div style="margin-top:2px;"><strong>Nifty:</strong> ${l.nifty}</div>
+            <div><strong>Sensex:</strong> ${l.sensex}</div>
+            <div style="color:var(--text-3);margin-top:2px;">${l.distNote}</div>
+          </div>
+        `).join("");
+      }
+
+      // Sync Overview Page Reversal & Trap blocks
+      const ovRev = document.getElementById("overviewReversalBody");
+      if (ovRev) {
+        ovRev.innerHTML = `${diag.verdictHtml}<div class="rev-grid" style="margin-top:6px;">${diag.levels.map(l => `
+          <div class="rev-chip ${l.hot ? "hot-rev" : ""}">
+            <strong>${l.title}</strong><br/>Nifty: ${l.nifty} | Sensex: ${l.sensex}<br/><span style="color:var(--text-3);">${l.distNote}</span>
+          </div>`).join("")}</div>`;
+      }
+
+      // Fire audible Ting-Tong warning if user holds an open position on the trapped side
+      if (diag.stateCode === "BULL_TRAP" || diag.stateCode === "BEAR_TRAP") {
+        const key = `${getIstIsoDate()}_${diag.stateCode}`;
+        if (lastTrapAlertKey !== key) {
+          const hasTrappedLong = diag.stateCode === "BULL_TRAP" && appState.positions.some(p => p.status === "OPEN" && p.symbol.includes("CE") && p.side === "BUY");
+          const hasTrappedPut = diag.stateCode === "BEAR_TRAP" && appState.positions.some(p => p.status === "OPEN" && p.symbol.includes("PE") && p.side === "BUY");
+          if (hasTrappedLong || hasTrappedPut) {
+            lastTrapAlertKey = key;
+            notifyUser(`🚨 ${diag.badgeText}: Consider closing trapped position & flipping counter-trade!`);
           }
         }
       }
@@ -1917,7 +2141,6 @@
         }
         const json = await res.json();
         if (json.status === "success" && Array.isArray(json.data) && json.data.length > 0) {
-          // Dynamically capture exchange lot size from Upstox contract metadata
           const sampleLot = json.data[0]?.lot_size;
           if (sampleLot && sampleLot > 0) {
             if (indexKey === INDEX_KEYS.NIFTY) dynamicLotSizes.NIFTY = sampleLot;
@@ -1956,7 +2179,6 @@
         fetchSingleIndexContracts(INDEX_KEYS.SENSEX)
       ]);
 
-      // Update dropdown option labels with dynamic lot sizes
       const ocIdx = document.getElementById("ocIndex");
       if (ocIdx) {
         ocIdx.options[0].text = `NIFTY 50 (${dynamicLotSizes.NIFTY})`;
@@ -2032,7 +2254,6 @@
       const allWeeklies = expSource.filter(e => !e.isMonthly).slice(0, 3);
       const monthlies = expSource.filter(e => e.isMonthly).slice(0, 4);
 
-      // Sort strictly chronologically so x-axis always moves forward in time
       const labeledSlots = [
         ...allWeeklies.map((e, i) => ({ ...e, slotLabel: `W${i + 1}` })),
         ...monthlies.map((e, i) => ({ ...e, slotLabel: i === 0 ? "M" : `M+${i}` }))
@@ -2156,6 +2377,7 @@
       fiiBands.sensexPeSlLevel = Math.round(bestPeStrike - bestPeLtp * 0.85);
       document.getElementById("sensexFloorPin").textContent = `▲ Floor ${bestPeStrike}`;
       document.getElementById("sensexWallPin").textContent = `▲ Ceiling ${bestCeStrike}`;
+      renderReversalAndTrapRadar();
     }
 
     // --- NON-OVERLAPPING VISUAL MULTI-EXPIRY CHART ---
@@ -2359,6 +2581,7 @@
       fiiBands.painTrigger = fiiBands.stCeSlLevel;
 
       updateSentimentAndForecast(true);
+      renderReversalAndTrapRadar();
       subscribeSocketInstruments();
     }
 
@@ -2450,6 +2673,7 @@
 
       const br = getLiveBreadthCounts();
       document.getElementById("adRatioVal").textContent = `${br.adv} Up / ${br.dec} Dn`;
+      renderReversalAndTrapRadar();
     }
 
     // --- STABILIZED FORECAST, GLOBAL+INDIA+VIX+1Y HIGH OPINION & OVERVIEW SYNTHESIS ---
@@ -2498,25 +2722,26 @@
       document.getElementById("vixRegime").textContent = vixHigh ? "Elevated Swing" : "Calm Regime";
 
       const evState = getPreEventRiskStatus();
-      const eventNote = evState.wpiClearedToday
-        ? ` 12:00 PM IST WPI uncertainty cleared (post-release relief surge active); India CPI (postponed from 12 Dec) prints at 4:00 PM IST today.`
-        : (evState.isEventCaution ? ` Ahead of <strong>${evState.activeWindow.title}</strong>, institutions typically trim overnight leverage.` : "");
+      const eventNote = evState.postReleaseRelief
+        ? ` Live macro scanner detects post-release relief sentiment clearing pre-event hedges.`
+        : (evState.isEventCaution ? ` Ahead of <strong>${evState.activeWindow.title}</strong>, short-term desks trim unhedged leverage.` : "");
 
-      const summaryHtml = `Nifty sits at <strong>${nPct}% of its 1-Year Range</strong> (only <strong>${ptsBelow1YHigh} pts</strong> below its 1Y peak of <strong>26,373</strong>), where institutional appetite to chase high valuations is limited.${eventNote} <strong>VIX:</strong> ${vixStatus}.`;
+      const summaryHtml = `Nifty sits at <strong>${nPct}% of its 1-Year Range</strong> (only <strong>${ptsBelow1YHigh} pts</strong> below its 1Y peak of <strong>26,373</strong>), where long-term funds refuse to chase overextended valuations.${eventNote} <strong>VIX:</strong> ${vixStatus}.`;
       document.getElementById("macroOpinionSummaryText").innerHTML = summaryHtml;
 
       document.getElementById("opinionShortTermSub").innerHTML =
-        `<strong style="color:#b45309;">⚡ Short-Term Tactical View (1–4 Days):</strong><br/>` +
-        `Ceiling sits at <strong>${fiiBands.stCeSoldStrike} CE (SL ${fiiBands.stCeSlLevel})</strong> and Floor at <strong>${fiiBands.stPeSoldStrike} PE (SL ${fiiBands.stPeSlLevel})</strong>. ${nPct > 82 ? "Because Nifty is near its 1Y high, directional CE breakout buying is blocked unless both Nifty & Sensex confirm above VWAP; favor Bear Spreads on ceiling rejections or wait for dips to the PE floor." : "Trade confirmed RSI(9/20) & VWAP bounces from the OTM PE floor."}`;
+        `<strong style="color:#b45309;">⚡ Short-Term Tactical Desks (1–4 Days):</strong><br/>` +
+        `React to live macro releases &amp; option walls: Ceiling sits at <strong>${fiiBands.stCeSoldStrike} CE (SL ${fiiBands.stCeSlLevel})</strong> and Floor at <strong>${fiiBands.stPeSoldStrike} PE (SL ${fiiBands.stPeSlLevel})</strong>. ${nPct > 82 ? "Because Nifty is near its 1Y high, directional CE breakout buying is blocked unless both Nifty &amp; Sensex confirm above VWAP; favor Bear Spreads on ceiling rejections or wait for dips to the PE floor." : "Trade confirmed RSI(9/20) &amp; VWAP bounces from the OTM PE floor."}`;
 
       document.getElementById("opinionLongTermSub").innerHTML =
-        `<strong style="color:#1d4ed8;">📅 Long-Term Positional View (1–3 Months):</strong><br/>` +
+        `<strong style="color:#1d4ed8;">📅 Long-Term Institutional Capital (1–3 Months):</strong><br/>` +
         `With Nifty at ${nPct}% of its 1Y range and FIIs holding net short Futures (<strong>${appState.fiiFutNet.toLocaleString("en-IN")}</strong>), deploy positional longs only on pullbacks toward the multi-month PE floor (<strong>${fiiBands.putSellFloorLow}–${fiiBands.putSellFloorHigh}</strong>).`;
 
-      // Sync Overview Tab live synthesis
+      // Sync Overview Tab live synthesis with Next Expected Move
+      const diag = computeTrapAndReversalDiagnostics();
       const ovSumEl = document.getElementById("overviewSummaryBody");
       if (ovSumEl) {
-        ovSumEl.innerHTML = `${summaryHtml}<br/><br/><strong>Cross-Exchange Link:</strong> Nifty (<strong>${niftySpot.toFixed(1)}</strong>) and Sensex (<strong>${sensexSpot.toFixed(1)}</strong>) stay anchored by HFT stock arbitrage—watch for Sensex (30 heavyweights) to lead banking/IT breakouts or rejections by a few minutes.`;
+        ovSumEl.innerHTML = `${summaryHtml}<br/><br/><strong>Next Expected Move (${diag.badgeText}):</strong> ${diag.verdictHtml}`;
       }
 
       const distToCeSl = Math.max(1, fiiBands.stCeSlLevel - niftySpot);
@@ -2534,7 +2759,7 @@
       } else if (rsiBullish && adBullish && nPct <= 82) {
         huntHtml = `⚔️ <strong>EASIEST MOVE = UPSIDE SQUEEZE TO CE SELLER SL (${fiiBands.stCeSlLevel}, ${Math.round(distToCeSl)} pts away):</strong> Bullish RSI(9 &gt; 20) + positive breadth (${br.adv} Up / ${br.dec} Dn) favors pressing Call sellers.`;
       } else {
-        huntHtml = `⏸️ <strong>RANGE-BOUND GRINDER (CE SL ${fiiBands.stCeSlLevel} vs PE SL ${fiiBands.stPeSlLevel}):</strong> Momentum & breadth are mixed (${br.adv} Up / ${br.dec} Dn) — institutions are collecting theta decay inside the box.`;
+        huntHtml = `⏸️ <strong>RANGE-BOUND GRINDER (CE SL ${fiiBands.stCeSlLevel} vs PE SL ${fiiBands.stPeSlLevel}):</strong> Momentum &amp; breadth are mixed (${br.adv} Up / ${br.dec} Dn) — institutions are collecting theta decay inside the box.`;
       }
       document.getElementById("fiiShiftText").innerHTML = huntHtml;
 
@@ -2544,7 +2769,7 @@
       globalScore = Math.max(10, Math.min(85, globalScore));
 
       let indiaScore = 46 + Math.round(newsSentimentDelta * 0.6);
-      if (evState.wpiClearedToday) indiaScore += 4;
+      if (evState.postReleaseRelief) indiaScore += 4;
       if (nPct > 85) indiaScore -= 8;
       if (niftySpot <= fiiBands.stPeSoldStrike + 60 && rsiBullish) indiaScore += 16;
       if (rsiBearish && !adBullish) indiaScore -= 6;
@@ -2587,8 +2812,8 @@
 
       const atmStrike = Math.round(niftySpot / 100) * 100;
       document.getElementById("stActionGuide").innerHTML =
-        `• <strong>If Nifty hits ${fiiBands.stCeNiftyZone}:</strong> Bear Put Spread <strong>${atmStrike}/${atmStrike - 500} PE (${moLabel})</strong> (SL: Nifty > ${fiiBands.stCeSlLevel}).<br/>` +
-        `• <strong>If Nifty dips to ${fiiBands.stPeNiftyZone}:</strong> Buy <strong>${fiiBands.stPeSoldStrike} CE (${moLabel})</strong> (SL: Nifty < ${fiiBands.stPeSlLevel}).`;
+        `• <strong>If Nifty hits ${fiiBands.stCeNiftyZone}:</strong> Bear Put Spread <strong>${atmStrike}/${atmStrike - 500} PE (${moLabel})</strong> (SL: Nifty &gt; ${fiiBands.stCeSlLevel}).<br/>` +
+        `• <strong>If Nifty dips to ${fiiBands.stPeNiftyZone}:</strong> Buy <strong>${fiiBands.stPeSoldStrike} CE (${moLabel})</strong> (SL: Nifty &lt; ${fiiBands.stPeSlLevel}).`;
 
       const mRow = multiExpiryHoldRows.find(r => r.slotLabel === "M") || multiExpiryHoldRows[0];
       const farRow = multiExpiryHoldRows[multiExpiryHoldRows.length - 1];
@@ -2608,10 +2833,11 @@
         const topPick = thetaDiscountPicks[0];
         thetaBanner.innerHTML = `🏷️ <strong>EXPIRY DISCOUNT (${moLabel}):</strong> ${topPick.label} is discounted (<strong>₹${topPick.ltp}</strong>, Δ ${topPick.delta}) — see <strong>Play Cards</strong>.`;
       } else if (nTMinus <= 1 || sTMinus <= 1) {
-        thetaBanner.innerHTML = `⚡ <strong>T-1 / EXPIRY WINDOW (Nifty T-${nTMinus} | Sensex T-${sTMinus}):</strong> Heavyweight swings & weekly decay active — watch <strong>${moLabel}</strong> strikes!`;
+        thetaBanner.innerHTML = `⚡ <strong>T-1 / EXPIRY WINDOW (Nifty T-${nTMinus} | Sensex T-${sTMinus}):</strong> Heavyweight swings &amp; weekly decay active — watch <strong>${moLabel}</strong> strikes!`;
       } else {
         thetaBanner.innerHTML = `🏷️ <strong>Expiry Monitor:</strong> Nifty Weekly T-${nTMinus} (${wkLabel}) • Sensex Weekly T-${sTMinus} (${sensexNextExpiry || "Syncing"}).`;
       }
+      renderReversalAndTrapRadar();
     }
 
     function toggleListFreeze() {
@@ -2781,7 +3007,6 @@
         if (recoveredBio && !appState.bioCredId) appState.bioCredId = recoveredBio;
         if (mergedPosMap.size > 0) {
           appState.positions = Array.from(mergedPosMap.values());
-          // Recompute realizedPnl & paperCapital accurately from merged closed trades if needed
           const closedSum = appState.positions
             .filter(p => p.status !== "OPEN")
             .reduce((acc, p) => {
@@ -2829,6 +3054,9 @@
       }
 
       setTimeout(fetchFreshMarketNewsNonBlocking, 600);
+      setInterval(() => {
+        if (isMarketHoursNow()) fetchFreshMarketNewsNonBlocking();
+      }, 300000);
     }
 
     function forceFullSync() {
@@ -3004,7 +3232,6 @@
       const openPosKeys = appState.positions.filter(p => p.status === "OPEN").map(p => p.instKey).filter(Boolean);
       const coreOptionKeys = [];
       const nSpot = getQ(INDEX_KEYS.NIFTY)?.ltp || 25928;
-      // Subscribe ATM-centered Nifty & Sensex option strikes
       coreNiftyMonthlyChain
         .filter(r => Math.abs(r.strike_price - nSpot) <= 400)
         .forEach(r => {
@@ -3397,7 +3624,6 @@
         const sigStamp = `${todayStr}_${candidate.id}`;
         if (appState.lastAutoSignalId === sigStamp) continue;
 
-        // Avoid duplicate open position on the same contract
         const alreadyOpen = appState.positions.some(p => p.status === "OPEN" && p.symbol === candidate.title);
         if (alreadyOpen) continue;
 
@@ -3468,7 +3694,6 @@
 
         const step = idxVal.includes("SENSEX") ? 200 : 100;
 
-        // Identify single highest-conviction ★ PICK strike per side (Delta 0.44-0.62, max OI * LTP)
         let bestCePickStrike = null, bestCeScore = -1;
         let bestPePickStrike = null, bestPeScore = -1;
         allStrikesSorted.forEach(row => {
@@ -3528,7 +3753,7 @@
       if (atmEl) atmEl.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
-    // --- HARD-RULE PLAY CARDS BUILDER (FIXED ENTRY + NIFTY/SENSEX LEVELS + SENSEX CE/PE) ---
+    // --- HARD-RULE PLAY CARDS BUILDER (FIXED ENTRY + NIFTY/SENSEX LEVELS + TRAP FLIP PROMOTION) ---
     function toggleShowUpcoming() {
       showUpcomingCards = !showUpcomingCards;
       const btn = document.getElementById("toggleUpcomingBtn");
@@ -3557,71 +3782,76 @@
       const nRangePct = n ? Math.round(((n.ltp - nLow) / (nPeak - nLow)) * 100) : 89;
       const exhaustedNear1YHigh = nRangePct > 82;
       const evState = getPreEventRiskStatus();
+      const trapDiag = computeTrapAndReversalDiagnostics();
 
       if (n && coreNiftyMonthlyChain.length > 0) {
         const atmStrike = Math.round(n.ltp / 100) * 100;
         const sensexEquivHigh = Math.round((sx?.ltp || 84557) + ((fiiBands.stCeSoldStrike - 50 - n.ltp) * 3.26));
         const sensexEquivLow = Math.round((sx?.ltp || 84557) - ((n.ltp - (fiiBands.stPeSoldStrike + 50)) * 3.26));
 
-        // 1A. INTRADAY CEILING FADE (Fixed entry anchored to ceiling trigger via Delta — never chases live LTP)
+        // 1A. INTRADAY CEILING FADE (Promotes immediately on Sensex-vs-Nifty Bull Trap or Triple Confirmation)
         const intraPutRow = coreNiftyMonthlyChain.find(r => r.strike_price === atmStrike) || coreNiftyMonthlyChain[0];
         const iPe = intraPutRow?.put_options?.market_data;
         if (iPe && iPe.ltp) {
           const isLapsed = n.ltp > fiiBands.stCeSlLevel;
           const inCeilingZone = n.ltp >= (fiiBands.stCeSoldStrike - 50) && n.ltp <= fiiBands.stCeSlLevel;
-          const isTriggered = !isLapsed && inCeilingZone && rsiBearish && vwapBearish && adBearish;
+          const isTriggered = !isLapsed && ((inCeilingZone && rsiBearish && vwapBearish && adBearish) || trapDiag.stateCode === "BULL_TRAP");
           const distToCeiling = Math.max(0, (fiiBands.stCeSoldStrike - 50) - n.ltp);
           const fixedTriggerEntry = isTriggered ? iPe.ltp : +(Math.max(iPe.ltp * 0.72, iPe.ltp - 0.48 * distToCeiling)).toFixed(1);
 
           if (!isLapsed) {
             list.push({
-              id: "intra_spike_fade", seg: "intraday", isActiveNow: isTriggered, isConfirmedReversal: techState.confirmedTopReversal,
+              id: "intra_spike_fade", seg: "intraday", isActiveNow: isTriggered, isConfirmedReversal: techState.confirmedTopReversal || trapDiag.stateCode === "BULL_TRAP",
               title: `INTRADAY CEILING FADE • BUY NIFTY ${moExp} ${atmStrike} PE`,
               niftyTrigger: `INDEX TRIGGER: Nifty ${fiiBands.stCeNiftyZone} | Sensex ${sensexEquivHigh}–${sensexEquivHigh + 250}`,
               recommendedStrike: `BUY: NIFTY ${moExp} ${atmStrike} PE (${evState.isEventCaution ? "Intraday Only — Exit Before Close" : "Monthly Chain"})`,
               riskLine: `Target: +12% to +20% (VWAP Revert) | Spot SL: Nifty > ${fiiBands.stCeSlLevel} | Sensex > ${fiiBands.sensexCeSlLevel}`,
               waitingCondition: `Waiting for Nifty to reach ${fiiBands.stCeNiftyZone} (currently ${n.ltp}) with RSI(9 < 20) & Spot <= VWAP.`,
-              key: intraPutRow.put_options.instrument_key, side: "BUY", badge: evState.isEventCaution ? "INTRADAY ONLY • EVENT DAY" : "INTRADAY • CEILING FADE", lotSize: dynamicLotSizes.NIFTY,
+              key: intraPutRow.put_options.instrument_key, side: "BUY", badge: trapDiag.stateCode === "BULL_TRAP" ? "🚨 BULL TRAP COUNTER" : (evState.isEventCaution ? "INTRADAY ONLY • EVENT DAY" : "INTRADAY • CEILING FADE"), lotSize: dynamicLotSizes.NIFTY,
               ltp: iPe.ltp, entry: fixedTriggerEntry,
               t1: +(fixedTriggerEntry * 1.14).toFixed(1),
               t2: +(fixedTriggerEntry * 1.24).toFixed(1),
               sl: +(fixedTriggerEntry * 0.88).toFixed(1),
               gateType: isTriggered ? "GO_SELL" : "WAIT",
-              gateText: isTriggered
-                ? `🔴 TRIPLE-CONFIRMED: SPOT IN CEILING (${n.ltp}) + RSI BEARISH + BELOW VWAP`
-                : `⏳ UPCOMING: WAITING FOR NIFTY ${fiiBands.stCeNiftyZone} (FIXED ENTRY ₹${fixedTriggerEntry})`,
+              gateText: trapDiag.stateCode === "BULL_TRAP"
+                ? `🚨 BULL TRAP COUNTER-TRADE: SENSEX LAGGING NIFTY AT CEILING (${n.ltp})`
+                : (isTriggered
+                  ? `🔴 TRIPLE-CONFIRMED: SPOT IN CEILING (${n.ltp}) + RSI BEARISH + BELOW VWAP`
+                  : `⏳ UPCOMING: WAITING FOR NIFTY ${fiiBands.stCeNiftyZone} (FIXED ENTRY ₹${fixedTriggerEntry})`),
               reason: `Fixed suggestive entry anchored to ${fiiBands.stCeSoldStrike} CE ceiling; never chases mid-range Put LTP.`
             });
           }
         }
 
-        // 1B. INTRADAY FLOOR BOUNCE (Fixed entry anchored to OTM PE Floor via Delta)
+        // 1B. INTRADAY FLOOR BOUNCE (Promotes immediately on Sensex-vs-Nifty Bear Trap or Triple Confirmation)
         const intraCallRow = coreNiftyMonthlyChain.find(r => r.strike_price === fiiBands.stPeSoldStrike) || coreNiftyMonthlyChain[0];
         const iCe = intraCallRow?.call_options?.market_data;
         if (iCe && iCe.ltp) {
           const isLapsed = n.ltp < fiiBands.stPeSlLevel;
           const inFloorZone = n.ltp <= (fiiBands.stPeSoldStrike + 50) && n.ltp >= fiiBands.stPeSlLevel;
-          const isTriggered = !isLapsed && inFloorZone && rsiBullish && vwapBullish && adBullish;
+          const isTriggered = !isLapsed && ((inFloorZone && rsiBullish && vwapBullish && adBullish) || trapDiag.stateCode === "BEAR_TRAP");
           const distToFloor = Math.max(0, n.ltp - (fiiBands.stPeSoldStrike + 50));
           const fixedTriggerEntry = isTriggered ? iCe.ltp : +(Math.max(iCe.ltp * 0.65, iCe.ltp - 0.50 * distToFloor)).toFixed(1);
 
           if (!isLapsed) {
             list.push({
-              id: "intra_sweep_bounce", seg: "intraday", isActiveNow: isTriggered, isConfirmedReversal: techState.confirmedBottomReversal,
+              id: "intra_sweep_bounce", seg: "intraday", isActiveNow: isTriggered, isConfirmedReversal: techState.confirmedBottomReversal || trapDiag.stateCode === "BEAR_TRAP",
               title: `INTRADAY FLOOR BOUNCE • BUY NIFTY ${moExp} ${fiiBands.stPeSoldStrike} CE`,
               niftyTrigger: `INDEX TRIGGER: Nifty ${fiiBands.stPeNiftyZone} | Sensex ${sensexEquivLow - 250}–${sensexEquivLow}`,
               recommendedStrike: `BUY: NIFTY ${moExp} ${fiiBands.stPeSoldStrike} CE (${evState.isEventCaution ? "Intraday Only — Exit Before Close" : "Monthly Chain"})`,
               riskLine: `Target: +14% to +22% Bounce | Spot SL: Nifty < ${fiiBands.stPeSlLevel} | Sensex < ${fiiBands.sensexPeSlLevel}`,
               waitingCondition: `Waiting for Nifty pullback to ${fiiBands.stPeNiftyZone} (currently ${n.ltp}) with RSI(9 > 20) & Spot >= VWAP.`,
-              key: intraCallRow.call_options.instrument_key, side: "BUY", badge: "INTRADAY • FLOOR BOUNCE", lotSize: dynamicLotSizes.NIFTY,
+              key: intraCallRow.call_options.instrument_key, side: "BUY", badge: trapDiag.stateCode === "BEAR_TRAP" ? "🚨 BEAR TRAP COUNTER" : "INTRADAY • FLOOR BOUNCE", lotSize: dynamicLotSizes.NIFTY,
               ltp: iCe.ltp, entry: fixedTriggerEntry,
               t1: +(fixedTriggerEntry * 1.15).toFixed(1),
               t2: +(fixedTriggerEntry * 1.25).toFixed(1),
               sl: +(fixedTriggerEntry * 0.88).toFixed(1),
               gateType: isTriggered ? "GO_BUY" : "WAIT",
-              gateText: isTriggered
-                ? `🟢 TRIPLE-CONFIRMED: SPOT AT OTM FLOOR (${n.ltp}) + RSI BULLISH + ABOVE VWAP`
-                : `⏳ UPCOMING: WAITING FOR DIP TO ${fiiBands.stPeNiftyZone} (FIXED ENTRY ₹${fixedTriggerEntry})`,
+              gateText: trapDiag.stateCode === "BEAR_TRAP"
+                ? `🚨 BEAR TRAP COUNTER-TRADE: SENSEX HOLDING FLOOR AS NIFTY SWEEPS (${n.ltp})`
+                : (isTriggered
+                  ? `🟢 TRIPLE-CONFIRMED: SPOT AT OTM FLOOR (${n.ltp}) + RSI BULLISH + ABOVE VWAP`
+                  : `⏳ UPCOMING: WAITING FOR DIP TO ${fiiBands.stPeNiftyZone} (FIXED ENTRY ₹${fixedTriggerEntry})`),
               reason: `Captures rebound from OTM ${fiiBands.stPeSoldStrike} PE floor without chasing elevated Calls.`
             });
           }
@@ -3965,7 +4195,7 @@
       }).join("");
     }
 
-    // --- UPGRADED MULTI-INDEX, LIVE LTP/GREEK AI OPINION ENGINE ---
+    // --- UPGRADED MULTI-INDEX, LIVE LTP/GREEK AI INVESTMENT OPINION ENGINE ---
     async function generateAiOpinion() {
       const seg = document.getElementById("aiAssetType").value;
       const action = document.getElementById("aiActionType").value;
@@ -3996,7 +4226,6 @@
         const isPut = sym.includes("PE") || sym.includes("PUT");
         const expDate = dateMatch ? dateMatch[1] : (isSensex ? (sensexMonthlyExpiry || "2026-12-31") : (activeMonthlyExpiry || "2026-12-29"));
 
-        // Validate BSE vs NSE expiry date mismatch (e.g., Sensex 2026-12-29 vs 2026-12-31)
         if (isSensex && sensexExpiries.length > 0 && !sensexExpiries.some(e => e.date === expDate)) {
           const validMo = sensexMonthlyExpiry || "2026-12-31";
           warnHtml += `<div style="background:var(--amber-bg);border:1px solid #fcd34d;border-radius:8px;padding:7px 9px;margin-bottom:8px;font-size:10px;color:#92400e;">
@@ -4004,7 +4233,6 @@
           </div>`;
         }
 
-        // Lookup live LTP & Greeks from cached chains or fetch directly from Upstox
         let chainSource = isSensex ? coreSensexMonthlyChain : coreNiftyMonthlyChain;
         if (appState.accessToken && !tokenUnauthorized && dateMatch) {
           try {
@@ -4060,7 +4288,6 @@
           const t2 = +(liveLtp + absDelta * indexMoveT2).toFixed(1);
           plan = `Live LTP: ₹${liveLtp} | Stop Loss: ₹${sl} (or ${idxName} < ${peSellerSl}) | Target 1: ₹${t1} | Target 2: ₹${t2}.`;
         } else {
-          // SELL / SHORT Option
           verdict = `🛡️ OPTION WRITING EVALUATOR — SELL ${strike} ${isPut ? "PE" : "CE"}`;
           colorCls = "blue";
           analysis = `Writing <strong>${strike} ${isPut ? "PE" : "CE"}</strong> collects <strong>+₹${Math.abs(parseFloat(greeks.theta)).toFixed(1)}/day</strong> in Theta decay (Delta ${greeks.delta}). Requires a strict hedge wing and exit if ${idxName} crosses <strong>${isPut ? peSellerSl : ceSellerSl}</strong>.`;
@@ -4080,7 +4307,6 @@
         const t2 = action === "BUY" ? +(refP * 1.032).toFixed(0) : +(refP * 0.968).toFixed(0);
         plan = `${action} Reference: ₹${refP} | Stop Loss: ₹${sl} | Target 1: ₹${t1} | Target 2: ₹${t2}.`;
       } else {
-        // EQUITY or FUTURES
         const match = WATCHLIST_STOCKS.find(s => sym.includes(s.sym));
         const isSxFut = sym.includes("SENSEX");
         const isNfFut = sym.includes("NIFTY") && !match;
@@ -4144,7 +4370,6 @@
         paperTradeSingle(opp.leg2.symbol, "SELL", opp.leg2.ltp, opp.lotSize, opp.leg2.key);
         return;
       }
-      // If Upcoming, stage at fixed suggestive entry price rather than chasing live LTP
       const targetEntry = opp.isActiveNow ? opp.ltp : opp.entry;
       paperTradeSingle(opp.title, opp.side, targetEntry, opp.lotSize, opp.key, opp.t1, opp.t2, opp.sl, false, !opp.isActiveNow);
     }
@@ -4225,11 +4450,12 @@
       const opp = buildDynamicOpportunities().find(x => x.id === id);
       if (!opp) return;
       document.getElementById("algoJsonBox").value = JSON.stringify({
-        strategy: "AnuragPulse_v21_FixedTrigger_StopLossHunt",
+        strategy: "AnuragPulse_v21_CrossIndexTrap_ReversalRadar",
         nifty_weekly: activeWeeklyExpiry,
         nifty_monthly: activeMonthlyExpiry,
         sensex_weekly: sensexNextExpiry,
         fii_bands: fiiBands,
+        trap_state: computeTrapAndReversalDiagnostics().stateCode,
         multi_expiry_map: multiExpiryHoldRows,
         nifty_trigger: opp.niftyTrigger,
         recommended_strike: opp.recommendedStrike,
@@ -4317,7 +4543,6 @@
       const partialQty = inferredLotSize;
       const pnl = (p.side === "BUY" ? (p.ltp - p.entry) : (p.entry - p.ltp)) * partialQty;
 
-      // Record closed 1-lot slice in history
       appState.positions.unshift({
         id: exitNow + Math.floor(Math.random() * 999),
         symbol: `${p.symbol} (1 Lot Partial)`,
@@ -4340,7 +4565,6 @@
         status: "CLOSED (PARTIAL 1 LOT)"
       });
 
-      // Reduce remaining open quantity & lock breakeven SL if profitable
       p.qty -= partialQty;
       p.lots = Math.max(1, Math.round(p.qty / inferredLotSize));
       if ((p.side === "BUY" && p.ltp > p.entry && p.sl < p.entry) || (p.side === "SELL" && p.ltp < p.entry && p.sl > p.entry)) {
