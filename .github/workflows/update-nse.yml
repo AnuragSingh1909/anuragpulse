@@ -1,0 +1,39 @@
+name: Update NSE Live Data
+
+on:
+  schedule:
+    # Runs at 6:30 PM IST (13:00 UTC) Mon-Fri after NSE EOD updates
+    - cron: '0 13 * * 1-5'
+    # Also runs at 10:00 AM IST (04:30 UTC) and 1:00 PM IST (07:30 UTC) Mon-Fri
+    - cron: '30 4,7 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-nse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run NSE Data Updater
+        run: python update_nse_data.py
+
+      - name: Commit and push nse_live.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add nse_live.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: auto-update nse_live.json"
+            git push
+          fi
