@@ -1,12 +1,39 @@
 {
-  "updatedAtIst": "Initial Placeholder (Run GitHub Action to populate live)",
+  "updatedAtIst": "2026-12-17 13:25 IST",
   "source": "NSE India + Automated GitHub Actions",
   "breadth": {
     "advances": 0,
     "declines": 0,
     "unchanged": 0
   },
-  "fiiDii": null,
-  "upcomingResults": [],
-  "notes": []
+  "fiiDii": {
+    "diiCash": -426,
+    "fiiCash": 1984,
+    "date": "16-Dec-2026"
+  },
+  "upcomingResults": [
+    {
+      "symbol": "Travelstack Tech Limited",
+      "date": "21-Dec-2026",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Nagarjuna Fertilizers and Chemicals Limited",
+      "date": "19-Dec-2026",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Swara Baby Products Limited",
+      "date": "23-Dec-2026",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Bosch Limited",
+      "date": "03-Feb-2027",
+      "purpose": "Financial Results/Other business matters"
+    }
+  ],
+  "notes": [
+    "breadth_err: HTTPError"
+  ]
 }
