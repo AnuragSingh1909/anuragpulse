@@ -1,5 +1,4 @@
 import json
-import os
 from datetime import datetime, timezone, timedelta
 import urllib.request
 import http.cookiejar
@@ -40,15 +39,17 @@ def main():
 
     opener = make_nse_opener()
 
-    # 1. Full-Market NSE Advance / Decline
+    # 1. Full-Market NSE Advance / Decline (allIndices with fallback)
     try:
-        data = fetch_json(opener, "https://www.nseindia.com/api/equity-stockIndices?index=NIFTY%20500")
+        idx_data = fetch_json(opener, "https://www.nseindia.com/api/allIndices")
         adv = dec = unch = 0
-        if isinstance(data, dict) and isinstance(data.get("advance"), dict):
-            a = data["advance"]
-            adv = int(float(a.get("advances", 0) or 0))
-            dec = int(float(a.get("declines", 0) or 0))
-            unch = int(float(a.get("unchanged", 0) or 0))
+        if isinstance(idx_data, dict) and isinstance(idx_data.get("data"), list):
+            for row in idx_data["data"]:
+                if row.get("index") == "NIFTY 500":
+                    adv = int(float(row.get("advances", 0) or 0))
+                    dec = int(float(row.get("declines", 0) or 0))
+                    unch = int(float(row.get("unchanged", 0) or 0))
+                    break
         output["breadth"] = {"advances": adv, "declines": dec, "unchanged": unch}
     except Exception as e:
         output["notes"].append(f"breadth_err: {type(e).__name__}")
