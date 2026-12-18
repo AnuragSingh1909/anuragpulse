@@ -1,17 +1,27 @@
 {
-  "updatedAtIst": "2026-12-18 16:14 IST",
+  "updatedAtIst": "2026-12-18 23:28 IST",
   "source": "NSE India + Automated GitHub Actions",
   "breadth": {
-    "advances": 281,
+    "advances": 280,
     "declines": 218,
-    "unchanged": 1
+    "unchanged": 2
   },
   "fiiDii": {
-    "diiCash": 1350,
-    "fiiCash": 1473,
-    "date": "17-Dec-2026"
+    "diiCash": -151,
+    "fiiCash": 4126,
+    "date": "18-Dec-2026"
   },
   "upcomingResults": [
+    {
+      "symbol": "Integris Medtech Limited",
+      "date": "23-Dec-2026",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Ansal Properties & Infrastructure Limited",
+      "date": "23-Dec-2026",
+      "purpose": "Financial Results"
+    },
     {
       "symbol": "Matangi Rubber Limited",
       "date": "24-Dec-2026",
@@ -21,16 +31,6 @@
       "symbol": "UTI Asset Management Company Limited",
       "date": "21-Jan-2027",
       "purpose": "Financial Results/Other business matters"
-    },
-    {
-      "symbol": "Mastek Limited",
-      "date": "22-Jan-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Travelstack Tech Limited",
-      "date": "21-Dec-2026",
-      "purpose": "Financial Results"
     }
   ],
   "notes": []
