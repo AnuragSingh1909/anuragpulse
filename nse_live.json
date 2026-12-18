@@ -1,10 +1,10 @@
 {
-  "updatedAtIst": "2026-12-17 23:42 IST",
+  "updatedAtIst": "2026-12-18 16:14 IST",
   "source": "NSE India + Automated GitHub Actions",
   "breadth": {
-    "advances": 247,
-    "declines": 250,
-    "unchanged": 3
+    "advances": 281,
+    "declines": 218,
+    "unchanged": 1
   },
   "fiiDii": {
     "diiCash": 1350,
@@ -13,6 +13,16 @@
   },
   "upcomingResults": [
     {
+      "symbol": "Matangi Rubber Limited",
+      "date": "24-Dec-2026",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "UTI Asset Management Company Limited",
+      "date": "21-Jan-2027",
+      "purpose": "Financial Results/Other business matters"
+    },
+    {
       "symbol": "Mastek Limited",
       "date": "22-Jan-2027",
       "purpose": "Financial Results"
@@ -20,11 +30,6 @@
     {
       "symbol": "Travelstack Tech Limited",
       "date": "21-Dec-2026",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Nagarjuna Fertilizers and Chemicals Limited",
-      "date": "19-Dec-2026",
       "purpose": "Financial Results"
     }
   ],
