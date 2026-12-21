@@ -1,5 +1,5 @@
 {
-  "updatedAtIst": "2026-12-21 17:43 IST",
+  "updatedAtIst": "2026-12-22 02:56 IST",
   "source": "NSE India + Automated GitHub Actions",
   "breadth": {
     "advances": 125,
@@ -7,25 +7,25 @@
     "unchanged": 1
   },
   "fiiDii": {
-    "diiCash": -151,
-    "fiiCash": 4126,
-    "date": "18-Dec-2026"
+    "diiCash": 7655,
+    "fiiCash": -9430,
+    "date": "21-Dec-2026"
   },
   "upcomingResults": [
+    {
+      "symbol": "HCL Technologies Limited",
+      "date": "12-Jan-2027",
+      "purpose": "Financial Results/Dividend"
+    },
+    {
+      "symbol": "Cipla Limited",
+      "date": "22-Jan-2027",
+      "purpose": "Financial Results"
+    },
     {
       "symbol": "HDFC Bank Limited",
       "date": "16-Jan-2027",
       "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Bikaji Foods International Limited",
-      "date": "28-Jan-2027",
-      "purpose": "Financial Results/Other business matters"
-    },
-    {
-      "symbol": "Milestone Gears Limited",
-      "date": "30-Dec-2026",
-      "purpose": "Financial Results/Other business matters"
     }
   ],
   "notes": []
