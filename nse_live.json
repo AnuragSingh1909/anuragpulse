@@ -1,10 +1,10 @@
 {
-  "updatedAtIst": "2026-12-22 02:56 IST",
+  "updatedAtIst": "2026-12-22 17:28 IST",
   "source": "NSE India + Automated GitHub Actions",
   "breadth": {
-    "advances": 125,
-    "declines": 374,
-    "unchanged": 1
+    "advances": 122,
+    "declines": 376,
+    "unchanged": 2
   },
   "fiiDii": {
     "diiCash": 7655,
@@ -13,18 +13,38 @@
   },
   "upcomingResults": [
     {
-      "symbol": "HCL Technologies Limited",
-      "date": "12-Jan-2027",
-      "purpose": "Financial Results/Dividend"
-    },
-    {
-      "symbol": "Cipla Limited",
-      "date": "22-Jan-2027",
+      "symbol": "Hindalco Industries Limited",
+      "date": "12-Feb-2027",
       "purpose": "Financial Results"
     },
     {
-      "symbol": "HDFC Bank Limited",
+      "symbol": "IndusInd Bank Limited",
+      "date": "23-Jan-2027",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Mahindra Lifespace Developers Limited",
+      "date": "28-Jan-2027",
+      "purpose": "Financial Results/Other business matters"
+    },
+    {
+      "symbol": "ICICI Bank Limited",
       "date": "16-Jan-2027",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "BF Utilities Limited",
+      "date": "25-Dec-2026",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "BF Utilities Limited",
+      "date": "25-Dec-2026",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Oravel Stays Limited",
+      "date": "07-Jan-2027",
       "purpose": "Financial Results"
     }
   ],
