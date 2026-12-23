@@ -1,5 +1,5 @@
 {
-  "updatedAtIst": "2026-12-23 17:14 IST",
+  "updatedAtIst": "2026-12-24 00:57 IST",
   "source": "NSE India + Automated GitHub Actions",
   "breadth": {
     "advances": 291,
@@ -7,11 +7,21 @@
     "unchanged": 5
   },
   "fiiDii": {
-    "diiCash": 3331,
-    "fiiCash": -2534,
-    "date": "22-Dec-2026"
+    "diiCash": 160,
+    "fiiCash": 14,
+    "date": "23-Dec-2026"
   },
   "upcomingResults": [
+    {
+      "symbol": "Nestle India Limited",
+      "date": "29-Jan-2027",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Navin Fluorine International Limited",
+      "date": "28-Jan-2027",
+      "purpose": "Financial Results"
+    },
     {
       "symbol": "TTK Prestige Limited",
       "date": "28-Jan-2027",
@@ -35,21 +45,6 @@
     {
       "symbol": "TV Today Network Limited",
       "date": "05-Feb-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Computer Age Management Services Limited",
-      "date": "25-Jan-2027",
-      "purpose": "Financial Results/Dividend"
-    },
-    {
-      "symbol": "Bharat Bijlee Limited",
-      "date": "29-Jan-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "L&T Technology Services Limited",
-      "date": "19-Jan-2027",
       "purpose": "Financial Results"
     }
   ],
