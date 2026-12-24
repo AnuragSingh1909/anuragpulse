@@ -1,10 +1,10 @@
 {
-  "updatedAtIst": "2026-12-24 00:57 IST",
+  "updatedAtIst": "2026-12-24 17:21 IST",
   "source": "NSE India + Automated GitHub Actions",
   "breadth": {
-    "advances": 291,
-    "declines": 204,
-    "unchanged": 5
+    "advances": 130,
+    "declines": 369,
+    "unchanged": 1
   },
   "fiiDii": {
     "diiCash": 160,
@@ -13,38 +13,43 @@
   },
   "upcomingResults": [
     {
-      "symbol": "Nestle India Limited",
-      "date": "29-Jan-2027",
+      "symbol": "Canara Robeco Asset Management Company Limited",
+      "date": "11-Jan-2027",
       "purpose": "Financial Results"
     },
     {
-      "symbol": "Navin Fluorine International Limited",
-      "date": "28-Jan-2027",
+      "symbol": "Dr. Lal Path Labs Ltd.",
+      "date": "02-Feb-2027",
+      "purpose": "Financial Results/Other business matters"
+    },
+    {
+      "symbol": "Angel One Limited",
+      "date": "14-Jan-2027",
       "purpose": "Financial Results"
     },
     {
-      "symbol": "TTK Prestige Limited",
-      "date": "28-Jan-2027",
+      "symbol": "CEAT Limited",
+      "date": "14-Jan-2027",
+      "purpose": "Financial Results/Other business matters"
+    },
+    {
+      "symbol": "HDFC Asset Management Company Limited",
+      "date": "14-Jan-2027",
       "purpose": "Financial Results"
     },
     {
-      "symbol": "Tata Consultancy Services Limited",
-      "date": "12-Jan-2027",
-      "purpose": "Financial Results/Dividend"
+      "symbol": "Mankind Pharma Limited",
+      "date": "21-Jan-2027",
+      "purpose": "Financial Results"
     },
     {
-      "symbol": "ICICI Lombard General Insurance Company Limited",
+      "symbol": "ICICI Life Insurance Limited",
       "date": "13-Jan-2027",
       "purpose": "Financial Results"
     },
     {
-      "symbol": "GM Breweries Limited",
-      "date": "12-Jan-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "TV Today Network Limited",
-      "date": "05-Feb-2027",
+      "symbol": "Fractal Analytics Limited",
+      "date": "03-Feb-2027",
       "purpose": "Financial Results"
     }
   ],
