@@ -1,5 +1,5 @@
 {
-  "updatedAtIst": "2026-12-24 17:21 IST",
+  "updatedAtIst": "2026-12-25 00:53 IST",
   "source": "NSE India + Automated GitHub Actions",
   "breadth": {
     "advances": 130,
@@ -7,11 +7,31 @@
     "unchanged": 1
   },
   "fiiDii": {
-    "diiCash": 160,
-    "fiiCash": 14,
-    "date": "23-Dec-2026"
+    "diiCash": 2211,
+    "fiiCash": -1855,
+    "date": "24-Dec-2026"
   },
   "upcomingResults": [
+    {
+      "symbol": "SRG Housing Finance Limited",
+      "date": "31-Dec-2026",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Shree Digvijay Cement Co.Ltd",
+      "date": "27-Jan-2027",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Ujin Pharma Limited",
+      "date": "30-Dec-2026",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Kotak Mahindra Bank Limited",
+      "date": "23-Jan-2027",
+      "purpose": "Financial Results"
+    },
     {
       "symbol": "Canara Robeco Asset Management Company Limited",
       "date": "11-Jan-2027",
@@ -25,31 +45,6 @@
     {
       "symbol": "Angel One Limited",
       "date": "14-Jan-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "CEAT Limited",
-      "date": "14-Jan-2027",
-      "purpose": "Financial Results/Other business matters"
-    },
-    {
-      "symbol": "HDFC Asset Management Company Limited",
-      "date": "14-Jan-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Mankind Pharma Limited",
-      "date": "21-Jan-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "ICICI Life Insurance Limited",
-      "date": "13-Jan-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Fractal Analytics Limited",
-      "date": "03-Feb-2027",
       "purpose": "Financial Results"
     }
   ],
