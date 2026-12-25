@@ -1,5 +1,5 @@
 {
-  "updatedAtIst": "2026-12-25 00:53 IST",
+  "updatedAtIst": "2026-12-25 17:14 IST",
   "source": "NSE India + Automated GitHub Actions",
   "breadth": {
     "advances": 130,
@@ -12,6 +12,26 @@
     "date": "24-Dec-2026"
   },
   "upcomingResults": [
+    {
+      "symbol": "Medplus Health Services Limited",
+      "date": "28-Jan-2027",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "BASF India Limited",
+      "date": "10-Feb-2027",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Monomark Engineering (India) Limited",
+      "date": "30-Dec-2026",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Endurance Technologies Limited",
+      "date": "10-Feb-2027",
+      "purpose": "Financial Results"
+    },
     {
       "symbol": "SRG Housing Finance Limited",
       "date": "31-Dec-2026",
@@ -30,21 +50,6 @@
     {
       "symbol": "Kotak Mahindra Bank Limited",
       "date": "23-Jan-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Canara Robeco Asset Management Company Limited",
-      "date": "11-Jan-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Dr. Lal Path Labs Ltd.",
-      "date": "02-Feb-2027",
-      "purpose": "Financial Results/Other business matters"
-    },
-    {
-      "symbol": "Angel One Limited",
-      "date": "14-Jan-2027",
       "purpose": "Financial Results"
     }
   ],
