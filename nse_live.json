@@ -1,5 +1,5 @@
 {
-  "updatedAtIst": "2026-12-25 17:14 IST",
+  "updatedAtIst": "2026-12-26 00:41 IST",
   "source": "NSE India + Automated GitHub Actions",
   "breadth": {
     "advances": 130,
@@ -12,6 +12,11 @@
     "date": "24-Dec-2026"
   },
   "upcomingResults": [
+    {
+      "symbol": "Amara Raja Energy & Mobility Limited",
+      "date": "05-Feb-2027",
+      "purpose": "Financial Results"
+    },
     {
       "symbol": "Medplus Health Services Limited",
       "date": "28-Jan-2027",
@@ -45,11 +50,6 @@
     {
       "symbol": "Ujin Pharma Limited",
       "date": "30-Dec-2026",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Kotak Mahindra Bank Limited",
-      "date": "23-Jan-2027",
       "purpose": "Financial Results"
     }
   ],
