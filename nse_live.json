@@ -1,55 +1,50 @@
 {
-  "updatedAtIst": "2026-12-26 00:41 IST",
+  "updatedAtIst": "2026-12-28 19:06 IST",
   "source": "NSE India + Automated GitHub Actions",
   "breadth": {
-    "advances": 130,
-    "declines": 369,
-    "unchanged": 1
+    "advances": 240,
+    "declines": 257,
+    "unchanged": 3
   },
   "fiiDii": {
-    "diiCash": 2211,
-    "fiiCash": -1855,
-    "date": "24-Dec-2026"
+    "diiCash": -442,
+    "fiiCash": 1298,
+    "date": "28-Dec-2026"
   },
   "upcomingResults": [
     {
-      "symbol": "Amara Raja Energy & Mobility Limited",
-      "date": "05-Feb-2027",
+      "symbol": "ICICI Prudential Asset Management Company Limited",
+      "date": "11-Jan-2027",
       "purpose": "Financial Results"
     },
     {
-      "symbol": "Medplus Health Services Limited",
+      "symbol": "Globus Spirits Limited",
+      "date": "21-Jan-2027",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Blue Star Limited",
       "date": "28-Jan-2027",
       "purpose": "Financial Results"
     },
     {
-      "symbol": "BASF India Limited",
-      "date": "10-Feb-2027",
+      "symbol": "Kansai Nerolac Paints Limited",
+      "date": "03-Feb-2027",
       "purpose": "Financial Results"
     },
     {
-      "symbol": "Monomark Engineering (India) Limited",
-      "date": "30-Dec-2026",
+      "symbol": "Star Health and Allied Insurance Company Limited",
+      "date": "04-Feb-2027",
       "purpose": "Financial Results"
     },
     {
-      "symbol": "Endurance Technologies Limited",
-      "date": "10-Feb-2027",
+      "symbol": "HDB Financial Services Limited",
+      "date": "14-Jan-2027",
       "purpose": "Financial Results"
     },
     {
-      "symbol": "SRG Housing Finance Limited",
-      "date": "31-Dec-2026",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Shree Digvijay Cement Co.Ltd",
-      "date": "27-Jan-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Ujin Pharma Limited",
-      "date": "30-Dec-2026",
+      "symbol": "Atul Limited",
+      "date": "22-Jan-2027",
       "purpose": "Financial Results"
     }
   ],
