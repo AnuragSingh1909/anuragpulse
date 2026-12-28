@@ -1,5 +1,5 @@
 {
-  "updatedAtIst": "2026-12-28 19:06 IST",
+  "updatedAtIst": "2026-12-29 04:41 IST",
   "source": "NSE India + Automated GitHub Actions",
   "breadth": {
     "advances": 240,
@@ -12,6 +12,21 @@
     "date": "28-Dec-2026"
   },
   "upcomingResults": [
+    {
+      "symbol": "Adani Power Limited",
+      "date": "20-Jan-2027",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "TMC Transformers (India) Limited",
+      "date": "31-Dec-2026",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "SBFC Finance Limited",
+      "date": "23-Jan-2027",
+      "purpose": "Financial Results"
+    },
     {
       "symbol": "ICICI Prudential Asset Management Company Limited",
       "date": "11-Jan-2027",
@@ -30,21 +45,6 @@
     {
       "symbol": "Kansai Nerolac Paints Limited",
       "date": "03-Feb-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Star Health and Allied Insurance Company Limited",
-      "date": "04-Feb-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "HDB Financial Services Limited",
-      "date": "14-Jan-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Atul Limited",
-      "date": "22-Jan-2027",
       "purpose": "Financial Results"
     }
   ],
