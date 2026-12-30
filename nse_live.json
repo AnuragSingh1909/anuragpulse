@@ -1,5 +1,5 @@
 {
-  "updatedAtIst": "2026-12-30 17:39 IST",
+  "updatedAtIst": "2026-12-31 01:32 IST",
   "source": "NSE India + Automated GitHub Actions",
   "breadth": {
     "advances": 141,
@@ -7,11 +7,26 @@
     "unchanged": 2
   },
   "fiiDii": {
-    "diiCash": -2094,
-    "fiiCash": 4731,
-    "date": "29-Dec-2026"
+    "diiCash": 2479,
+    "fiiCash": -369,
+    "date": "30-Dec-2026"
   },
   "upcomingResults": [
+    {
+      "symbol": "Rane (Madras) Limited",
+      "date": "25-Jan-2027",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Rane Holdings Limited",
+      "date": "12-Feb-2027",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Adani Total Gas Limited",
+      "date": "19-Jan-2027",
+      "purpose": "Financial Results"
+    },
     {
       "symbol": "SML Mahindra Limited",
       "date": "19-Jan-2027",
@@ -41,16 +56,6 @@
       "symbol": "Mahindra & Mahindra Financial Services Limited",
       "date": "27-Jan-2027",
       "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Gillette India Limited",
-      "date": "29-Jan-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Centrum Capital Limited",
-      "date": "05-Feb-2027",
-      "purpose": "Financial Results/Other business matters"
     }
   ],
   "notes": []
