@@ -1,5 +1,5 @@
 {
-  "updatedAtIst": "2026-12-31 18:09 IST",
+  "updatedAtIst": "2027-01-01 01:54 IST",
   "source": "NSE India + Automated GitHub Actions",
   "breadth": {
     "advances": 359,
@@ -7,11 +7,16 @@
     "unchanged": 3
   },
   "fiiDii": {
-    "diiCash": 2479,
-    "fiiCash": -369,
-    "date": "30-Dec-2026"
+    "diiCash": 1282,
+    "fiiCash": 1493,
+    "date": "31-Dec-2026"
   },
   "upcomingResults": [
+    {
+      "symbol": "HDFC Life Insurance Company Limited",
+      "date": "15-Jan-2027",
+      "purpose": "Financial Results"
+    },
     {
       "symbol": "Asian Paints Limited",
       "date": "19-Jan-2027",
@@ -45,16 +50,6 @@
     {
       "symbol": "Tips Films Limited",
       "date": "06-Jan-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Rane (Madras) Limited",
-      "date": "25-Jan-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Rane Holdings Limited",
-      "date": "12-Feb-2027",
       "purpose": "Financial Results"
     }
   ],
