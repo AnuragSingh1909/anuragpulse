@@ -1,17 +1,37 @@
 {
-  "updatedAtIst": "2027-01-01 01:54 IST",
+  "updatedAtIst": "2027-01-01 18:35 IST",
   "source": "NSE India + Automated GitHub Actions",
   "breadth": {
-    "advances": 359,
-    "declines": 138,
-    "unchanged": 3
+    "advances": 246,
+    "declines": 250,
+    "unchanged": 4
   },
   "fiiDii": {
-    "diiCash": 1282,
-    "fiiCash": 1493,
-    "date": "31-Dec-2026"
+    "diiCash": -1216,
+    "fiiCash": -684,
+    "date": "01-Jan-2027"
   },
   "upcomingResults": [
+    {
+      "symbol": "Digjam Limited",
+      "date": "08-Jan-2027",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Swaraj Engines Limited",
+      "date": "12-Jan-2027",
+      "purpose": "Financial Results"
+    },
+    {
+      "symbol": "Aether Industries Limited",
+      "date": "18-Jan-2027",
+      "purpose": "Financial Results/Other business matters"
+    },
+    {
+      "symbol": "Jaiprakash Power Ventures Limited",
+      "date": "18-Jan-2027",
+      "purpose": "Financial Results"
+    },
     {
       "symbol": "HDFC Life Insurance Company Limited",
       "date": "15-Jan-2027",
@@ -26,31 +46,6 @@
       "symbol": "Elecon Engineering Company Limited",
       "date": "13-Jan-2027",
       "purpose": "Financial Results/Other business matters"
-    },
-    {
-      "symbol": "Anant Raj Limited",
-      "date": "28-Jan-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Eimco Elecon (India) Limited",
-      "date": "12-Jan-2027",
-      "purpose": "Financial Results/Other business matters"
-    },
-    {
-      "symbol": "Tech Mahindra Limited",
-      "date": "14-Jan-2027",
-      "purpose": "Financial Results/Other business matters"
-    },
-    {
-      "symbol": "Nuvoco Vistas Corporation Limited",
-      "date": "20-Jan-2027",
-      "purpose": "Financial Results"
-    },
-    {
-      "symbol": "Tips Films Limited",
-      "date": "06-Jan-2027",
-      "purpose": "Financial Results"
     }
   ],
   "notes": []
